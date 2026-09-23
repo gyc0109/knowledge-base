@@ -1,0 +1,86 @@
+# 知识库
+
+存放日常提出的问题，以及查证后的结论。目标不是"记笔记"，而是**下次遇到同样的问题能 30 秒内找到答案**。
+
+组织形态对齐技术博客：首页 / 分类 / 标签 / 时间线四个导航页 + 「一篇文章一个分类、多个标签」。
+frontmatter 的字段名也对齐了 [VanBlog](https://github.com/Mereithhh/vanblog) 的导入格式，
+以后想把内容发成博客，直接导入即可，不用重排字段。
+
+## 导航
+
+| 页面 | 内容 |
+| --- | --- |
+| [INDEX.md](INDEX.md) | 首页：待解决 + 最新文章 + 分类/标签概览 |
+| [CATEGORIES.md](CATEGORIES.md) | 分类页：两级分类树 |
+| [TAGS.md](TAGS.md) | 标签页：标签 → 文章 |
+| [TIMELINE.md](TIMELINE.md) | 时间线：按年月倒序 |
+| [ABOUT.md](ABOUT.md) | 关于：这个库为什么这么组织 |
+
+四个索引页**都是自动生成的**，不要手工编辑：
+
+```bash
+python3 scripts/build_index.py
+```
+
+## 目录结构
+
+```
+knowledge-base/
+├── README.md / ABOUT.md / TEMPLATE.md   手写
+├── INDEX.md / CATEGORIES.md / TAGS.md / TIMELINE.md   自动生成
+├── scripts/build_index.py               生成脚本
+├── tech/                                大类
+│   ├── linux/  python/  java/  frontend/
+│   └── database/  network/  ai/
+├── ops/
+│   └── deploy/  tools/
+└── misc/                                归不了类的
+```
+
+分类两级，目录路径就是分类名。`category` 字段写成完整路径（`tech/linux`）——脚本会校验
+它和文件所在目录是否一致，不一致标 ⚠️。
+
+## 怎么记一条问题
+
+1. 复制模板到对应分类目录，文件命名 `YYYY-MM-DD-简短标题.md`（日期前缀保证同目录内按时间排序）：
+
+   ```bash
+   cd /root/Labs/knowledge-base
+   cp TEMPLATE.md tech/linux/2026-09-23-磁盘满了怎么排查.md
+   ```
+
+2. **先写「问题」和「结论」**——这两块是重点。详细分析可以后补，甚至可以留空。
+
+3. 重建索引：`python3 scripts/build_index.py`
+
+4. 分类不够用时直接 `mkdir`（如 `tech/rust`），并在下面的大类表里补一行。
+
+## 大类
+
+| 大类 | 放什么 | 现有子类 |
+| --- | --- | --- |
+| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network、ai |
+| `ops/` | 部署运维与工具链 | deploy、tools |
+| `misc/` | 暂时归不了类的 | —（单级） |
+
+## frontmatter
+
+```yaml
+---
+title: 磁盘满了怎么排查
+date: 2026-09-23
+category: tech/linux        # 单值，两级用 / 分隔
+tags: [磁盘, 排查]           # 多值
+status: open                # 知识库自有：open 未解决 / resolved 有结论
+---
+```
+
+可选字段（平时不写，需要时再加）：`top` 置顶、`hide` 隐藏、`password` 加密、`draft` 草稿。
+
+约定：
+
+- **必填** `title`、`date`、`category`、`status`，缺了会在索引里标 ⚠️。
+- `status` 是知识库自有的——博客侧没有对应概念，表示"还没搞清楚"，挂在首页待解决区当待办用。
+  允许长期挂 `open`，那正是它的意义。
+- `tags` 自由填，用来串起跨分类的相关笔记。
+- 一个问题一篇文件，不要把多个无关问题塞进同一篇。

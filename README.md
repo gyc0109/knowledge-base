@@ -75,7 +75,11 @@ status: open                # 知识库自有：open 未解决 / resolved 有结
 ---
 ```
 
-可选字段（平时不写，需要时再加）：`top` 置顶、`hide` 隐藏、`password` 加密、`draft` 草稿。
+可选字段（平时不写，需要时再加）：`top` 置顶、`hide` 隐藏、`password` 加密。
+
+字段名已对照 [VanBlog 官方文档](https://vanblog.mereith.com/features/article.html) 核实（2026-09-23）：导入时识别
+`title` / `date` / `category` / `tags` / `top` / `hide` / `password`，其中 `category` 亦可写 `categories`、
+`hide` 亦可写 `hidden`（多分类只取第一个）。`draft` 不在导入映射表里——草稿是应用内状态，不从 frontmatter 导入。
 
 约定：
 

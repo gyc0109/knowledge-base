@@ -25,16 +25,20 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------- 字段名
 # 与 VanBlog 的导入格式对齐，这样以后要把内容发成博客时不用重排字段。
-# 待核实：若官方文档用的是别的拼写（如 categories / hidden），只改这里。
+# 已对照官方文档核实（2026-09-23，https://vanblog.mereith.com/features/article.html）：
+#   导入时识别的键：title / date / category / tags / top / hide / password
+#   别名：category 亦可写 categories，hide 亦可写 hidden；多分类只取第一个
+#   不在导入映射表里的：draft（草稿是应用内状态，不从 frontmatter 导入）
 F_TITLE = "title"
 F_DATE = "date"
 F_CATEGORY = "category"
 F_TAGS = "tags"
-F_STATUS = "status"
 F_TOP = "top"
 F_HIDE = "hide"
 F_PASSWORD = "password"
-F_DRAFT = "draft"
+
+# 知识库自有，博客侧没有对应概念（导入时会被忽略）
+F_STATUS = "status"
 
 REQUIRED = (F_TITLE, F_DATE, F_CATEGORY, F_STATUS)
 
@@ -287,11 +291,21 @@ PAGES = {
 }
 
 
+def write_if_changed(path: Path, content: str) -> bool:
+    """内容没变就不写。避免无谓刷新 mtime——Stop Hook 每轮都会跑本脚本。"""
+    if path.exists() and path.read_text(encoding="utf-8") == content:
+        return False
+    path.write_text(content, encoding="utf-8")
+    return True
+
+
 def main() -> int:
     notes = collect_notes()
-    for filename, render in PAGES.items():
-        (ROOT / filename).write_text(render(notes), encoding="utf-8")
-    print(f"已更新 {len(PAGES)} 个索引页：{'、'.join(PAGES)}（{len(notes)} 篇笔记）")
+    changed = [name for name, render in PAGES.items() if write_if_changed(ROOT / name, render(notes))]
+    if changed:
+        print(f"已更新 {'、'.join(changed)}（{len(notes)} 篇笔记）")
+    else:
+        print(f"索引无变化（{len(notes)} 篇笔记）")
 
     flagged = [n for n in notes if n["missing"] or n["mismatch"]]
     if flagged:

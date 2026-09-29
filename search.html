@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索 · 知识库</title>
+<style>
+:root { --bg: #fff; --fg: #1a1a2e; --muted: #6b7280; --border: #e5e7eb; --accent: #3b82f6; --accent-light: #eff6ff; }
+[data-theme="dark"] { --bg: #1a1a2e; --fg: #e5e7eb; --muted: #9ca3af; --border: #374151; --accent: #60a5fa; --accent-light: #1e3a5f; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--fg); padding: 2rem 1rem; }
+.container { max-width: 800px; margin: 0 auto; }
+h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+input { width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg); margin-bottom: 1.5rem; }
+input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.results { list-style: none; }
+.results li { padding: 0.75rem; border-bottom: 1px solid var(--border); }
+.results li:last-child { border-bottom: none; }
+.results a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.results a:hover { text-decoration: underline; }
+.results .meta { color: var(--muted); font-size: 0.8125rem; margin-top: 0.25rem; }
+.results .snippet { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+.no-results { color: var(--muted); text-align: center; padding: 2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>搜索知识库</h1>
+  <input type="text" id="q" placeholder="输入关键词搜索..." autofocus>
+  <ul class="results" id="results"></ul>
+</div>
+<script>
+const DATA = [{"title": "怎么往这个知识库里记一条问题", "path": "misc/2026-09-23-怎么往知识库里记一条问题.md", "date": "2026-09-23", "category": "misc", "tags": ["元", "使用说明"], "content": "## 问题\n\n日常冒出来的问题不少，但记完就散了，下次遇到还得重新查一遍。怎么记才能真的被复用？\n\n## 结论\n\n一个问题一个文件，放对应的分类目录下，命名 `YYYY-MM-DD-简短标题.md`，开头写 frontmatter，\n正文**先写\"问题\"和\"结论\"**，最后跑 `python3 scripts/build_index.py` 重建索引页。\n\n## 详细分析\n\n关键在**先写结论**"}, {"title": "推送连续被分类器的临时故障挡住是什么意思", "path": "ops/tools/2026-09-25-推送被分类器临时故障挡住.md", "date": "2026-09-25", "category": "ops/tools", "tags": ["内容审核", "分类器", "推送", "git", "排错"], "content": "## 问题\n\n执行推送（push）时反复失败，提示类似：\n\n```text\n推送连续被分类器的临时故障挡住。稍等一下再试：\n```\n\n这里的「分类器」是什么？为什么会挡住推送？它反复报错要怎么排查、怎么处理？\n\n## 结论\n\n这个「分类器」是**平台在推送流水线里的内容审核 / 安全分类器**——不是机器学习里你训练的那种分类器。它在内容真正推送出去之前，自动扫一遍有没有违规内容、密钥凭证泄露、恶"}, {"title": "LiteLLM 是什么", "path": "tech/ai/2026-09-24-LiteLLM-是什么.md", "date": "2026-09-24", "category": "tech/ai", "tags": ["LiteLLM", "LLM网关", "模型路由", "OpenAI兼容", "AI基础设施"], "content": "## 问题\n\nLiteLLM 经常和 OpenAI SDK、模型聚合平台、API 网关放在一起讨论。它究竟解决了什么问题，和直接调用 OpenAI、Anthropic 或 Gemini API 有什么区别？\n\n## 结论\n\nLiteLLM 是一个开源的 **LLM 统一调用层**：既可以作为 Python SDK 直接嵌入应用，也可以部署成 Proxy Server / AI Gateway，为 "}, {"title": "rc.local 是什么，现在还有没有必要用", "path": "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md", "date": "2026-09-24", "category": "tech/linux", "tags": ["rc-local", "systemd", "开机自启", "初始化", "linux", "排错"], "content": "## 问题\n\n`/etc/rc.local` 这个文件大家都见过，老教程里说「把命令加进去就能开机执行」。\n但现在机器基本都是 systemd 了，Debian 13 上默认连这个文件都没有。\n它现在到底是什么？还能用吗？什么时候必须用它、什么时候不该用？\n不加进去为什么不生效，排查时该看哪里？\n\n## 结论\n\n**结论先行（三句话）：**\n\n1. `rc.local` 是 **System V "}, {"title": "文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的", "path": "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md", "date": "2026-09-25", "category": "tech/linux", "tags": ["shell", "rm", "命令行", "排错", "文件名", "陷阱"], "content": "## 问题\n\n`ls` 看到一个叫 `-o` 的文件,执行 `rm -rf -o` 却报错:\n\n```\nroot@RainYun-xhnUexgb:~# ls\n-o  snap  vanblog.sh\nroot@RainYun-xhnUexgb:~# rm -rf -o\nrm: invalid option -- 'o'\nTry 'rm ./-o' to remove the file '-o'."}, {"title": "KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）", "path": "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md", "date": "2026-09-26", "category": "tech/linux", "tags": ["kde", "plasma", "kali", "息屏", "黑屏", "屏保", "锁屏", "powerdevil", "kscreenlocker", "排错"], "content": "## 问题\n\nKali 上装 KDE 桌面(KDE Plasma),想让它**一直亮着不黑屏、不锁屏**\n——看长视频、跑长时间任务、或者干脆当常开机器用时最需要。\n\n要改哪个设置?「黑屏」(显示器休眠)和「锁屏」(锁屏界面)是两回事吗?\n命令行怎么改?改了不生效怎么排查?\n\n## 结论\n\n**先分清两件独立的事,它们由不同组件控制、改不同配置文件:**\n\n| 现象 | 组件 | 配置文件 | 界"}, {"title": "iperf3 是什么，怎么用它测带宽", "path": "tech/network/2026-09-23-iperf3-带宽测试工具.md", "date": "2026-09-23", "category": "tech/network", "tags": ["iperf3", "网络", "带宽测试", "性能", "tcp", "udp", "压测"], "content": "## 问题\n\n经常听到「用 iperf3 测一下带宽」，但它到底测的是什么？输出的那些列（Retr、Cwnd、Jitter）\n分别意味着什么？和 `curl` 下载测速、`ping` 有什么区别？参数又多，哪些是常用的？\n怎么判断测出来的结果可不可信？\n\n## 结论\n\niperf3 是一个**点对点（client ↔ server）的吞吐量测量工具**：一台机器跑 `-s` 当服务端，\n另一台跑 "}, {"title": "用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑", "path": "tech/network/2026-09-23-iperf3压测.md", "date": "2026-09-23", "category": "tech/network", "tags": ["iperf3", "网络", "压测", "带宽", "tcp"], "content": "## 问题\n\n要验证两台机器之间的链路到底能跑多少带宽（新机器上架、换网卡、调了 MTU/拥塞算法、怀疑网络有丢包），\n需要一把标尺。iperf3 是最常用的那把，但网上教程大多只给一句 `iperf3 -c <ip>`，\n结果读出来一堆列名看不懂，而且很容易测出「假的低带宽」——把 CPU 瓶颈当成了网络瓶颈。\n\n这篇把「怎么跑」「输出每一列什么意思」「怎么判断结果可不可信」讲清楚。\n\n## 结"}, {"title": "BIRD 是什么：配置语法与 birdc", "path": "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md", "date": "2026-09-24", "category": "tech/network", "tags": ["BIRD", "BGP", "birdc", "路由过滤", "过滤器", "路由守护进程"], "content": "## 问题\n\n「BIRD 语法」指的是什么，想搞清楚 BIRD 的配置语言和 `birdc` 控制台怎么写。\n\n**先避坑**：BIRD 这个缩写至少指两个毫不相干的东西——\n\n1. **BIRD Internet Routing Daemon**（CZ.NIC 的 BGP 路由守护进程）——本篇讲的是这个\n2. BIRD（text-to-SQL 基准测试，NeurIPS 2023）——完全无关\n"}, {"title": "OpenVPN 报 User authentication failed 是什么意思，怎么排查", "path": "tech/network/2026-09-24-openvpn-user-authentication-failed.md", "date": "2026-09-24", "category": "tech/network", "tags": ["openvpn", "认证", "TLS", "网络排错"], "content": "## 问题\n\n连接 OpenVPN 时客户端提示：\n\n```text\nUser authentication failed\n```\n\n这句话到底表示用户名密码错误、证书错误，还是网络不通？应该先看客户端还是服务端？\n\n## 结论\n\n这表示**连接已经进行到了认证阶段，但 OpenVPN 服务端拒绝了客户端的身份认证**。常见英文状态码是 `AUTH_FAILED`。\n\n它不等于“网络断了”，也不一"}, {"title": "学 BIRD 需要哪些前置知识", "path": "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md", "date": "2026-09-24", "category": "tech/network", "tags": ["BIRD", "BGP", "路由协议", "学习路径", "OSPF"], "content": "## 问题\n\n想学 BIRD（CZ.NIC 的路由守护进程），需要先了解哪些东西？顺序怎么排？有没有现成的实验环境？\n\n## 结论\n\n**不能跳层**。BIRD 的过滤器语言写得再顺手，不懂 BGP 路径属性也写不出正确策略——因为 `bgp_path.first` 到底代表什么、`MED` 什么时候起作用，全在 BGP 那一层。过滤器只是 BGP 策略的**表达工具**。\n\n知识栈从下到上：**"}, {"title": "QoS CAR 流量监管命令详解（cir / cbs / pir / pbs）", "path": "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md", "date": "2026-09-29", "category": "tech/network", "tags": ["QoS", "CAR", "流量监管", "令牌桶", "华为", "H3C"], "content": "## 问题\n\n看到一条 QoS 配置命令，每个参数的含义和工作原理不清楚：\n\n```\nqos car 100M cir 109600 kbps cbs 6850000 bytes\n```\n\n## 结论\n\nCAR（Committed Access Rate）是**流量监管（Traffic Policing）**机制，用**令牌桶算法**限制带宽。\n`cir` 是承诺速率，`cbs` 是承诺突发大小，"}, {"title": "tc 配合 iptables 做按 IP/端口分流限速（含实测踩坑）", "path": "tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md", "date": "2026-09-29", "category": "tech/network", "tags": ["tc", "iptables", "限速", "HTB", "分流", "flower", "fw", "Linux"], "content": "## 问题\n\n想把不同 IP、不同端口的流量分开限速。比如「到 10.99.0.2 的限 5M」「某业务端口限 20M」。\n用 `tc` 时，分流规则（filter）到底怎么写？`iptables` 打了 MARK 之后，`tc` 能不能读到？\n\n## 结论\n\n有三条路，**推荐直接用 flower，不必碰 iptables**：\n\n1. **HTB + flower filter**（最干净）—"}, {"title": "tc 流量控制限速详解（TBF / HTB / netem）", "path": "tech/network/2026-09-29-tc-流量控制限速详解.md", "date": "2026-09-29", "category": "tech/network", "tags": ["tc", "流量控制", "限速", "TBF", "HTB", "netem", "Linux", "QoS"], "content": "## 问题\n\nLinux 下用 `tc` 做流量控制/限速，命令参数多、概念杂，不清楚 TBF、HTB、netem 分别怎么用、什么场景用哪个。\n\n## 结论\n\n`tc` 是 Linux 内核流量控制（Traffic Control）的用户态工具，三个核心概念：**qdisc（队列规则）**、**class（分类）**、**filter（过滤器）**。\n\n- **TBF**（Token Bucke"}];
+const q = document.getElementById('q');
+const results = document.getElementById('results');
+function search() {
+  const term = q.value.toLowerCase().trim();
+  if (!term) { results.innerHTML = ''; return; }
+  const matched = DATA.filter(n =>
+    n.title.toLowerCase().includes(term) ||
+    n.tags.some(t => t.toLowerCase().includes(term)) ||
+    n.content.toLowerCase().includes(term)
+  );
+  if (matched.length === 0) {
+    results.innerHTML = '<li class="no-results">没有匹配的笔记</li>';
+    return;
+  }
+  results.innerHTML = matched.map(n => {
+    const title = n.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const category = (n.category || '—').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tags = n.tags.map(t => '#' + t).join(' ');
+    const snippet = n.content.slice(0, 100).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `
+    <li>
+      <a href="${n.path}">${title}</a>
+      <div class="meta">${n.date} · ${category} · ${tags}</div>
+      <div class="snippet">${snippet}...</div>
+    </li>`;
+  }).join('');
+}
+q.addEventListener('input', search);
+</script>
+</body>
+</html>

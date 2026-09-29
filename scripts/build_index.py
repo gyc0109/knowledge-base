@@ -45,7 +45,10 @@ REQUIRED = (F_TITLE, F_DATE, F_CATEGORY, F_STATUS)
 # 手写的文件，不参与索引
 HANDWRITTEN = {"README.md", "TEMPLATE.md", "ABOUT.md", "CLAUDE.md"}
 # 本脚本的生成物，不当作笔记
-GENERATED = {"INDEX.md", "CATEGORIES.md", "TAGS.md", "TIMELINE.md"}
+GENERATED = {
+    "INDEX.md", "CATEGORIES.md", "TAGS.md", "TIMELINE.md",
+    "search.html", "feed.xml", "related.json", "backlinks.json",
+}
 
 # 首页「最新文章」列几篇
 LATEST_COUNT = 10
@@ -77,7 +80,21 @@ def as_list(value: str) -> list[str]:
     value = value.strip()
     if value.startswith("[") and value.endswith("]"):
         value = value[1:-1]
-    return [part.strip() for part in value.split(",") if part.strip()]
+    # 处理引号内的逗号
+    parts = []
+    current = ""
+    in_quotes = False
+    for char in value:
+        if char in '"\'':
+            in_quotes = not in_quotes
+        elif char == "," and not in_quotes:
+            parts.append(current.strip())
+            current = ""
+            continue
+        current += char
+    if current.strip():
+        parts.append(current.strip())
+    return [p for p in parts if p]
 
 
 def collect_notes() -> list[dict]:
@@ -89,6 +106,8 @@ def collect_notes() -> list[dict]:
         if SCRIPTS_DIR in path.parents:
             continue
         if any(part.startswith(".") for part in rel.parts):
+            continue
+        if "reports" in rel.parts:
             continue
 
         meta = parse_frontmatter(path.read_text(encoding="utf-8"))
@@ -282,6 +301,181 @@ def render_timeline(notes: list[dict]) -> str:
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- 搜索 / 相关 / 反向链接 / 热力图
+def build_search_data(notes: list[dict]) -> list[dict]:
+    """每篇笔记的搜索数据：title/path/date/category/tags/content 摘要。"""
+    data = []
+    for n in notes:
+        content = ""
+        note_path = ROOT / n["path"]
+        if note_path.exists():
+            text = note_path.read_text(encoding="utf-8")
+            # 取 frontmatter 之后的正文，前 200 字
+            if "---" in text:
+                parts = text.split("---", 2)
+                content = parts[2].strip()[:200] if len(parts) > 2 else ""
+            else:
+                content = text.strip()[:200]
+        data.append({
+            "title": n["title"],
+            "path": n["path"],
+            "date": n["date"],
+            "category": n["category"],
+            "tags": n["tags"],
+            "content": content,
+        })
+    return data
+
+
+def build_related(notes: list[dict]) -> dict[str, list[str]]:
+    """基于标签共现计算相关笔记。返回 {path: [related_paths]}。"""
+    result = {}
+    for n in notes:
+        tag_set = set(n["tags"])
+        scored = []
+        for m in notes:
+            if m["path"] == n["path"]:
+                continue
+            common = tag_set & set(m["tags"])
+            if common:
+                scored.append((len(common), m["date"], m["path"]))
+        # 共同标签数降序，同数量时日期降序
+        scored.sort(key=lambda x: (-x[0], -int(x[1].replace("-", "") if x[1] else "0")))
+        result[n["path"]] = [p for _, _, p in scored[:5]]
+    return result
+
+
+def build_backlinks(notes: list[dict]) -> dict[str, list[dict]]:
+    """解析笔记间 Markdown 链接，返回 {path: [{from, text}]}。"""
+    link_re = re.compile(r"\[([^\]]+)\]\(([^)]+\.md)\)")
+    result: dict[str, list[dict]] = {n["path"]: [] for n in notes}
+    for n in notes:
+        note_path = ROOT / n["path"]
+        if not note_path.exists():
+            continue
+        text = note_path.read_text(encoding="utf-8")
+        note_dir = note_path.parent
+        for m in link_re.finditer(text):
+            link_text = m.group(1)
+            link_target = m.group(2)
+            # 解析相对路径
+            try:
+                target_path = (note_dir / link_target).resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                # 链接指向知识库外，跳过
+                continue
+            if target_path in result:
+                result[target_path].append({"from": n["path"], "text": link_text})
+    return result
+
+
+def build_heatmap(notes: list[dict]) -> dict[str, int]:
+    """按天统计笔记数量。返回 {date: count}。"""
+    counts = Counter(n["date"] for n in notes if n["date"])
+    return dict(sorted(counts.items()))
+
+
+def xml_escape(text: str) -> str:
+    """XML 转义。"""
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render_feed(notes: list[dict]) -> str:
+    """Atom feed，最新 20 篇。"""
+    latest = sort_notes([n for n in notes if n["date"]])[:20]
+    entries = ""
+    for n in latest:
+        entries += f"""  <entry>
+    <title>{xml_escape(n['title'])}</title>
+    <link href="{n['path']}"/>
+    <id>{n['path']}</id>
+    <updated>{n['date']}T00:00:00Z</updated>
+    <category term="{xml_escape(n['category'])}"/>
+    <summary>{xml_escape(', '.join(n['tags']))}</summary>
+  </entry>
+"""
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>知识库</title>
+  <link href="."/>
+  <updated>{date.today().isoformat()}T00:00:00Z</updated>
+  <id>knowledge-base</id>
+{entries}</feed>
+"""
+
+
+def render_search_html(notes: list[dict]) -> str:
+    """自包含搜索页面（内联 JSON + vanilla JS）。"""
+    import json
+    data = build_search_data(notes)
+    data_json = json.dumps(data, ensure_ascii=False)
+    return f'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索 · 知识库</title>
+<style>
+:root {{ --bg: #fff; --fg: #1a1a2e; --muted: #6b7280; --border: #e5e7eb; --accent: #3b82f6; --accent-light: #eff6ff; }}
+[data-theme="dark"] {{ --bg: #1a1a2e; --fg: #e5e7eb; --muted: #9ca3af; --border: #374151; --accent: #60a5fa; --accent-light: #1e3a5f; }}
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--fg); padding: 2rem 1rem; }}
+.container {{ max-width: 800px; margin: 0 auto; }}
+h1 {{ font-size: 1.5rem; margin-bottom: 1rem; }}
+input {{ width: 100%; padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--fg); margin-bottom: 1.5rem; }}
+input:focus {{ outline: 2px solid var(--accent); border-color: var(--accent); }}
+.results {{ list-style: none; }}
+.results li {{ padding: 0.75rem; border-bottom: 1px solid var(--border); }}
+.results li:last-child {{ border-bottom: none; }}
+.results a {{ color: var(--accent); text-decoration: none; font-weight: 500; }}
+.results a:hover {{ text-decoration: underline; }}
+.results .meta {{ color: var(--muted); font-size: 0.8125rem; margin-top: 0.25rem; }}
+.results .snippet {{ color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }}
+.no-results {{ color: var(--muted); text-align: center; padding: 2rem; }}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>搜索知识库</h1>
+  <input type="text" id="q" placeholder="输入关键词搜索..." autofocus>
+  <ul class="results" id="results"></ul>
+</div>
+<script>
+const DATA = {data_json};
+const q = document.getElementById('q');
+const results = document.getElementById('results');
+function search() {{
+  const term = q.value.toLowerCase().trim();
+  if (!term) {{ results.innerHTML = ''; return; }}
+  const matched = DATA.filter(n =>
+    n.title.toLowerCase().includes(term) ||
+    n.tags.some(t => t.toLowerCase().includes(term)) ||
+    n.content.toLowerCase().includes(term)
+  );
+  if (matched.length === 0) {{
+    results.innerHTML = '<li class="no-results">没有匹配的笔记</li>';
+    return;
+  }}
+  results.innerHTML = matched.map(n => {{
+    const title = n.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const category = (n.category || '—').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tags = n.tags.map(t => '#' + t).join(' ');
+    const snippet = n.content.slice(0, 100).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `
+    <li>
+      <a href="${{n.path}}">${{title}}</a>
+      <div class="meta">${{n.date}} · ${{category}} · ${{tags}}</div>
+      <div class="snippet">${{snippet}}...</div>
+    </li>`;
+  }}).join('');
+}}
+q.addEventListener('input', search);
+</script>
+</body>
+</html>
+'''
+
+
 # ---------------------------------------------------------------- 主流程
 PAGES = {
     "INDEX.md": render_home,
@@ -300,8 +494,23 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 
 def main() -> int:
+    import json
+
     notes = collect_notes()
     changed = [name for name, render in PAGES.items() if write_if_changed(ROOT / name, render(notes))]
+
+    # 新增生成物
+    if write_if_changed(ROOT / "search.html", render_search_html(notes)):
+        changed.append("search.html")
+    if write_if_changed(ROOT / "feed.xml", render_feed(notes)):
+        changed.append("feed.xml")
+    related = build_related(notes)
+    if write_if_changed(ROOT / "related.json", json.dumps(related, ensure_ascii=False, indent=2)):
+        changed.append("related.json")
+    backlinks = build_backlinks(notes)
+    if write_if_changed(ROOT / "backlinks.json", json.dumps(backlinks, ensure_ascii=False, indent=2)):
+        changed.append("backlinks.json")
+
     if changed:
         print(f"已更新 {'、'.join(changed)}（{len(notes)} 篇笔记）")
     else:

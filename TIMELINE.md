@@ -1,9 +1,14 @@
 # 时间线
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-09-25，共 9 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-09-29，共 14 篇。**不要手工编辑本文件。**
 
-## 2026-09 (9)
+## 2026-09 (14)
 
+- **29日** [QoS CAR 流量监管命令详解（cir / cbs / pir / pbs）](tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md) — `tech/network` · open
+- **29日** [tc 流量控制限速详解（TBF / HTB / netem）](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network` · open
+- **29日** [tc 配合 iptables 做按 IP/端口分流限速（含实测踩坑）](tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md) — `tech/network` · resolved
+- **26日** [KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）](tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md) — `tech/linux` · resolved
+- **25日** [推送连续被分类器的临时故障挡住是什么意思](ops/tools/2026-09-25-推送被分类器临时故障挡住.md) — `ops/tools` · resolved
 - **25日** [文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux` · resolved
 - **24日** [BIRD 是什么：配置语法与 birdc](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network` · open
 - **24日** [LiteLLM 是什么](tech/ai/2026-09-24-LiteLLM-是什么.md) — `tech/ai` · resolved

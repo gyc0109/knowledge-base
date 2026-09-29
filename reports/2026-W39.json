@@ -1,0 +1,220 @@
+{
+  "week": "2026-W39",
+  "generated": "2026-09-29",
+  "total_notes": 14,
+  "last_week_notes": 11,
+  "open_notes": 5,
+  "stale_notes": 0,
+  "knowledge_gaps": 3,
+  "notes": [
+    {
+      "title": "怎么往这个知识库里记一条问题",
+      "date": "2026-09-23",
+      "category": "misc",
+      "tags": [
+        "元",
+        "使用说明"
+      ],
+      "status": "resolved",
+      "path": "misc/2026-09-23-怎么往知识库里记一条问题.md"
+    },
+    {
+      "title": "推送连续被分类器的临时故障挡住是什么意思",
+      "date": "2026-09-25",
+      "category": "ops/tools",
+      "tags": [
+        "内容审核",
+        "分类器",
+        "推送",
+        "git",
+        "排错"
+      ],
+      "status": "resolved",
+      "path": "ops/tools/2026-09-25-推送被分类器临时故障挡住.md"
+    },
+    {
+      "title": "LiteLLM 是什么",
+      "date": "2026-09-24",
+      "category": "tech/ai",
+      "tags": [
+        "LiteLLM",
+        "LLM网关",
+        "模型路由",
+        "OpenAI兼容",
+        "AI基础设施"
+      ],
+      "status": "resolved",
+      "path": "tech/ai/2026-09-24-LiteLLM-是什么.md"
+    },
+    {
+      "title": "rc.local 是什么，现在还有没有必要用",
+      "date": "2026-09-24",
+      "category": "tech/linux",
+      "tags": [
+        "rc-local",
+        "systemd",
+        "开机自启",
+        "初始化",
+        "linux",
+        "排错"
+      ],
+      "status": "resolved",
+      "path": "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
+    },
+    {
+      "title": "文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的",
+      "date": "2026-09-25",
+      "category": "tech/linux",
+      "tags": [
+        "shell",
+        "rm",
+        "命令行",
+        "排错",
+        "文件名",
+        "陷阱"
+      ],
+      "status": "resolved",
+      "path": "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md"
+    },
+    {
+      "title": "KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）",
+      "date": "2026-09-26",
+      "category": "tech/linux",
+      "tags": [
+        "kde",
+        "plasma",
+        "kali",
+        "息屏",
+        "黑屏",
+        "屏保",
+        "锁屏",
+        "powerdevil",
+        "kscreenlocker",
+        "排错"
+      ],
+      "status": "resolved",
+      "path": "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md"
+    },
+    {
+      "title": "iperf3 是什么，怎么用它测带宽",
+      "date": "2026-09-23",
+      "category": "tech/network",
+      "tags": [
+        "iperf3",
+        "网络",
+        "带宽测试",
+        "性能",
+        "tcp",
+        "udp",
+        "压测"
+      ],
+      "status": "resolved",
+      "path": "tech/network/2026-09-23-iperf3-带宽测试工具.md"
+    },
+    {
+      "title": "用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑",
+      "date": "2026-09-23",
+      "category": "tech/network",
+      "tags": [
+        "iperf3",
+        "网络",
+        "压测",
+        "带宽",
+        "tcp"
+      ],
+      "status": "resolved",
+      "path": "tech/network/2026-09-23-iperf3压测.md"
+    },
+    {
+      "title": "BIRD 是什么：配置语法与 birdc",
+      "date": "2026-09-24",
+      "category": "tech/network",
+      "tags": [
+        "BIRD",
+        "BGP",
+        "birdc",
+        "路由过滤",
+        "过滤器",
+        "路由守护进程"
+      ],
+      "status": "open",
+      "path": "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
+    },
+    {
+      "title": "OpenVPN 报 User authentication failed 是什么意思，怎么排查",
+      "date": "2026-09-24",
+      "category": "tech/network",
+      "tags": [
+        "openvpn",
+        "认证",
+        "TLS",
+        "网络排错"
+      ],
+      "status": "open",
+      "path": "tech/network/2026-09-24-openvpn-user-authentication-failed.md"
+    },
+    {
+      "title": "学 BIRD 需要哪些前置知识",
+      "date": "2026-09-24",
+      "category": "tech/network",
+      "tags": [
+        "BIRD",
+        "BGP",
+        "路由协议",
+        "学习路径",
+        "OSPF"
+      ],
+      "status": "open",
+      "path": "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"
+    },
+    {
+      "title": "QoS CAR 流量监管命令详解（cir / cbs / pir / pbs）",
+      "date": "2026-09-29",
+      "category": "tech/network",
+      "tags": [
+        "QoS",
+        "CAR",
+        "流量监管",
+        "令牌桶",
+        "华为",
+        "H3C"
+      ],
+      "status": "open",
+      "path": "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
+    },
+    {
+      "title": "tc 配合 iptables 做按 IP/端口分流限速（含实测踩坑）",
+      "date": "2026-09-29",
+      "category": "tech/network",
+      "tags": [
+        "tc",
+        "iptables",
+        "限速",
+        "HTB",
+        "分流",
+        "flower",
+        "fw",
+        "Linux"
+      ],
+      "status": "resolved",
+      "path": "tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md"
+    },
+    {
+      "title": "tc 流量控制限速详解（TBF / HTB / netem）",
+      "date": "2026-09-29",
+      "category": "tech/network",
+      "tags": [
+        "tc",
+        "流量控制",
+        "限速",
+        "TBF",
+        "HTB",
+        "netem",
+        "Linux",
+        "QoS"
+      ],
+      "status": "open",
+      "path": "tech/network/2026-09-29-tc-流量控制限速详解.md"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>知识库</title>
+  <link href="."/>
+  <updated>2026-09-29T00:00:00Z</updated>
+  <id>knowledge-base</id>
+  <entry>
+    <title>QoS CAR 流量监管命令详解（cir / cbs / pir / pbs）</title>
+    <link href="tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"/>
+    <id>tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>QoS, CAR, 流量监管, 令牌桶, 华为, H3C</summary>
+  </entry>
+  <entry>
+    <title>tc 流量控制限速详解（TBF / HTB / netem）</title>
+    <link href="tech/network/2026-09-29-tc-流量控制限速详解.md"/>
+    <id>tech/network/2026-09-29-tc-流量控制限速详解.md</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>tc, 流量控制, 限速, TBF, HTB, netem, Linux, QoS</summary>
+  </entry>
+  <entry>
+    <title>tc 配合 iptables 做按 IP/端口分流限速（含实测踩坑）</title>
+    <link href="tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md"/>
+    <id>tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>tc, iptables, 限速, HTB, 分流, flower, fw, Linux</summary>
+  </entry>
+  <entry>
+    <title>KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</title>
+    <link href="tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md"/>
+    <id>tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md</id>
+    <updated>2026-09-26T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>kde, plasma, kali, 息屏, 黑屏, 屏保, 锁屏, powerdevil, kscreenlocker, 排错</summary>
+  </entry>
+  <entry>
+    <title>推送连续被分类器的临时故障挡住是什么意思</title>
+    <link href="ops/tools/2026-09-25-推送被分类器临时故障挡住.md"/>
+    <id>ops/tools/2026-09-25-推送被分类器临时故障挡住.md</id>
+    <updated>2026-09-25T00:00:00Z</updated>
+    <category term="ops/tools"/>
+    <summary>内容审核, 分类器, 推送, git, 排错</summary>
+  </entry>
+  <entry>
+    <title>文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</title>
+    <link href="tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md"/>
+    <id>tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md</id>
+    <updated>2026-09-25T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>shell, rm, 命令行, 排错, 文件名, 陷阱</summary>
+  </entry>
+  <entry>
+    <title>BIRD 是什么：配置语法与 birdc</title>
+    <link href="tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"/>
+    <id>tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md</id>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>BIRD, BGP, birdc, 路由过滤, 过滤器, 路由守护进程</summary>
+  </entry>
+  <entry>
+    <title>LiteLLM 是什么</title>
+    <link href="tech/ai/2026-09-24-LiteLLM-是什么.md"/>
+    <id>tech/ai/2026-09-24-LiteLLM-是什么.md</id>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="tech/ai"/>
+    <summary>LiteLLM, LLM网关, 模型路由, OpenAI兼容, AI基础设施</summary>
+  </entry>
+  <entry>
+    <title>OpenVPN 报 User authentication failed 是什么意思，怎么排查</title>
+    <link href="tech/network/2026-09-24-openvpn-user-authentication-failed.md"/>
+    <id>tech/network/2026-09-24-openvpn-user-authentication-failed.md</id>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>openvpn, 认证, TLS, 网络排错</summary>
+  </entry>
+  <entry>
+    <title>rc.local 是什么，现在还有没有必要用</title>
+    <link href="tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"/>
+    <id>tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md</id>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>rc-local, systemd, 开机自启, 初始化, linux, 排错</summary>
+  </entry>
+  <entry>
+    <title>学 BIRD 需要哪些前置知识</title>
+    <link href="tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"/>
+    <id>tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md</id>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>BIRD, BGP, 路由协议, 学习路径, OSPF</summary>
+  </entry>
+  <entry>
+    <title>iperf3 是什么，怎么用它测带宽</title>
+    <link href="tech/network/2026-09-23-iperf3-带宽测试工具.md"/>
+    <id>tech/network/2026-09-23-iperf3-带宽测试工具.md</id>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>iperf3, 网络, 带宽测试, 性能, tcp, udp, 压测</summary>
+  </entry>
+  <entry>
+    <title>怎么往这个知识库里记一条问题</title>
+    <link href="misc/2026-09-23-怎么往知识库里记一条问题.md"/>
+    <id>misc/2026-09-23-怎么往知识库里记一条问题.md</id>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <category term="misc"/>
+    <summary>元, 使用说明</summary>
+  </entry>
+  <entry>
+    <title>用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑</title>
+    <link href="tech/network/2026-09-23-iperf3压测.md"/>
+    <id>tech/network/2026-09-23-iperf3压测.md</id>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>iperf3, 网络, 压测, 带宽, tcp</summary>
+  </entry>
+</feed>

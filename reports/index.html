@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库周报 · 2026-W39</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a2e;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --radius: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  --mono: "SF Mono", "Fira Code", "Consolas", monospace;
+}
+[data-theme="dark"] {
+  --bg: #1a1a2e;
+  --fg: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #374151;
+  --accent: #60a5fa;
+  --accent-light: #1e3a5f;
+  --success: #34d399;
+  --warning: #fbbf24;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font);
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+.container { max-width: 800px; margin: 0 auto; }
+header {
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+.header-row { display: flex; align-items: center; justify-content: space-between; }
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.375rem 0.75rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--fg);
+}
+.theme-toggle:hover { background: var(--accent-light); }
+.meta { color: var(--muted); font-size: 0.875rem; }
+section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
+td { font-size: 0.9375rem; }
+tr:last-child td { border-bottom: none; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.bar-label { font-family: var(--mono); font-size: 0.8125rem; width: 6rem; flex-shrink: 0; }
+.bar-track {
+  flex: 1;
+  height: 20px;
+  background: var(--accent-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+.bar-count { font-family: var(--mono); font-size: 0.8125rem; width: 2rem; text-align: right; flex-shrink: 0; }
+ul { list-style: none; }
+li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+li:last-child { border-bottom: none; }
+li.empty { color: var(--muted); font-style: italic; }
+.item-date { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); flex-shrink: 0; }
+.item-title { flex: 1; }
+.item-cat {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.item-status { flex-shrink: 0; }
+.placeholder {
+  color: var(--muted);
+  font-style: italic;
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+  body { padding: 1rem 0.5rem; }
+  li { flex-wrap: wrap; }
+  .item-cat { display: none; }
+}
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
+  gap: 3px;
+  margin-bottom: 0.75rem;
+}
+.heat-cell {
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 2px;
+  min-width: 12px;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0;
+}
+.kpi-card {
+  text-align: center;
+  padding: 1rem;
+  background: var(--accent-light);
+  border-radius: var(--radius);
+}
+.kpi-value { font-size: 2rem; font-weight: 700; color: var(--accent); }
+.kpi-label { font-size: 0.8125rem; color: var(--muted); margin-top: 0.25rem; }
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.tag-cloud a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: var(--accent-light);
+}
+.tag-cloud a:hover { opacity: 0.8; }
+.dist-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.dist-label { font-family: var(--mono); font-size: 0.8125rem; width: 10rem; flex-shrink: 0; }
+.dist-track { flex: 1; height: 16px; background: var(--accent-light); border-radius: 4px; overflow: hidden; }
+.dist-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.dist-count { font-family: var(--mono); font-size: 0.8125rem; width: 3rem; text-align: right; flex-shrink: 0; }
+.status-bar {
+  display: flex;
+  height: 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+.status-resolved { background: var(--success); }
+.status-open { background: var(--warning); }
+.status-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.chart-container {
+  position: relative;
+  margin: 1rem 0;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.contrib-graph {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.contrib-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #ebedf0;
+  border: 1px solid #d1d5db;
+}
+.contrib-cell[data-level="1"] { background: #9be9a8; border-color: #9be9a8; }
+.contrib-cell[data-level="2"] { background: #40c463; border-color: #40c463; }
+.contrib-cell[data-level="3"] { background: #30a14e; border-color: #30a14e; }
+.contrib-cell[data-level="4"] { background: #216e39; border-color: #216e39; }
+[data-theme="dark"] .contrib-cell { background: #161b22; border-color: #30363d; }
+[data-theme="dark"] .contrib-cell[data-level="1"] { background: #0e4429; border-color: #0e4429; }
+[data-theme="dark"] .contrib-cell[data-level="2"] { background: #006d32; border-color: #006d32; }
+[data-theme="dark"] .contrib-cell[data-level="3"] { background: #26a641; border-color: #26a641; }
+[data-theme="dark"] .contrib-cell[data-level="4"] { background: #39d353; border-color: #39d353; }
+.contrib-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.contrib-legend .contrib-cell {
+  width: 12px;
+  height: 12px;
+}
+.stale-days {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--warning);
+  flex-shrink: 0;
+}
+.tag-trend-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tag-name {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  min-width: 6rem;
+}
+.trend-prev, .trend-curr {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  width: 2rem;
+  text-align: center;
+}
+.trend-arrow {
+  color: var(--muted);
+}
+.trend-diff {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  margin-left: 0.5rem;
+}
+.trend-up { color: var(--success); }
+.trend-down { color: var(--warning); }
+.trend-flat { color: var(--muted); }
+.gap-cat {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  min-width: 8rem;
+}
+.gap-count {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--warning);
+}
+.gap-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+.quality-score {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  width: 3rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+.quality-reasons {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+@media print {
+  body { padding: 0; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <h1>知识库周报 · 2026-W39</h1>
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+    </div>
+    <p class="meta">2026-09-21 ~ 2026-09-27 · 全库 14 篇 · 生成于 2026-09-29</p>
+  </header>
+
+  <section>
+    <h2>概览</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-value">14</div><div class="kpi-label">总篇数</div></div>
+      <div class="kpi-card"><div class="kpi-value">11</div><div class="kpi-label">上周新增</div></div>
+      <div class="kpi-card"><div class="kpi-value">5</div><div class="kpi-label">待解决</div></div>
+      <div class="kpi-card"><div class="kpi-value">69</div><div class="kpi-label">标签数</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>分类分布</h2>
+    <div class="dist-bar">
+      <span class="dist-label">tech/network</span>
+      <div class="dist-track"><div class="dist-fill" style="width:100%"></div></div>
+      <span class="dist-count">8</span>
+    </div>
+    <div class="dist-bar">
+      <span class="dist-label">tech/linux</span>
+      <div class="dist-track"><div class="dist-fill" style="width:38%"></div></div>
+      <span class="dist-count">3</span>
+    </div>
+    <div class="dist-bar">
+      <span class="dist-label">misc</span>
+      <div class="dist-track"><div class="dist-fill" style="width:12%"></div></div>
+      <span class="dist-count">1</span>
+    </div>
+    <div class="dist-bar">
+      <span class="dist-label">ops/tools</span>
+      <div class="dist-track"><div class="dist-fill" style="width:12%"></div></div>
+      <span class="dist-count">1</span>
+    </div>
+    <div class="dist-bar">
+      <span class="dist-label">tech/ai</span>
+      <div class="dist-track"><div class="dist-fill" style="width:12%"></div></div>
+      <span class="dist-count">1</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>标签云</h2>
+    <div class="tag-cloud">
+      <a href="#" style="font-size:1.25rem">排错</a>
+      <a href="#" style="font-size:1.00rem">BGP</a>
+      <a href="#" style="font-size:1.00rem">BIRD</a>
+      <a href="#" style="font-size:1.00rem">HTB</a>
+      <a href="#" style="font-size:1.00rem">Linux</a>
+      <a href="#" style="font-size:1.00rem">QoS</a>
+      <a href="#" style="font-size:1.00rem">iperf3</a>
+      <a href="#" style="font-size:1.00rem">tc</a>
+      <a href="#" style="font-size:1.00rem">tcp</a>
+      <a href="#" style="font-size:1.00rem">压测</a>
+      <a href="#" style="font-size:1.00rem">网络</a>
+      <a href="#" style="font-size:1.00rem">限速</a>
+      <a href="#" style="font-size:0.88rem">AI基础设施</a>
+      <a href="#" style="font-size:0.88rem">CAR</a>
+      <a href="#" style="font-size:0.88rem">H3C</a>
+      <a href="#" style="font-size:0.88rem">LLM网关</a>
+      <a href="#" style="font-size:0.88rem">LiteLLM</a>
+      <a href="#" style="font-size:0.88rem">OSPF</a>
+      <a href="#" style="font-size:0.88rem">OpenAI兼容</a>
+      <a href="#" style="font-size:0.88rem">TBF</a>
+      <a href="#" style="font-size:0.88rem">TLS</a>
+      <a href="#" style="font-size:0.88rem">birdc</a>
+      <a href="#" style="font-size:0.88rem">flower</a>
+      <a href="#" style="font-size:0.88rem">fw</a>
+      <a href="#" style="font-size:0.88rem">git</a>
+      <a href="#" style="font-size:0.88rem">iptables</a>
+      <a href="#" style="font-size:0.88rem">kali</a>
+      <a href="#" style="font-size:0.88rem">kde</a>
+      <a href="#" style="font-size:0.88rem">kscreenlocker</a>
+      <a href="#" style="font-size:0.88rem">linux</a>
+      <a href="#" style="font-size:0.88rem">netem</a>
+      <a href="#" style="font-size:0.88rem">openvpn</a>
+      <a href="#" style="font-size:0.88rem">plasma</a>
+      <a href="#" style="font-size:0.88rem">powerdevil</a>
+      <a href="#" style="font-size:0.88rem">rc-local</a>
+      <a href="#" style="font-size:0.88rem">rm</a>
+      <a href="#" style="font-size:0.88rem">shell</a>
+      <a href="#" style="font-size:0.88rem">systemd</a>
+      <a href="#" style="font-size:0.88rem">udp</a>
+      <a href="#" style="font-size:0.88rem">令牌桶</a>
+      <a href="#" style="font-size:0.88rem">使用说明</a>
+      <a href="#" style="font-size:0.88rem">元</a>
+      <a href="#" style="font-size:0.88rem">内容审核</a>
+      <a href="#" style="font-size:0.88rem">分流</a>
+      <a href="#" style="font-size:0.88rem">分类器</a>
+      <a href="#" style="font-size:0.88rem">初始化</a>
+      <a href="#" style="font-size:0.88rem">华为</a>
+      <a href="#" style="font-size:0.88rem">命令行</a>
+      <a href="#" style="font-size:0.88rem">学习路径</a>
+      <a href="#" style="font-size:0.88rem">屏保</a>
+      <a href="#" style="font-size:0.88rem">带宽</a>
+      <a href="#" style="font-size:0.88rem">带宽测试</a>
+      <a href="#" style="font-size:0.88rem">开机自启</a>
+      <a href="#" style="font-size:0.88rem">性能</a>
+      <a href="#" style="font-size:0.88rem">息屏</a>
+      <a href="#" style="font-size:0.88rem">推送</a>
+      <a href="#" style="font-size:0.88rem">文件名</a>
+      <a href="#" style="font-size:0.88rem">模型路由</a>
+      <a href="#" style="font-size:0.88rem">流量控制</a>
+      <a href="#" style="font-size:0.88rem">流量监管</a>
+      <a href="#" style="font-size:0.88rem">网络排错</a>
+      <a href="#" style="font-size:0.88rem">认证</a>
+      <a href="#" style="font-size:0.88rem">路由协议</a>
+      <a href="#" style="font-size:0.88rem">路由守护进程</a>
+      <a href="#" style="font-size:0.88rem">路由过滤</a>
+      <a href="#" style="font-size:0.88rem">过滤器</a>
+      <a href="#" style="font-size:0.88rem">锁屏</a>
+      <a href="#" style="font-size:0.88rem">陷阱</a>
+      <a href="#" style="font-size:0.88rem">黑屏</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>状态分布</h2>
+    <div class="status-bar">
+      <div class="status-resolved" style="width:64%"></div>
+      <div class="status-open" style="width:36%"></div>
+    </div>
+    <div class="status-labels">
+      <span>✅ 已解决 9 篇（64%）</span>
+      <span>⬜ 待解决 5 篇（36%）</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>月度趋势</h2>
+    <div class="chart-container">
+      <svg class="chart-svg" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="40.0" x2="660" y2="40.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="70.0" x2="660" y2="70.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="100.0" x2="660" y2="100.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="130.0" x2="660" y2="130.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="160.0" x2="660" y2="160.0" stroke="var(--border)" stroke-width="0.5"/>
+<path d="M 40.0,40.0" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="40.0" cy="40.0" r="3" fill="var(--accent)"/>
+<text x="40.0" y="32.0" text-anchor="middle" font-size="10" fill="var(--muted)">14</text>
+<text x="40.0" y="190" text-anchor="middle" font-size="9" fill="var(--muted)">2026-09</text>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>每周活跃度</h2>
+    <div class="chart-container">
+      <svg class="chart-svg" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="40.0" x2="660" y2="40.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="70.0" x2="660" y2="70.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="100.0" x2="660" y2="100.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="130.0" x2="660" y2="130.0" stroke="var(--border)" stroke-width="0.5"/>
+<line x1="40" y1="160.0" x2="660" y2="160.0" stroke="var(--border)" stroke-width="0.5"/>
+<path d="M 40.0,40.0 L 660.0,127.3" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="40.0" cy="40.0" r="3" fill="var(--accent)"/>
+<circle cx="660.0" cy="127.3" r="3" fill="var(--accent)"/>
+<text x="40.0" y="32.0" text-anchor="middle" font-size="10" fill="var(--muted)">11</text>
+<text x="660.0" y="119.3" text-anchor="middle" font-size="10" fill="var(--muted)">3</text>
+<text x="40.0" y="190" text-anchor="middle" font-size="9" fill="var(--muted)">2026-W39</text>
+<text x="660.0" y="190" text-anchor="middle" font-size="9" fill="var(--muted)">2026-W40</text>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <h2>贡献图</h2>
+    <div class="contrib-graph">
+      <div class="contrib-cell" data-level="0" title="周1 周1: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周1 周2: 0 篇"></div>
+      <div class="contrib-cell" data-level="3" title="周1 周3: 3 篇"></div>
+      <div class="contrib-cell" data-level="4" title="周1 周4: 5 篇"></div>
+      <div class="contrib-cell" data-level="2" title="周1 周5: 2 篇"></div>
+      <div class="contrib-cell" data-level="1" title="周1 周6: 1 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周1 周7: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周1: 0 篇"></div>
+      <div class="contrib-cell" data-level="3" title="周2 周2: 3 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周3: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周4: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周5: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周6: 0 篇"></div>
+      <div class="contrib-cell" data-level="0" title="周2 周7: 0 篇"></div>
+    </div>
+    <div class="contrib-legend">
+      <span>少</span>
+      <div class="contrib-cell" data-level="0"></div>
+      <div class="contrib-cell" data-level="1"></div>
+      <div class="contrib-cell" data-level="2"></div>
+      <div class="contrib-cell" data-level="3"></div>
+      <div class="contrib-cell" data-level="4"></div>
+      <span>多</span>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>时间窗口</h2>
+    <table>
+      <thead><tr><th>窗口</th><th>范围</th><th>篇数</th></tr></thead>
+      <tbody>
+        <tr><td><strong>上周</strong></td><td>09-21 ~ 09-27</td><td>11</td></tr>
+        <tr><td>本月</td><td>09-01 ~ 09-29</td><td>14</td></tr>
+        <tr><td>本季</td><td>07-01 ~ 09-29</td><td>14</td></tr>
+        <tr><td>本年</td><td>01-01 ~ 09-29</td><td>14</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>上周每日分布</h2>
+    <div class="bar-row">
+      <span class="bar-label">2026-09-23</span>
+      <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+      <span class="bar-count">3</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2026-09-24</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+      <span class="bar-count">5</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2026-09-25</span>
+      <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+      <span class="bar-count">2</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">2026-09-26</span>
+      <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
+      <span class="bar-count">1</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>上周新增（11 篇）</h2>
+    <ul>
+    <li>
+      <span class="item-date">2026-09-26</span>
+      <span class="item-title">KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</span>
+      <span class="item-cat">tech/linux</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-25</span>
+      <span class="item-title">推送连续被分类器的临时故障挡住是什么意思</span>
+      <span class="item-cat">ops/tools</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-25</span>
+      <span class="item-title">文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</span>
+      <span class="item-cat">tech/linux</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">BIRD 是什么：配置语法与 birdc</span>
+      <span class="item-cat">tech/network</span>
+      <span class="item-status">⬜</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">LiteLLM 是什么</span>
+      <span class="item-cat">tech/ai</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">OpenVPN 报 User authentication failed 是什么意思，怎么排查</span>
+      <span class="item-cat">tech/network</span>
+      <span class="item-status">⬜</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">rc.local 是什么，现在还有没有必要用</span>
+      <span class="item-cat">tech/linux</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">学 BIRD 需要哪些前置知识</span>
+      <span class="item-cat">tech/network</span>
+      <span class="item-status">⬜</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-23</span>
+      <span class="item-title">iperf3 是什么，怎么用它测带宽</span>
+      <span class="item-cat">tech/network</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-23</span>
+      <span class="item-title">怎么往这个知识库里记一条问题</span>
+      <span class="item-cat">misc</span>
+      <span class="item-status">✅</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-23</span>
+      <span class="item-title">用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑</span>
+      <span class="item-cat">tech/network</span>
+      <span class="item-status">✅</span>
+    </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>待解决（5 篇）</h2>
+    <ul>
+    <li>
+      <span class="item-date">2026-09-29</span>
+      <span class="item-title">QoS CAR 流量监管命令详解（cir / cbs / pir / pbs）</span>
+      <span class="item-cat">tech/network</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-29</span>
+      <span class="item-title">tc 流量控制限速详解（TBF / HTB / netem）</span>
+      <span class="item-cat">tech/network</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">BIRD 是什么：配置语法与 birdc</span>
+      <span class="item-cat">tech/network</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">OpenVPN 报 User authentication failed 是什么意思，怎么排查</span>
+      <span class="item-cat">tech/network</span>
+    </li>
+    <li>
+      <span class="item-date">2026-09-24</span>
+      <span class="item-title">学 BIRD 需要哪些前置知识</span>
+      <span class="item-cat">tech/network</span>
+    </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>数据观察</h2>
+    <ul>
+    <li>上周新增集中在 `tech/network`（5/11 篇）。</li>
+    <li>上周新增中 3 篇待解决，最早 `2026-09-24` 已挂 5 天。</li>
+    <li>高频标签：`排错`(4)、`BIRD`(2)、`BGP`(2)。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>AI 分析</h2>
+    <p>**本周主题**：新增集中在 `tech/network`（5/11 篇）。</p>
+    <p>**趋势**：其余分布在 `tech/linux`(3)、`ops/tools`(1)、`tech/ai`(1)、`misc`(1)。</p>
+    <p>**高频标签**：`排错`(4)、`BIRD`(2)、`BGP`(2)。</p>
+    <p>**建议**：</p>
+    <li>优先处理 `BIRD 是什么：配置语法与 birdc`（`2026-09-24`，已挂 5 天）</li>
+    <li>还有 2 篇待解决，建议本周内跟进</li>
+    <li>`LiteLLM 是什么`、`OpenVPN 报 User authentication failed 是什么意思，怎么排查` 等笔记暂无相关笔记，建议补充交叉链接</li>
+  </section>
+
+  <section>
+    <h2>活跃度热力图</h2>
+    <div class="heatmap">
+      <div class="heat-cell" style="opacity:0.60" title="2026-09-23: 3 篇"></div>
+      <div class="heat-cell" style="opacity:1.00" title="2026-09-24: 5 篇"></div>
+      <div class="heat-cell" style="opacity:0.40" title="2026-09-25: 2 篇"></div>
+      <div class="heat-cell" style="opacity:0.20" title="2026-09-26: 1 篇"></div>
+      <div class="heat-cell" style="opacity:0.60" title="2026-09-29: 3 篇"></div>
+    </div>
+    <p class="meta">共 5 天有笔记，最多 5 篇/天</p>
+  </section>
+
+  <section>
+    <h2>相关笔记</h2>
+    <ul>
+    <li><strong>KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</strong> → <a href="ops/tools/2026-09-25-推送被分类器临时故障挡住.md">推送连续被分类器的临时故障挡住是什么意思</a>、<a href="tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md">文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</a>、<a href="tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md">rc.local 是什么，现在还有没有必要用</a></li>
+    <li><strong>推送连续被分类器的临时故障挡住是什么意思</strong> → <a href="tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md">KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</a>、<a href="tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md">文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</a>、<a href="tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md">rc.local 是什么，现在还有没有必要用</a></li>
+    <li><strong>文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</strong> → <a href="tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md">KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</a>、<a href="ops/tools/2026-09-25-推送被分类器临时故障挡住.md">推送连续被分类器的临时故障挡住是什么意思</a>、<a href="tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md">rc.local 是什么，现在还有没有必要用</a></li>
+    <li><strong>BIRD 是什么：配置语法与 birdc</strong> → <a href="tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md">学 BIRD 需要哪些前置知识</a></li>
+    <li><strong>rc.local 是什么，现在还有没有必要用</strong> → <a href="tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md">KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</a>、<a href="ops/tools/2026-09-25-推送被分类器临时故障挡住.md">推送连续被分类器的临时故障挡住是什么意思</a>、<a href="tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md">文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</a></li>
+    <li><strong>学 BIRD 需要哪些前置知识</strong> → <a href="tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md">BIRD 是什么：配置语法与 birdc</a></li>
+    <li><strong>iperf3 是什么，怎么用它测带宽</strong> → <a href="tech/network/2026-09-23-iperf3压测.md">用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑</a></li>
+    <li><strong>用 iperf3 做网络压测：怎么测、怎么看、怎么不被自己坑</strong> → <a href="tech/network/2026-09-23-iperf3-带宽测试工具.md">iperf3 是什么，怎么用它测带宽</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>标签趋势（上周 vs 上上周）</h2>
+    <ul class="tag-trend-list">
+    <li><span class="tag-name">排错</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">4</span><span class="trend-diff"><span class="trend-up">+4</span></span></li>
+    <li><span class="tag-name">压测</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">BGP</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">BIRD</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">iperf3</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">网络</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">tcp</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">2</span><span class="trend-diff"><span class="trend-up">+2</span></span></li>
+    <li><span class="tag-name">AI基础设施</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">kali</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">路由过滤</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">推送</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">openvpn</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">模型路由</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">linux</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">kscreenlocker</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">powerdevil</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">OpenAI兼容</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">LLM网关</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">元</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">kde</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">锁屏</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">rm</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">plasma</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">命令行</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">路由守护进程</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">开机自启</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">LiteLLM</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">认证</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">网络排错</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">黑屏</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">息屏</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">性能</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">udp</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">屏保</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">systemd</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">TLS</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">带宽</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">OSPF</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">路由协议</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">带宽测试</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">git</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">shell</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">分类器</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">文件名</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">学习路径</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">rc-local</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">过滤器</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">初始化</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">使用说明</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">birdc</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">陷阱</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    <li><span class="tag-name">内容审核</span><span class="trend-prev">0</span><span class="trend-arrow">→</span><span class="trend-curr">1</span><span class="trend-diff"><span class="trend-up">+1</span></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>知识缺口</h2>
+    <p class="meta">以下分类笔记数少于 3 篇，建议补充：</p>
+    <ul>
+    <li><span class="gap-cat">misc</span><span class="gap-count">1 篇</span><span class="gap-hint">建议补充</span></li>
+    <li><span class="gap-cat">ops/tools</span><span class="gap-count">1 篇</span><span class="gap-hint">建议补充</span></li>
+    <li><span class="gap-cat">tech/ai</span><span class="gap-count">1 篇</span><span class="gap-hint">建议补充</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>笔记质量评分（Top 5）</h2>
+    <ul>
+    <li><span class="quality-score">70</span><span class="item-title">推送连续被分类器的临时故障挡住是什么意思</span><span class="quality-reasons">已解决, 5 个标签, 内容详实</span></li>
+    <li><span class="quality-score">70</span><span class="item-title">LiteLLM 是什么</span><span class="quality-reasons">已解决, 5 个标签, 内容详实</span></li>
+    <li><span class="quality-score">70</span><span class="item-title">rc.local 是什么，现在还有没有必要用</span><span class="quality-reasons">已解决, 6 个标签, 内容详实</span></li>
+    <li><span class="quality-score">70</span><span class="item-title">文件名以 - 开头导致 rm 报错:怎么删,以及它是怎么来的</span><span class="quality-reasons">已解决, 6 个标签, 内容详实</span></li>
+    <li><span class="quality-score">70</span><span class="item-title">KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）</span><span class="quality-reasons">已解决, 10 个标签, 内容详实</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    由 <code>python3 scripts/report.py</code> 自动生成
+  </footer>
+</div>
+<script>
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  }
+</script>
+</body>
+</html>

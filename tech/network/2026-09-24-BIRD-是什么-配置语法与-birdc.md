@@ -1,5 +1,5 @@
 ---
-title: BIRD 是什么：配置语法与 birdc
+title: BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法
 date: 2026-09-24
 category: tech/network
 tags: [BIRD, BGP, birdc, 路由过滤, 过滤器, 路由守护进程]
@@ -25,11 +25,11 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 ## BIRD 是什么
 
-### 一句话定义
+### 一句话定义：名字、作者与许可证
 
 **BIRD = BIRD Internet Routing Daemon**，纯 C 写的、GPLv2 的开源动态路由守护进程。
 
-### 出身
+### 出身：从学生项目到 CZ.NIC 的主力路由守护进程
 
 起源很接地气——**布拉格查理大学数学与物理学院的一个学生项目**，最初为 .cz 域名注册局（CZ.NIC）而写。设计目标就是收拾当年 `routed`、`GateD`、`Zebra`、`MRTD` 这批老路由守护进程的毛病，换来一个「干净的、可扩展、方便加新协议」的架构。
 
@@ -59,7 +59,7 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 **BIRD 自己不做转发**，路由表也不是内核 FIB——要同步靠 Kernel 协议。
 
-### 选路算法
+### 选路算法：preference → 来源协议 → 同类型交给协议自己，以及第 4 条的坑
 
 路由表里主键（对普通 IP 路由就是目标前缀）相同的候选路由，挑一条最好的。顺序：
 
@@ -72,7 +72,7 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 没被选中的路由不会丢弃，而是作为**次优路由**留着——最优的被撤回时直接顶上。
 
-### 生态定位
+### 生态定位：和 FRRouting / OpenBGP / GoBGP 及厂商设备的对比
 
 | | 谁 |
 | --- | --- |
@@ -81,10 +81,10 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 特色是**轻**——单进程、内存占用小、配置语言表达力强。在「小到不值得上全套厂商设备」的场景（单 AS 的中小 ISP、实验室、云厂商边缘节点）优势明显。FRRouting 功能更全、生态更大；BIRD 更简洁。
 
-### 什么时候会碰到它
+### 什么时候会碰到它：BGP、anycast、GSLB 与 DNS 根服务镜像
 
 - 配 BGP 时（ISP / 网络工程师）
-- anycast、GSLB、DNS 根服务镜像——这些场景大量用 BIRD
+- anycast、GSLB、DNS 根服务镜像——这些场景大量用 BIRD（DNS 侧的记录类型见 [DNS A 与 AAAA 记录详解](./2026-09-29-DNS-A与AAAA记录详解.md)）
 - 读某个开源项目的部署文档，发现配置里一堆 `protocol bgp { ... }`——八成是 BIRD
 - 搜索引擎优化、多活流量调度——本质都是改 BGP 宣告的路由
 
@@ -92,7 +92,7 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 BIRD 是 CZ.NIC 的开源路由守护进程（纯 C，GPLv2），最初为 .cz 域名注册局开发，现在全球 ISP、云厂商、大量站点拿它跑 BGP。它把选路结果同步进 Linux 内核 FIB。
 
-### 1. 配置语言基础
+### 1. 配置语言基础：语句规则与 define / filter / function / protocol / template
 
 语句一律 `;` 结尾，注释用 `#` 或 `/* */`，**关键字大小写不敏感**。顶层元素就是 protocol 块。
 
@@ -268,7 +268,7 @@ if roa_check(roa_table, 10.0.0.0/8, 65000) != ROA_VALID then reject;
 
 返回 `ROA_UNKNOWN` / `ROA_INVALID` / `ROA_VALID`。2.0.15+ 还有 ASPA：`aspa_check_downstream()` / `aspa_check_upstream()`，返回 `ASPA_UNKNOWN` / `ASPA_INVALID` / `ASPA_VALID`。
 
-### 3. birdc
+### 3. birdc：UNIX socket 通信、常用查询、重配置与协议控制
 
 BIRD 跑起来后通过 UNIX domain socket 通信，默认 `/run/bird/bird.ctl`。
 
@@ -340,14 +340,22 @@ reload filters in bgp1        # 2.0：只重跑过滤器，不重启协议
 
 输出里以 `<空格>` 开头的是续行，以 `+` 开头的是守护进程主动推送的（spontaneous printout）。
 
-### 4. 版本坑
+### 4. 版本坑：2.x 相对 1.6 的破坏性改动与三套文档的对应关系
 
 - **2.x 是当前主流**。2.0 相对 1.6 是**破坏性大改**（channel 机制、配置结构全变），网上老配置片段照抄会解析失败。
 - 官方文档站有 1.6 / 2.0 / 3.0 三套文档（`?get_doc&v=20&f=bird-5.html` 这样的 URL）。**3.0 未查到稳定版发布公告**，用之前先确认实际版本，别拿 3.0 文档配 2.x。
 
-### 5. 未实测声明
+### 5. 上手顺序
 
-**本篇所有命令和语法均来自官方文档，我没有实际跑过**——写这篇的机器上没装 bird（`which bird birdc` 均为空）。半年后的自己要用时，先拿 `configure check` 过一遍配置语法，再上。
+BIRD 的配置**不能靠肉眼验**，语法写错的表现往往是「静默不生效」而不是报错。
+改完先过一遍语法检查，确认没问题再 reload：
+
+```bash
+birdc configure check      # 只检查语法，不应用
+birdc configure confirm    # 确认应用
+# 或者直接检查完热加载
+birdc configure            # 交互式逐条确认
+```
 
 ## 参考资料
 

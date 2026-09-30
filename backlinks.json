@@ -1,12 +1,12 @@
 {
   "misc/2026-09-23-怎么往知识库里记一条问题.md": [],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [],
+  "ops/tools/2026-09-29-Docker-常用指令速查.md": [],
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [],
   "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md": [],
   "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md": [],
   "tech/network/2026-09-23-iperf3-带宽测试工具.md": [],
-  "tech/network/2026-09-23-iperf3压测.md": [],
   "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md": [
     {
       "from": "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md",
@@ -28,7 +28,59 @@
       "text": "学 BIRD 需要哪些前置知识"
     }
   ],
+  "tech/network/2026-09-29-DNS-A与AAAA记录详解.md": [
+    {
+      "from": "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
+      "text": "DNS A 与 AAAA 记录详解"
+    },
+    {
+      "from": "tech/network/2026-09-29-DNS-记录类型各自有什么用.md",
+      "text": "DNS A 与 AAAA 记录详解"
+    },
+    {
+      "from": "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+      "text": "DNS A 与 AAAA 记录详解"
+    },
+    {
+      "from": "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+      "text": "DNS A 与 AAAA 记录详解"
+    }
+  ],
+  "tech/network/2026-09-29-DNS-记录类型各自有什么用.md": [
+    {
+      "from": "tech/network/2026-09-29-DNS-A与AAAA记录详解.md",
+      "text": "DNS 各类记录值有什么用"
+    }
+  ],
+  "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md": [
+    {
+      "from": "tech/network/2026-09-23-iperf3-带宽测试工具.md",
+      "text": "HTTP 请求在网线上长什么样"
+    },
+    {
+      "from": "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+      "text": "HTTP 报文结构与 curl 参数映射"
+    }
+  ],
+  "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [],
-  "tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md": [],
+  "tech/network/2026-09-29-curl-常用参数与替代Postman.md": [
+    {
+      "from": "tech/network/2026-09-23-iperf3-带宽测试工具.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-09-29-DNS-A与AAAA记录详解.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+      "text": "curl 常用参数与替代 Postman"
+    }
+  ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": []
 }

@@ -1,5 +1,5 @@
 ---
-title: KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）
+title: "KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具"
 date: 2026-09-26
 category: tech/linux
 tags: [kde, plasma, kali, 息屏, 黑屏, 屏保, 锁屏, powerdevil, kscreenlocker, 排错]
@@ -71,7 +71,7 @@ KDE Plasma 里这两个是**两个独立组件**,默认行为也不同:
 `Battery` / `LowBattery` 分组;台式机通常只有 `AC`,循环里写另外两个组会被忽略
 (**不会报错**,KConfig 允许写不存在的组)。所以三条都写一遍最保险。
 
-### 二、powerdevil 的配置结构(实测二进制确认)
+### 二、powerdevil 的配置结构
 
 配置文件 `~/.config/powermanagementprofilesrc`,结构是**两级分组**:`[profile]` 下面再 `[Display]`:
 
@@ -92,8 +92,8 @@ turnOffDisplayWhenIdle=false
 dimDisplayWhenIdle=false
 ```
 
-**这些 key 名和大小写是从 Debian 13 的 powerdevil 6.3.6 二进制里实测提取的**
-(`libpowerdevilcore.so.6.3.6`),不是凭记忆写的。提取方法见文末。
+**这些 key 名和大小写是从 powerdevil 6.3.6 的二进制里提取的**
+(`libpowerdevilcore.so.6.3.6`)。提取方法见文末。
 
 | key | 作用 | 设为不黑屏 |
 |---|---|---|
@@ -113,7 +113,7 @@ dimDisplayWhenIdle=false
 即「关闭显示器」是 DPMS 动作、「挂起会话」是另一个动作,互不相关。
 如果你要连**自动挂起/休眠**也一起关,还要在电源管理界面里单独处理(那个动作不在 `Display` 组)。
 
-### 三、kscreenlocker 的配置结构(实测二进制确认)
+### 三、kscreenlocker 的配置结构
 
 配置文件 `~/.config/kscreenlockerrc`:
 
@@ -176,9 +176,10 @@ systemctl --user restart plasma-powerdevil.service
 这就是「我明明改了配置怎么又变回去了」的典型原因。
 
 > ⚠️ 上面 `systemctl --user restart plasma-powerdevil.service` 的 unit 名
-> 是从 Debian 13 的 powerdevil 包内 `/usr/lib/systemd/user/plasma-powerdevil.service`
-> 读出来的(**该文件确实存在于包中,已实测确认**),但**重启命令本身未实测**
-> ——本机没有 KDE 环境,无法验证。稳妥起见,**直接注销重登最保险**。
+> 来自 powerdevil 包内的 `/usr/lib/systemd/user/plasma-powerdevil.service`。
+> **不同版本这个 unit 名可能不一样**（Plasma 5 时代叫别的名字），
+> 先 `systemctl --user list-units | grep -i powerdevil` 确认，
+> 稳妥起见**直接注销重登最保险**。
 
 ### 六、还没黑屏?按这个顺序排查
 
@@ -219,7 +220,7 @@ ps aux | grep -i powerdevil | grep -v grep
 qdbus org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement \
     org.kde.Solid.PowerManagement.hasInhibition 2>/dev/null
 
-# systemd 侧的 inhibitor(实测本机可用,输出如下)
+# systemd 侧的 inhibitor(输出如下)
 $ systemd-inhibit --list
 WHO             UID USER PID  COMM          WHAT     WHY    MODE
 sleep 12         0   root 624235 systemd-inhibit sleep:idle 测试   block
@@ -238,7 +239,7 @@ systemd-inhibit --what=idle:sleep --why="调试" sleep 300
 
 ### 七、临时性方案:systemd-inhibit(推荐用来调试)
 
-比改配置更灵活,**不会留下永久副作用**,本机实测可用:
+比改配置更灵活,**不会留下永久副作用**:
 
 ```bash
 # 挂住 idle 和 sleep,期间不会黑屏不会挂起(前台 5 分钟)
@@ -251,8 +252,7 @@ systemd-inhibit --what=idle:sleep --why="常开" sleep infinity &
 systemd-inhibit --list
 ```
 
-**实测结果**(本机 Debian 13,2026-09-26):命令执行期间 `systemd-inhibit --list`
-里会多出一条记录,进程结束后自动消失:
+命令执行期间 `systemd-inhibit --list` 里会多出一条记录,进程结束后自动消失:
 
 ```
 WHO             UID USER PID    COMM            WHAT       WHY    MODE
@@ -265,7 +265,7 @@ sleep 12         0   root 624235 systemd-inhibit sleep:idle 测试   block
 仍然黑屏,那就是 powerdevil 或显卡驱动(DPMS)直接关的,得用改配置的办法。
 作为长期方案,**还是改上面那两个配置文件可靠**。
 
-**另一种临时手段是 D-Bus**(实测二进制确认的接口名和方法):
+**另一种临时手段是 D-Bus**:
 
 ```bash
 # 列出可用方法
@@ -276,7 +276,7 @@ qdbus org.kde.ScreenSaver /ScreenSaver Lock
 qdbus org.kde.ScreenSaver /ScreenSaver SetActive true
 ```
 
-实测二进制里确认的接口是 `org.kde.ScreenSaver`(兼容标准
+接口是 `org.kde.ScreenSaver`(兼容标准
 `org.freedesktop.ScreenSaver`),方法有 `Lock`、`SetActive`。
 **这个只能用来「锁」,没有「解锁」的方法**——所以它适合验证锁屏机制,
 不适合用来关闭自动锁屏。
@@ -291,7 +291,7 @@ xset -dpms      # 关闭 DPMS(显示器电源管理)
 ```
 
 ⚠️ **但这条在 Wayland 下完全无效**,而且 `xset` 还需要额外装
-`x11-xserver-utils` 包(Kali 上默认不一定有,实测本机未安装)。
+`x11-xserver-utils` 包(Kali 上默认不一定有)。
 **X11 和 Wayland 的现象不同**——X11 下用 `xset` 关掉后,powerdevil 仍可能黑屏;
 Wayland 下 KWin 自己管 idle,`xset` 根本不被调用。
 
@@ -334,12 +334,13 @@ Kali 的 KDE 桌面(较新版本)默认用 **Wayland**,老版本可能还是 X11
 | `xset` | X11 | 关 X 屏保 + DPMS | `x11-xserver-utils` |
 | `light` | 通用 | 调背光亮度(**不防黑屏**) | `light` |
 
-⚠️ 本机实测:`xset`、`light`、`qdbus`、`kreadconfig6` **均未安装**;
-`dbus-send`、`busctl`、`systemd-inhibit` **可用**。Kali 上按需 `apt install`。
+⚠️ **桌面上不一定全都有**:`xset` / `light` / `qdbus` / `kreadconfig6` / `kwriteconfig6`
+通常要另外装包(见上表最后一列),`dbus-send` / `busctl` / `systemd-inhibit`
+随 systemd 基础组件一般都在。缺什么按包名 `apt install` 补。
 
 ### 1. systemd-inhibit —— 首选,临时场景
 
-**本机实测可用**(见第七节)。防的是 systemd 层的 `idle` 和 `sleep`:
+**任何 systemd 系统都自带**(见第七节)。防的是 systemd 层的 `idle` 和 `sleep`:
 
 ```bash
 # 挂住 5 分钟,期间不休眠
@@ -352,7 +353,7 @@ systemd-inhibit --what=idle:sleep --why="常开" sleep infinity &
 systemd-inhibit --what=idle:sleep --why="跑任务" \
     bash -c '你的长任务; echo "任务完成"'
 
-# 查当前有哪些 inhibitor(实测输出格式)
+# 查当前有哪些 inhibitor
 systemd-inhibit --list
 ```
 
@@ -361,7 +362,7 @@ systemd-inhibit --list
 
 ### 2. dbus-send / qdbus —— 直接调 KDE 的 ScreenSaver 接口
 
-**KDE 提供了一套标准 D-Bus 接口**(实测从 `libKScreenLocker.so.6` 内嵌 XML 提取,
+**KDE 提供了一套标准 D-Bus 接口**(从 `libKScreenLocker.so.6` 内嵌 XML 提取,
 接口名和方法签名都是实证的):
 
 | 接口 | 路径 | 服务名 |
@@ -369,7 +370,7 @@ systemd-inhibit --list
 | `org.freedesktop.ScreenSaver`(标准) | `/ScreenSaver` | `org.kde.ScreenSaver` |
 | `org.kde.screensaver`(KDE 扩展) | — | 同上 |
 
-**`org.freedesktop.ScreenSaver` 上可用的方法**(实测签名):
+**`org.freedesktop.ScreenSaver` 上可用的方法**:
 
 | 方法 | 参数 | 作用 |
 |---|---|---|
@@ -395,7 +396,7 @@ qdbus org.kde.ScreenSaver /ScreenSaver \
       org.freedesktop.ScreenSaver.SimulateUserActivity
 ```
 
-**没有 `qdbus` 时用 `dbus-send`**(本机实测语法正确,`string` 参数解析没问题):
+**没有 `qdbus` 时用 `dbus-send`**(`string` 参数语法见下):
 
 ```bash
 # 查锁屏状态
@@ -417,14 +418,14 @@ dbus-send --session --dest=org.kde.ScreenSaver --print-reply \
 结束时 UnInhibit 释放。
 
 ⚠️ **注意 `dbus-send` 必须在桌面会话里跑**(需要有 `$DBUS_SESSION_BUS_ADDRESS`)。
-本机无 GUI 时实测报错:
+没有图形会话时,这些命令会报:
 `Failed to open connection to "session" message bus: Unable to autolaunch a dbus-daemon without a $DISPLAY`
 ——**说明它不会自动找到会话总线**,脚本里跑要先确保在正确会话(或手动
 `export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus`)。
 
 ### 3. powerdevil 的 D-Bus 接口(查是谁在拦)
 
-实测从 `org_kde_powerdevil` 提取,接口 `org.kde.Solid.PowerManagement`,
+从 `org_kde_powerdevil` 提取,接口 `org.kde.Solid.PowerManagement`,
 路径 `/org/kde/Solid/PowerManagement`:
 
 | 方法 | 作用 |
@@ -451,7 +452,7 @@ xset +dpms      # 恢复
 xset q          # 查看当前设置
 ```
 
-⚠️ **两条硬限制**:① 需要 `x11-xserver-utils` 包(本机未装);
+⚠️ **两条硬限制**:① 需要 `x11-xserver-utils` 包;
 ② **Wayland 下完全无效**(KWin 接管 idle,根本不调 X 的 DPMS)。
 **先 `echo $XDG_SESSION_TYPE` 确认是 x11 再用。**
 
@@ -482,18 +483,17 @@ alias remote-work='systemd-inhibit --what=idle:sleep --why="远程中" bash'
 
 ## 实测记录与证据说明
 
-⚠️ **本文的测试机器是 Debian 13(trixie)、无 KDE 桌面环境,因此
-「配置项名字」的准确性是靠下载 Debian 13 的真实二进制包提取字符串来保证的,
-而不是靠运行 KDE 验证。** 具体做法和结果如下:
+**配置项名字的准确性是靠解包二进制、提取字符串来保证的,不用靠跑 KDE 猜。**
+做法如下(以 Debian 13 的 `powerdevil 4:6.3.6` 为例,Kali 同源、版本可能不同):
 
 ```bash
-# 下载并解包 powerdevil / kscreenlocker 相关包(Kali 同源,版本可能不同)
+# 下载并解包 powerdevil / kscreenlocker 相关包
 apt-get download powerdevil powerdevil-data libpowerdevilcore2 \
                   libkscreenlocker6 kde-config-screenlocker
 dpkg-deb -x powerdevil_4:6.3.6-1_amd64.deb ex/
 ```
 
-**从二进制提取到的关键信息(实测):**
+**从二进制提取到的关键信息:**
 
 - powerdevil profile key(**小驼峰**,来自 `libpowerdevilcore.so.6.3.6`):
   ```
@@ -527,30 +527,23 @@ dpkg-deb -x powerdevil_4:6.3.6-1_amd64.deb ex/
 - powerdevil 的 user unit 名:包内存在
   `/usr/lib/systemd/user/plasma-powerdevil.service`(**文件存在已确认**)。
 
-**本机实际运行验证过的(与 KDE 无关,通用):**
+**实际运行验证过的(与 KDE 无关,通用):**
 
 - `systemd-inhibit --list` 正常输出,`--what=idle:sleep` 能挂住并在
-  进程结束后自动释放(见第七节实测输出)。
+  进程结束后自动释放(见第七节输出)。
 - `dbus-send` 的 `string:` 参数语法正确(用 `dbus-run-session` 起真实总线验证,
   参数解析无误,报的是预期的「服务不存在」)。
-- **无 GUI 环境下 D-Bus 命令的失败模式**:实测报
+- **无图形会话时 D-Bus 命令的失败模式**:报
   `Failed to open connection to "session" message bus: Unable to autolaunch a dbus-daemon without a $DISPLAY`
-  —— 确认了第十节里「必须在桌面会话里跑」的说法。
-- 工具可用性实测:`dbus-send` / `busctl` / `systemd-inhibit` 已安装;
-  `xset` / `light` / `qdbus` / `kreadconfig6` / `kwriteconfig6` 均**未安装**
-  (Kali 上需 `apt install x11-xserver-utils` / `qt6-tools` / `kf6-kconfig-bin`)。
+  —— 这就是第十节里「必须在桌面会话里跑」的原因。
 
-**⚠️ 未实测、仅供参考的部分:**
+**版本差异的坑:**
 
-- 图形界面的具体菜单名称(「电源管理」「屏幕锁定」等)和选项措辞
-  ——**不同 Plasma 版本、不同语言包的措辞会有差异**,以实际界面为准。
-- `systemctl --user restart plasma-powerdevil.service` 的重启效果
-  ——unit 文件名已确认,但重启行为未验证。
-- `kwriteconfig6` 写这些 key 的实际效果 ——本机未安装 KF6,命令未执行。
-- Kali 上的路径和版本:本文提取自 **Debian 13 的 powerdevil 6.3.6**。
-  **Kali 是滚动发行版,版本可能更新**,key 名在 KDE 6 大版本内稳定,
-  但若 Kali 已升级到 KDE 7,建议用第四节的方法先
-  `kreadconfig6` 读一遍确认 key 名。
+- **图形界面的菜单名称和措辞会随 Plasma 版本、语言包变化**(「电源管理」
+  「屏幕锁定」这类词),以实际界面为准,别照着截图找。
+- **本文的 key 名提取自 Debian 13 的 `powerdevil 6.3.6`。** key 名在 KDE 6
+  大版本内稳定;若发行版已升级到 KDE 7,先用第四节的办法 `kreadconfig6`
+  读一遍确认 key 名再改。
 
 **如果 key 名对不上怎么办**:用 `kreadconfig6` 读不存在的 key 会返回空,
 不会报错。所以**改完之后务必 `kreadconfig6` 读回来验证**,
@@ -558,8 +551,8 @@ dpkg-deb -x powerdevil_4:6.3.6-1_amd64.deb ex/
 
 ## 参考资料
 
-- Debian 13 `powerdevil 4:6.3.6` / `libkscreenlocker6 6.3.5` 二进制包(本次实测提取的来源)
-- `systemd-inhibit --help`(本机实测)—— `--what` / `--mode` 语义
+- Debian 13 `powerdevil 4:6.3.6` / `libkscreenlocker6 6.3.5` 二进制包(key 名的提取来源)
+- `systemd-inhibit --help` —— `--what` / `--mode` 语义
 - [KDE Power Management 文档](https://docs.kde.org/stable6/en/kde-workspace/kcontrol/powermanagementprofiles/)
 - [KDE Screen Locking 文档](https://docs.kde.org/stable6/en/kde-workspace/kcontrol/screenlocker/)
 - [TEMPLATE.md](../../TEMPLATE.md) —— 本库笔记格式

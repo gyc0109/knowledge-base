@@ -26,6 +26,11 @@ from build_index import collect_notes, sort_notes, build_backlinks  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS_DIR = ROOT / "reports"
 
+# 笔记路径是仓库根相对的（tech/network/xxx.md），而周报产物落在 reports/ 下。
+# 直接把根相对路径写进链接，渲染器会从 reports/ 往上解析，得到 reports/tech/... 这种不存在的路径。
+# 所以渲染链接时统一加一层 ../；JSON / CSV 导出是数据不是链接，保持原样。
+LINK_PREFIX = "../"
+
 
 # ---------------------------------------------------------------- 工具函数
 def esc(text: str) -> str:
@@ -259,7 +264,7 @@ def render_markdown(d: dict) -> str:
     if d["last_week_notes"]:
         for n in d["last_week_notes"]:
             status = " ✅" if n["status"] == "resolved" else ""
-            lines.append(f"- **{n['date']}** [{n['title']}]({n['path']}) — `{n['category'] or '—'}`{status}")
+            lines.append(f"- **{n['date']}** [{n['title']}]({LINK_PREFIX}{n['path']}) — `{n['category'] or '—'}`{status}")
     else:
         lines.append("- _上周无新增。_")
     lines.append("")
@@ -268,7 +273,7 @@ def render_markdown(d: dict) -> str:
     lines += [f"## 待解决（{len(d['open_notes'])} 篇）", ""]
     if d["open_notes"]:
         for n in d["open_notes"]:
-            lines.append(f"- **{n['date']}** [{n['title']}]({n['path']}) — `{n['category'] or '—'}`")
+            lines.append(f"- **{n['date']}** [{n['title']}]({LINK_PREFIX}{n['path']}) — `{n['category'] or '—'}`")
     else:
         lines.append("- _全部有结论了。_")
     lines.append("")
@@ -515,7 +520,7 @@ def render_html(d: dict) -> str:
             rels = related.get(n["path"], [])
             if rels:
                 rel_links = "、".join(
-                    f'<a href="{r["path"]}">{esc(r["title"])}</a>' for r in rels[:3]
+                    f'<a href="{LINK_PREFIX}{r["path"]}">{esc(r["title"])}</a>' for r in rels[:3]
                 )
                 rel_items += f'    <li><strong>{esc(n["title"])}</strong> → {rel_links}</li>\n'
         if rel_items:
@@ -679,7 +684,10 @@ def render_html(d: dict) -> str:
     tag_trend_html = ""
     if d["tag_trends"]:
         trend_items = ""
-        for tag, (prev, curr) in sorted(d["tag_trends"].items(), key=lambda x: -(x[1][1] - x[1][0])):
+        # 排序键必须完全确定：tag_trends 的键来自 set，迭代顺序随进程哈希种子变化，
+        # 而「标签增减量」大量并列，仅靠增量的稳定排序会保留那个随机顺序，导致周报 HTML 不幂等。
+        # 用标签名做次级键兜底。
+        for tag, (prev, curr) in sorted(d["tag_trends"].items(), key=lambda x: (-(x[1][1] - x[1][0]), x[0])):
             diff = curr - prev
             if diff > 0:
                 trend = f'<span class="trend-up">+{diff}</span>'

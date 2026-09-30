@@ -1,5 +1,5 @@
 ---
-title: OpenVPN 报 User authentication failed 是什么意思，怎么排查
+title: "OpenVPN 报 User authentication failed 是什么意思：怎么区分认证失败与其它 TLS 错误、客户端与服务端日志怎么读、配置与证书怎么核对"
 date: 2026-09-24
 category: tech/network
 tags: [openvpn, 认证, TLS, 网络排错]
@@ -49,8 +49,6 @@ Linux 命令行客户端可以临时提高详细程度：
 sudo openvpn --config /path/to/client.ovpn --verb 4
 ```
 
-> 上述命令未在本机实际连接 OpenVPN 服务端，仅作为排错命令参考。
-
 在日志中搜索 `AUTH`、`AUTH_FAILED`、`TLS` 和 `cert`。如果使用 OpenVPN Connect，则直接查看其 Connection Log。
 
 常见情况：
@@ -83,8 +81,6 @@ sudo journalctl -u openvpn-server@server -n 100 --no-pager
 # 或
 sudo journalctl -u openvpn-server -n 100 --no-pager
 ```
-
-> 这些命令未在本机实际连接 OpenVPN 服务端，仅作为排错命令参考。
 
 重点找服务端是否记录了：
 

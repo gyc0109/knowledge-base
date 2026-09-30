@@ -1,32 +1,36 @@
 {
   "misc/2026-09-23-怎么往知识库里记一条问题.md": [],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [
+    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
     "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md",
     "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
     "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
   ],
+  "ops/tools/2026-09-29-Docker-常用指令速查.md": [],
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [
+    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
     "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md",
     "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
     "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md"
   ],
   "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md": [
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
     "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md",
     "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
     "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
   ],
   "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md": [
+    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
     "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
     "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
     "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
   ],
-  "tech/network/2026-09-23-iperf3-带宽测试工具.md": [
-    "tech/network/2026-09-23-iperf3压测.md"
-  ],
-  "tech/network/2026-09-23-iperf3压测.md": [
-    "tech/network/2026-09-23-iperf3-带宽测试工具.md"
-  ],
+  "tech/network/2026-09-23-iperf3-带宽测试工具.md": [],
   "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md": [
     "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"
   ],
@@ -34,14 +38,34 @@
   "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md": [
     "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
   ],
+  "tech/network/2026-09-29-DNS-A与AAAA记录详解.md": [
+    "tech/network/2026-09-29-DNS-记录类型各自有什么用.md"
+  ],
+  "tech/network/2026-09-29-DNS-记录类型各自有什么用.md": [
+    "tech/network/2026-09-29-DNS-A与AAAA记录详解.md"
+  ],
+  "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md": [
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md",
+    "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
+    "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
+    "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
+  ],
+  "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
+    "tech/network/2026-09-29-tc-流量控制限速详解.md"
+  ],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [
     "tech/network/2026-09-29-tc-流量控制限速详解.md"
   ],
-  "tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md": [
-    "tech/network/2026-09-29-tc-流量控制限速详解.md"
+  "tech/network/2026-09-29-curl-常用参数与替代Postman.md": [
+    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+    "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
+    "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md",
+    "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
+    "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md"
   ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": [
-    "tech/network/2026-09-29-tc-iptables-按IP端口分流限速.md",
+    "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
     "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
   ]
 }

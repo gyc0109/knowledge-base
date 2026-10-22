@@ -129,9 +129,9 @@ listener/（阶段 4 要看）  ──HandleTCPConn──▶  tunnel.handleTCPCo
 
 ## 参考资料
 
-- 前置：[配置如何变成内核状态](../2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（updateProxies/updateRules 把数据送进 tunnel 的入口）
-- 相互：[mihomo 内核源码导读](../2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（本篇已按 v1.19.33 实测修订 dispatcher 相关段落）
-- fake-ip 反查在生产环境翻车的案例：[ShellCrash DNS 覆写排查](../2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)
+- 前置：[配置如何变成内核状态](2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（updateProxies/updateRules 把数据送进 tunnel 的入口）
+- 相互：[mihomo 内核源码导读](2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（本篇已按 v1.19.33 实测修订 dispatcher 相关段落）
+- fake-ip 反查在生产环境翻车的案例：[ShellCrash DNS 覆写排查](2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)
 - 后续：tunnel 拿到的 C.Proxy / C.Rule 接口究竟长什么样 → 阶段 3 `constant/`
 - 插桩 patch 位置：`mihomo/tunnel/tunnel.go`（handleTCPConn 三处 `[LAB]` 日志），构建命令 `go build -o /tmp/mihomo-lab-dbg .`
 

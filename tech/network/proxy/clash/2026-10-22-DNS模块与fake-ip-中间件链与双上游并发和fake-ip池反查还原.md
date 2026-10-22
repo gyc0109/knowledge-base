@@ -13,7 +13,7 @@ status: resolved
 1. DNS 模块由哪几块组成？`updateDNS` 往全局注入了几个 resolver / mapper？
 2. 一个 DNS 请求从 11053 端口进来，到上游查询，中间经什么顺序的处理？
 3. fake-ip 模式的查询**根本不走上游**吗？怎么证明？哪些域名才走上游？
-4. DoH 上游自己的域名怎么解析（先有鸡还是先有蛋）？和 [ShellCrash DNS 覆写排错](../2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) 里的案例是什么关系？
+4. DoH 上游自己的域名怎么解析（先有鸡还是先有蛋）？和 [ShellCrash DNS 覆写排错](2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) 里的案例是什么关系？
 
 ## 结论
 
@@ -178,8 +178,8 @@ curl(拿到假 IP) → mixed 入站 → tunnel.HandleTCPConn
 
 ## 参考资料
 
-- 前置：[配置如何变成内核状态](../2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（updateDNS 在启动链里的位置：NTP 前一环、updateNTP 依赖 DNS）、[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（preHandleMetadata 反查、resolveMetadata 惰性 DNS 的配合方）、[规则引擎](../2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md)（IP-CIDR helper.ResolveIP 何时触发）
-- 相互：[ShellCrash DNS 覆写导致节点全部超时](../2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)（default-nameserver 引导机制的实战对照——为什么必须写纯 IP）、[出站与协议精读](../2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md)（`dialer.WithResolver(resolver.DirectHostResolver)` 的真身）
+- 前置：[配置如何变成内核状态](2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（updateDNS 在启动链里的位置：NTP 前一环、updateNTP 依赖 DNS）、[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（preHandleMetadata 反查、resolveMetadata 惰性 DNS 的配合方）、[规则引擎](2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md)（IP-CIDR helper.ResolveIP 何时触发）
+- 相互：[ShellCrash DNS 覆写导致节点全部超时](2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)（default-nameserver 引导机制的实战对照——为什么必须写纯 IP）、[出站与协议精读](2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md)（`dialer.WithResolver(resolver.DirectHostResolver)` 的真身）
 - 源码：`hub/executor/executor.go:238-298`（四路全局注入）、`dns/middleware.go:233-248`（中间件链编排）、`dns/middleware.go:149`（withFakeIP 内含 Skipper）、`dns/resolver.go:148/171`（缓存 + singleflight）、`dns/resolver.go:299-335`（ipExchange 三路）、`component/fakeip/pool.go:43-72`（Lookup/LookBack/get 递增语义）、`dns/enhancer.go:188`（mapping LRU 4096）
 
 ## 自测题

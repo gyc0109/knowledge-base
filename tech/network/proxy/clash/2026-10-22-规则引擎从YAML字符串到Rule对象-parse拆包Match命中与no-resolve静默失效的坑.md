@@ -131,7 +131,7 @@ R.ParseRule → RC.NewDomainSuffix(host, adapter)   ← 一行构造
 
 ## 参考资料
 
-- 前置：[mihomo 三个核心接口验证](../2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（Rule/RuleMatchHelper 的定义和 helper 钩子语义）、[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（消费方 match()）
+- 前置：[mihomo 三个核心接口验证](2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（Rule/RuleMatchHelper 的定义和 helper 钩子语义）、[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（消费方 match()）
 - 后续：阶段 7 DNS 模块（helper.ResolveIP 半边奇的关系在那里完整）；阶段 8 rule-provider 动态规则
 - 源码：`rules/parser.go`（35 case switch）、`rules/common/base.go`（ParseRulePayload 拆包）、`rules/common/{domain,domain_suffix,ipcidr,...}.go`（各种比对，都极短）、`rules/logic/logic.go`（AND/OR/NOT/SUB-RULE + PASS_Rules）
 

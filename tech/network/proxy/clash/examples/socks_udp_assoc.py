@@ -26,7 +26,12 @@ def build_dns_query(name: bytes) -> bytes:
     return header + q + b"\x00" + struct.pack(">HH", 1, 1)  # A, IN
 
 
-def socks5_udp_associate(proxy_host: str, proxy_port: int) -> str:
+def socks5_udp_associate(proxy_host: str, proxy_port: int):
+    """返回 ((relay_ip, relay_port), control_conn)。
+
+    control_conn 必须一直保持打开：RFC 1928 的 UDP 关联挂在 TCP 控制连接上，
+    控制连接关闭即关联结束（客户端一般发 0.0.0.0:0，服务器靠这条 TCP 反查客户端地址）。
+    """
     c = socket.create_connection((proxy_host, proxy_port), timeout=5)
     c.sendall(b"\x05\x01\x00")                # ver=5, 1 method, no-auth
     r = c.recv(2)
@@ -41,11 +46,9 @@ def socks5_udp_associate(proxy_host: str, proxy_port: int) -> str:
     if atyp == 1:
         relay_ip = ".".join(map(str, reply[4:8]))
         (relay_port,) = struct.unpack(">H", reply[8:10])
-        return ("127.0.0.1", relay_port) if False else (relay_ip, relay_port)
-    else:
-        raise SystemExit(f"unexpected atyp={atyp}")
+        return (relay_ip, relay_port), c
     c.close()
-    return f"{relay_ip}:{relay_port}"
+    raise SystemExit(f"unexpected atyp={atyp}")
 
 
 def udp_relay_sendto(relay: str, target_ip: str, target_port: int, payload: bytes) -> bytes:
@@ -75,8 +78,8 @@ def main():
     if len(sys.argv) > 4:
         domain = sys.argv[4]
 
-    relay = socks5_udp_associate(proxy_host, proxy_port)
-    print(f"UDP relay: {relay}")
+    relay, ctrl = socks5_udp_associate(proxy_host, proxy_port)
+    print(f"UDP relay: {relay}  (control conn kept open: {ctrl.getsockname()})")
 
     query = build_dns_query(domain.encode())
     resp = udp_relay_sendto(relay, dns_server, dns_port, query)
@@ -102,6 +105,7 @@ def main():
             ips.append(socket.inet_ntoa(resp[i:i + rlen]))
         i += rlen
     print(f"DNS over UDP proxy: {domain} -> {ips or f'{rr} 条非A RR'}")
+    ctrl.close()   # 查询结束再关控制连接，UDP 关联随之结束
 
 
 if __name__ == "__main__":

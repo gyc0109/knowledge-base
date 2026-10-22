@@ -192,6 +192,34 @@ func (h *ListenerHandler) ShouldHijackDns(targetAddr netip.AddrPort) bool {
 
 三者是**同一目的的三条实现路径**：都是把「用户本来要直连的流量」改道交给 tunnel。TUN 的好处是跨平台（Linux/macOS/Windows 都有设备接口，Windows 用 wintun），TPROXY 只在 Linux netfilter 上存在。
 
+**`auto-route` 实测**（`stack: system`、`interface-name: ens17`、`route-address: [172.66.147.243/32]` 只接管一个测试 IP，不劫持默认路由）：
+
+```text
+# 启动后（auto-route 写进内核的三样东西）
+$ ip rule show | grep -E '9000|9002'
+9000:   from all to 198.18.0.0/30 lookup 2022          ← auto-redirect 的兜底规则位
+9002:   not from all iif lo lookup 2022                ← 本机进程发出的流量也查 table 2022
+9002:   from 0.0.0.0 iif lo lookup 2022
+9002:   from 198.18.0.0/30 iif lo lookup 2022
+
+$ ip route show table 2022
+172.66.147.243 via 198.18.0.2 dev tunlab2              ← 只有 route-address 里那一个 /32
+
+$ curl -I http://172.66.147.243/ -H 'Host: example.com'        # 未加任何手工路由
+HTTP/1.1 200 OK
+INFO [TCP] 198.18.0.1:51712 --> 172.66.147.243:80 match Match using DIRECT
+
+$ curl -I http://104.20.23.154/ -H 'Host: example.com'         # 同一域名另一个 IP，不在 route-address
+HTTP/1.1 200 OK                                        # 200 但不产生 [TCP] 日志 —— 没进 TUN
+
+# 停止进程后
+$ ip rule show | grep -E '9000|9002'    → 空
+$ ip route show table 2022              → 空
+$ ip link show tunlab2                  → Device does not exist
+```
+
+三处对应关系：**网关地址 `198.18.0.2`** 正是 TUN 接口地址（`198.18.0.1`）的下一个地址，也是 `dns-hijack` 自动加进劫持列表的那个地址；**rule 9002** 是 `iif lo`（本机发出）也要查 table 2022 的原因——没有它，本机进程的流量不会按 table 2022 选路；**关闭时全量回收**由 sing-tun 的 `Close` 完成，所以调试时崩进程留下的残留可以用 `ip rule del prio 9002` / `ip route flush table 2022` 手工清。
+
 还有一个只在这个实验里才会踩的坑：**`auto-route` 关掉后，DIRECT 出站会把 TUN 的路由当成默认路由再走一遍**——目标 IP 已经被指向 tun，DIRECT 拨号又按路由表选路，形成环路。解法是给全局加 `interface-name: <物理网卡>`（代码里对应 `dialer.DefaultInterface` 绑定，`SO_BINDTODEVICE` 强制从物理网卡出去）。生产环境的 `auto-detect-interface: true` 就是自动把这个绑定做了：监听默认网卡变化并随时更新。
 
 ### 数据流小结
@@ -213,8 +241,8 @@ NewPacket      → C.Metadata{Type: TUN} → tunnel.HandleUDPPacket      （阶�
 
 ## 参考资料
 
-- 前置：[UDP 全链路](../2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md)（TPROXY 与 UDP 会话；本篇的 TUN UDP 最终汇入同一个 `HandleUDPPacket`）、[入站 listener 如何把 TCP 连接变成 Metadata](../2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md)（「入站只负责构造 Metadata」这个抽象的另外三个实例）、[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（`[LAB] type=Tun` 那行插桩的出处）
-- 相互：[DNS 模块与 fake-ip](../2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md)（TUN 的 `dns-hijack` 最终接到这里的 resolver）、[配置如何变成内核状态](../2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（`ReCreateTun` 在 updateListeners 里的位置）
+- 前置：[UDP 全链路](2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md)（TPROXY 与 UDP 会话；本篇的 TUN UDP 最终汇入同一个 `HandleUDPPacket`）、[入站 listener 如何把 TCP 连接变成 Metadata](2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md)（「入站只负责构造 Metadata」这个抽象的另外三个实例）、[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（`[LAB] type=Tun` 那行插桩的出处）
+- 相互：[DNS 模块与 fake-ip](2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md)（TUN 的 `dns-hijack` 最终接到这里的 resolver）、[配置如何变成内核状态](2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（`ReCreateTun` 在 updateListeners 里的位置）
 - 源码：`listener/listener.go:528`（ReCreateTun → sing_tun.New）、`listener/sing_tun/server.go:139-560`（设备名/地址/stack 创建全链）、`listener/sing_tun/dns.go:20-60`（ShouldHijackDns 与两种劫持）、`listener/sing/sing.go:130-250`（NewConnection / NewPacket / handlePacket 桥接）、`config/config.go:273`（RawTun 字段）、`config/config.go:1687-1692`（地址默认取 fake-ip 段并 mask /30）、sing-tun 模块 `stack.go`（NewStack 分发）、`stack_system.go:65-160,419-450`（system 栈监听 + NAT 改写）、`stack_mixed.go`（mixed 组合）、`stack_gvisor_stub.go`（不带 tag 时的报错桩）、`tun.go:71-72`、`redirect.go:13-14`（路由表/rule/fwmark 默认值）
 
 ## 自测题

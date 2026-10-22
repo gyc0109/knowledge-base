@@ -170,7 +170,7 @@ provider lab-sub ：Fetcher(本地缓冲文件→url 拉取→hash 比较) ─ i
 
 ## 参考资料
 
-- 前置：[mihomo 三个核心接口验证](../2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（Unwrap 的组穿透语义——本阶段「组拿不到拨号失败」的根源）、[出站与协议精读](../2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md)（成员的真实拨号沉淀）
+- 前置：[mihomo 三个核心接口验证](2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（Unwrap 的组穿透语义——本阶段「组拿不到拨号失败」的根源）、[出站与协议精读](2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md)（成员的真实拨号沉淀）
 - 后续：阶段 9 控制面（本阶段的 API 正是 `hub/route` 的表层入口；`findProxyByName` 需要 name 在顶层 proxies map 里这个语义差也到时候看）
 - 源码：`adapter/outboundgroup/{groupbase,selector,urltest,fallback,loadbalance,parser}.go`（四类组+组基座+组构造）、`adapter/provider/{provider,parser,healthcheck,override}.go`（订阅装载与健康检查）、`component/resource/{fetcher,vehicle}.go`（拉取三级降级）、`component/profile/cachefile/cache.go`（bucket 结构）、`hub/executor/executor.go:310/443-468`（updateProxies / patchSelectGroup）
 

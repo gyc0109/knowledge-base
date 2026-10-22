@@ -188,6 +188,25 @@ bash .claude/hooks/archive-pending.sh; echo "exit=$?"
 #    确认都能进索引、该标 ⚠️ 的标上、stderr 有说明，跑完删掉临时文件并重跑
 ```
 
+**相对链接的写法**：同一目录里的笔记直接用文件名 `[x](2026-10-22-y.md)`；`../` 只有在确实要跳
+到**上一级目录**时才用（跨分类引用写清楚层级，如 `](../../linux/x.md)`）。`backlinks.json` 按笔记
+所在目录解析链接，多写一层 `../` **不会报错**——它只是静默地解析到不存在的路径，那篇笔记的反向
+链接就是空的。改完链接后跑一遍检查，输出里除了本文档的示例 `y.md` 不应该有别的东西：
+
+```bash
+python3 - <<'EOF'
+import re, pathlib
+root = pathlib.Path('.').resolve()
+for p in root.rglob('*.md'):
+    if any(x in p.parts for x in ('.git', 'mihomo', '.agents', 'node_modules')):
+        continue
+    for m in re.finditer(r"\[[^\]]+\]\(([^)]+\.md)(#[^)]*)?\)", p.read_text(encoding='utf-8')):
+        u = m.group(1)
+        if not u.startswith(('http://', 'https://')) and not (p.parent / u).resolve().exists():
+            print(f'{p.relative_to(root)} -> {u}')
+EOF
+```
+
 **周报的时间敏感性**：`report.py` 内部用 `date.today()` 推算「上周」，没有 `--date` 参数。跨周边界（比如周日深夜调试）重跑会生成新的一周，旧的那份不会自动删——这是留档设计，不是 bug。
 
 `scripts/__pycache__/` 是 `import` 脚本时产生的（直接执行不会），可以删。

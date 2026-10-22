@@ -170,9 +170,9 @@ proxy.DialContext(ctx, metadata.Pure() 若 L3)   ← ProxyAdapter 的实现（�
 
 ## 参考资料
 
-- 前置：[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（本篇接口的「消费方」就是它的九步）
+- 前置：[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（本篇接口的「消费方」就是它的九步）
 - 后续：阶段 4 listener/ 如何填 Metadata 的 Host（本篇 B/B′ 的 fake-ip 反查恰好是它的假想输入）；阶段 5 规则实现 Match 的套路
-- 与排错案例勾连：[ShellCrash DNS 覆写排查](../2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)——本篇实测的五号事实（fake-ip miss→丢包）是该案例中「fake-ip 池子损坏就整体不通」的源码佐证
+- 与排错案例勾连：[ShellCrash DNS 覆写排查](2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)——本篇实测的五号事实（fake-ip miss→丢包）是该案例中「fake-ip 池子损坏就整体不通」的源码佐证
 - 源码：`mihomo/constant/metadata.go`（28 字段）、`constant/adapters.go`（ProxyAdapter/Proxy）、`constant/rule.go`（Rule/RuleMatchHelper）、`context/{conn,packetconn,dns}.go`
 
 ## 自测题

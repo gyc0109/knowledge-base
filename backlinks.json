@@ -334,15 +334,48 @@
       "text": "Clash 学习实验区"
     }
   ],
-  "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md": [],
+  "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+      "text": "DNS 模块与 fake-ip"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
+      "text": "DNS 模块与 fake-ip"
+    }
+  ],
   "tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md": [
     {
       "from": "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
       "text": "ShellCrash DNS 覆写导致节点全部超时"
     },
     {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "ShellCrash DNS 覆写排错"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "ShellCrash DNS 覆写导致节点全部超时"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
+      "text": "ShellCrash DNS 覆写排查"
+    },
+    {
       "from": "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
       "text": "ShellCrash DNS 覆写导致节点全部超时"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
+      "text": "ShellCrash DNS 覆写排查"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
+      "text": "那篇案例"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
+      "text": "ShellCrash DNS 覆写排查"
     }
   ],
   "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
@@ -355,8 +388,30 @@
       "text": "TUN 与 sing_tun"
     }
   ],
-  "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md": [],
-  "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md": [],
+  "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+      "text": "UDP 全链路"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
+      "text": "UDP 全链路"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
+      "text": "mihomo 三个核心接口验证"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md",
+      "text": "mihomo 三个核心接口验证"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md",
+      "text": "mihomo 三个核心接口验证"
+    }
+  ],
   "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md": [
     {
       "from": "ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md",
@@ -373,14 +428,117 @@
     {
       "from": "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md",
       "text": "mihomo 内核源码导读"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
+      "text": "mihomo 内核源码导读"
     }
   ],
-  "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md": [],
-  "tech/network/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md": [],
-  "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md": [],
-  "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md": [],
+  "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
+      "text": "mihomo 源码环境"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
+      "text": "mihomo 源码环境"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md",
+      "text": "一条 TCP 连接在 tunnel 里的生命周期"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+      "text": "入站 listener 如何把 TCP 连接变成 Metadata"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
+      "text": "入站 listener 如何把 TCP 连接变成 Metadata"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
+      "text": "入站 listener 如何把连接变成 Metadata"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "出站与协议精读"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
+      "text": "出站与协议精读"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md",
+      "text": "出站与协议精读"
+    }
+  ],
   "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md": [],
-  "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md": [],
-  "tech/network/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md": [],
-  "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md": []
+  "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
+      "text": "策略组与订阅 provider"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "规则引擎"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
+      "text": "规则引擎"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+      "text": "配置如何变成内核状态"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+      "text": "配置如何变成内核状态"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
+      "text": "配置如何变成内核状态"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md",
+      "text": "配置如何变成内核状态"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
+      "text": "配置如何变成内核状态"
+    }
+  ]
 }

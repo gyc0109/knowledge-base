@@ -150,7 +150,7 @@ CORS → [secret? → authentication] （Bearer 恒时比较；WS 例外 token=�
 
 ## 参考资料
 
-- 前置：[配置如何变成内核状态](../2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（ApplyConfig 的完整次序——PUT 重载重跑的正是它）、[入站 listener 如何把连接变成 Metadata](../2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md)（ReCreateXxx 判定逻辑）、[策略组与订阅 provider](../2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md)（消耗本篇大半端点的上游层）
+- 前置：[配置如何变成内核状态](2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（ApplyConfig 的完整次序——PUT 重载重跑的正是它）、[入站 listener 如何把连接变成 Metadata](2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md)（ReCreateXxx 判定逻辑）、[策略组与订阅 provider](2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md)（消耗本篇大半端点的上游层）
 - 源码：`hub/route/{server,configs,proxies,groups,provider,connections}.go`（路由与各 family 的 handler）、`hub/executor/executor.go:129`（GetGeneral 读运行态）、`hub/executor/executor.go:186`（updateListeners 的 force 分家）、`component/log` 订阅广播
 
 ## 自测题

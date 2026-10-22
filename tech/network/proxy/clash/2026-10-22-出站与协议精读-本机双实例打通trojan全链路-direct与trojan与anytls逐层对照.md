@@ -123,7 +123,37 @@ func (c *Client) createOutboundTLSConnection(ctx) (net.Conn, error) {
 
 **协议特征一句话**：**Trojan 是一条会话一目标；AnyTLS 是一条会话多目标**。阶段 8 的 LoadBalance 「每次轮询换节点」与它完全不冲突——那是上层 AppRoutingModule 的事，各位协议层面就是这么一层。
 
-### 四、实验实录：本机 trojan 全链路
+### 四、UDP 出站：trojan 自有分帧 vs anytls 复用 UoT
+
+trojan 和 anytls 都没有「UDP 出站 socket」——**UDP 数据报被打包进 TCP/TLS 流传输**（UDP over TCP），所以两个出站都实现了 `ListenPacketContext` 并返回 `SupportUOT()=true`。但**分帧格式不是同一个**：
+
+```go
+// trojan（adapter/outbound/trojan.go:238）：拨一条流，目标写进流首，之后自成一帧
+c, _ := t.dialContext(ctx)
+c, _ = t.StreamConnContext(ctx, c, metadata)     // 目标地址写进 trojan 头
+pc := trojan.NewPacketConn(c)                     // transport/trojan/trojan.go:134
+
+// anytls（adapter/outbound/anytls.go:61）：先用「魔术目标」建流，再用 UoT 包一层
+c, _ := t.client.CreateProxy(ctx, uot.RequestDestination(2))   // 目标是 sp.v2.udp-over-tcp.arpa
+destination := M.SocksaddrFromNet(metadata.UDPAddr())
+return NewPacketConn(N.NewThreadSafePacketConn(
+    uot.NewLazyConn(c, uot.Request{Destination: destination})), t), nil
+```
+
+| | trojan | anytls |
+| --- | --- | --- |
+| 每帧格式 | `[socks5 地址][uint16 BE 长度][CRLF][payload]` | `[地址(可选)][uint16 BE 长度][payload]`（UoT v2） |
+| 地址字段 | 每帧都带 | `isConnect` 时省略，只在流首带一次 |
+| 大于 `maxLength`（8192） | `WritePacket` 拆成多帧、**每帧都带同一个地址**；读侧 `remain/rAddr` 把一帧拆给多次 read | 按 UoT 单帧处理，超长由上层缓冲决定 |
+| 归属 | trojan 协议自有（RFC 无定义，mihomo/trojan-go 约定） | sing 生态通用（vless/vmess/tuic 等共用 `common/uot`） |
+| 魔术目标 | 无，目标就在 trojan 头里 | `sp.v2.udp-over-tcp.arpa`（v2）/ `sp.udp-over-tcp.arpa`（v1） |
+
+两个必须知道的边界：
+
+1. **服务端要支持**。客户端写了 UoT 分帧不等于服务端会解——服务端（mihomo 的 trojan/anytls listener）要认同一个目标或魔术地址；对端是老版本/别的实现时，UDP 表现为「TCP 通、UDP 不通」。
+2. **TCP 上的 UDP 有队头阻塞**。一条流里的所有数据报共享重传队列，DNS 这种一问一答的小包没感觉，实时媒体会明显——这也是 sing-tun 的 `mixed` 栈要把 UDP 单独交给 gvisor 处理的原因（阶段 10 TUN 笔记）。
+
+### 五、实验实录：本机 trojan 全链路
 
 实验的三份文件（/tmp 下，不含真实凭据）：
 
@@ -190,8 +220,8 @@ curl → B 实例 mixed 入站 → match(MATCH) → trojan.DialContext
 
 ## 参考资料
 
-- 前置：[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（DialContext 的七次重试外层）、[规则引擎](../2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md)（match 决定用哪个出站）
-- 相互：[mihomo 三个核心接口验证](../2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（`IsL3Protocol`、SupportUOT、Unwrap 语义对照）
+- 前置：[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（DialContext 的七次重试外层）、[规则引擎](2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md)（match 决定用哪个出站）
+- 相互：[mihomo 三个核心接口验证](2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md)（`IsL3Protocol`、SupportUOT、Unwrap 语义对照）、[UDP 全链路](2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md)（`ListenPacketContext` 的调用方——第四节的 UoT 流最终由它开始发数据报）
 - 阶段 7 将解析 `dialer.WithResolver(resolver.DirectHostResolver)` 里的 DNS 能力
 - 源码：`adapter/outbound/{direct,trojan,anytls}.go`、`transport/trojan/trojan.go`（报文头 + UDP 帧）、`transport/anytls/client.go`（会话与 padding）、`component/dialer/`（实际握手的拨号器，不展开）
 
@@ -200,5 +230,5 @@ curl → B 实例 mixed 入站 → match(MATCH) → trojan.DialContext
 1. trojan 客户端发到服务端的首帧 56 字节是怎么算出来的？如果用 `sha256` 代替 `sha224` 会怎样？
 2. trojan 出站的拨号（dialer.DialContext → TLS 握手 → 写头）发生在 `helper.ResolveIP()` 之前还是之后？这意味着 IP 类规则写在 CONNECT 链路前面会多付什么代价？
 3. anytls 的「一条会话多目标」是谁在 TLS 层里把这些流切开来的？它每次新建会话走 `createOutboundTLSConnection`，首个包 padding 变长对什么有效？
-4. trojan UDP 为什么支持 UDP-over-TCP（`SupportUOT()=true`）？它是在协议的哪一段上多分一帧？
+4. trojan 与 anytls 的 UDP 都跑在 TCP 流上，但两者分帧各差哪些字段？trojan 的帧为什么要带 CRLF、超长 payload 拆分时每帧地址为什么必须重复？
 5. 本机双实例实验为什么报「path is not subpath of home directory」？它和 SAFE_PATHS 是什么关系？

@@ -1,0 +1,24 @@
+# 最小可跑配置：只开 mixed 入站 + DIRECT 出站，用来验证编译产物和读码实验
+# 用法：/tmp/mihomo-lab -d lab -f lab/config.yaml
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+external-controller: 127.0.0.1:9090
+secret: ""
+
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/15
+  default-nameserver: [ 223.5.5.5 ]
+  nameserver: [ 223.5.5.5, 1.1.1.1 ]
+
+proxies: []
+proxy-groups: []
+
+rules:
+  - MATCH,DIRECT

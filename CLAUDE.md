@@ -49,7 +49,7 @@ python3 scripts/report.py --print # 同上，额外把 MD 打到终端
 | 文件 | 由谁生成 | 内容 |
 | --- | --- | --- |
 | `INDEX.md` | build_index | 首页：待解决 + 最新 + 分类/标签概览 |
-| `CATEGORIES.md` | build_index | 两级分类树 |
+| `CATEGORIES.md` | build_index | 分类树（默认两级，专项目录可再深一层） |
 | `TAGS.md` | build_index | 标签 → 文章 |
 | `TIMELINE.md` | build_index | 按年月倒序 |
 | `search.html` | build_index | 自包含全文搜索页（内联 JSON + vanilla JS） |
@@ -62,12 +62,12 @@ python3 scripts/report.py --print # 同上，额外把 MD 打到终端
 
 手写文件：`README.md`、`ABOUT.md`、`TEMPLATE.md`、`CLAUDE.md`，以及各分类目录下的笔记。
 
-脚本靠顶部的 `HANDWRITTEN` / `GENERATED` 两个集合，外加跳过 `scripts/` 目录、`reports/` 目录和点目录，来区分二者。**新增手写文件（如 `CHANGELOG.md`）必须加进 `HANDWRITTEN`**，否则会被当成笔记收进索引。
+脚本靠顶部的 `HANDWRITTEN` / `GENERATED` 两个集合，外加跳过 `scripts/` 目录、`reports/` 目录、点目录，以及**内含 `.git` 的子目录（克隆进来的源码副本，见学习专项）**，来区分笔记与其他文件。**新增手写文件（如 `CHANGELOG.md`）必须加进 `HANDWRITTEN`**，否则会被当成笔记收进索引。
 
 ### 跨文件的不变量
 
 1. **字段名集中在脚本顶部的 `F_*` 常量**。改字段名只动常量，不要在别处写字面量。同一个字段名同时出现在三处，需同步：脚本常量、`TEMPLATE.md`、`README.md` 的 frontmatter 说明。
-2. **目录路径 == `category` 值**（两级，如 `tech/linux`）。脚本校验一致性，不符则标 ⚠️ 并把原因打到 stderr，但**仍按 frontmatter 归类**（frontmatter 是唯一事实来源）。
+2. **目录路径 == `category` 值**（默认两级如 `tech/linux`；需要自带代码/草稿的专项可以再深，如 `tech/network/proxy/clash` —— `proxy` 是代理工具总目录，下面按工具分 `clash/`、`v2ray/`）。脚本校验一致性，不符则标 ⚠️ 并把原因打到 stderr，但**仍按 frontmatter 归类**（frontmatter 是唯一事实来源）。加深只用于长期折腾、且中间层有明确归类的方向，普通笔记仍用两级，避免分类树失去导航作用。
 3. **分类是自动发现的**——新建目录不需要改代码，但要同步 `README.md` 的分类表。
 4. **必填字段** `title` / `date` / `category` / `status`，缺任意一个标 ⚠️ 并在 stderr 提示。
 5. **输出必须幂等**——同一天重复运行，所有生成物逐字节一致。改渲染逻辑后务必验证（见文末）。

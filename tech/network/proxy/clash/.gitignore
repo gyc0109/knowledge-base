@@ -1,0 +1,8 @@
+# 源码副本与构建产物（不要在仓库里跟踪）
+mihomo/
+clash/
+cache.db
+*.log
+*.pcap
+*.pcapng
+__pycache__/

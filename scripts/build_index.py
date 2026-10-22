@@ -2,7 +2,7 @@
 """扫描知识库里的笔记，重新生成四个索引页。
 
     INDEX.md       首页：待解决 + 最新文章 + 分类/标签概览
-    CATEGORIES.md  分类页：两级分类树
+    CATEGORIES.md  分类页：分类树（默认两级，专项目录可再深若干层）
     TAGS.md        标签页：标签 -> 文章
     TIMELINE.md    时间线：按年月倒序
 
@@ -22,6 +22,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = Path(__file__).resolve().parent
+
+
+def code_dirs() -> set[Path]:
+    """源码副本目录：内含 .git 的子目录视为克隆进来的仓库，整体跳过。
+
+    学习专项目录（如 tech/network/proxy/clash/mihomo/）里放着源码副本，
+    里面的 .md（说明、LICENSE、报告）不是笔记，也不该进索引。仓库根目录
+    自己的 .git 要排除，否则全库都会被跳过。
+    """
+    found = set()
+    for git in ROOT.rglob(".git"):
+        parent = git.parent
+        if parent != ROOT:
+            found.add(parent)
+    return found
+
+
+CLONE_DIRS = code_dirs()
 
 # ---------------------------------------------------------------- 字段名
 # 与 VanBlog 的导入格式对齐，这样以后要把内容发成博客时不用重排字段。
@@ -105,6 +123,8 @@ def collect_notes() -> list[dict]:
             continue
         if SCRIPTS_DIR in path.parents:
             continue
+        if any(path.is_relative_to(d) for d in CLONE_DIRS):
+            continue
         if any(part.startswith(".") for part in rel.parts):
             continue
         if "reports" in rel.parts:
@@ -142,6 +162,16 @@ def sort_notes(notes: list[dict]) -> list[dict]:
 def group_key(category: str) -> str:
     """取一级分类。`tech/linux` -> `tech`；`misc` -> `misc`。"""
     return category.split("/")[0] if category else "(未分类)"
+
+
+def sub_label(category: str, group: str) -> str:
+    """去掉一级分类前缀，`tech/network/proxy/clash` -> `proxy/clash`。
+
+    默认分类是两级，专项目录（如 tech/network/proxy/clash）会更深；
+    展示时统一去掉大类前缀，避免子标题把 `tech` 也带出来。
+    """
+    prefix = f"{group}/"
+    return category[len(prefix):] if category.startswith(prefix) else category
 
 
 def warn(note: dict) -> str:
@@ -199,7 +229,9 @@ def render_home(notes: list[dict]) -> str:
             if len(subs) == 1 and next(iter(subs)) == name:
                 sub_text = "—（单级）"
             else:
-                sub_text = "、".join(f"{s} ({c})" for s, c in sorted(subs.items()))
+                sub_text = "、".join(
+                    f"{sub_label(s, name)} ({c})" for s, c in sorted(subs.items())
+                )
             lines.append(f"| **{name}** | {len(groups[name])} | {sub_text} |")
     else:
         lines.append("_还没有笔记。_")
@@ -241,7 +273,7 @@ def render_categories(notes: list[dict]) -> str:
 
         for sub in sorted(subs, key=lambda s: (-len(subs[s]), s)):
             if not flat:
-                lines += [f"### {sub} ({len(subs[sub])})", ""]
+                lines += [f"### {sub_label(sub, name)} ({len(subs[sub])})", ""]
             lines += ["| 日期 | 标题 | 状态 | 标签 |", "| --- | --- | --- | --- |"]
             for note in sort_notes(subs[sub]):
                 lines.append(

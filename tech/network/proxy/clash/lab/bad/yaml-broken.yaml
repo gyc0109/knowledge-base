@@ -1,0 +1,9 @@
+mixed-port: 7890
+mode: rule
+dns:
+  enable: true
+  nameserver:
+    - 223.5.5.5
+   - 1.1.1.1
+rules:
+  - MATCH,DIRECT

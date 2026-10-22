@@ -1,0 +1,34 @@
+title,date,category,tags,status,path
+怎么往这个知识库里记一条问题：先翻旧笔记、同一主题归一篇、标题要写全,2026-09-23,misc,元|使用说明,resolved,misc/2026-09-23-怎么往知识库里记一条问题.md
+华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比,2026-10-08,ops/deploy,华为|交换机|IRF|VPN实例|BFD|MAD|uRPF|接入层|Comware|SSH|stelnet|ACL,open,ops/deploy/2026-10-08-华为接入交换机配置归纳.md
+华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口,2026-10-10,ops/deploy,华为|交换机|Comware|端口流量|Peak rate|flow-interval|利用率|SNMP|NetStream,open,ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md
+推送连续被分类器的临时故障挡住：怎么分清临时故障与内容违规，以及怎么重试,2026-09-25,ops/tools,内容审核|分类器|推送|git|排错,resolved,ops/tools/2026-09-25-推送被分类器临时故障挡住.md
+Docker 常用指令：镜像、容器、数据卷、网络、清理五条线，外加底层机制、网络全链路与实验测试,2026-09-29,ops/tools,docker|容器|命令速查|运维,resolved,ops/tools/2026-09-29-Docker-常用指令速查.md
+gh auth login 与 GitHub 私库认证：credential helper 让 git clone 不再手贴 token,2026-10-01,ops/tools,gh|GitHub|认证|credential-helper|git|SSH|token|私有仓库|排错|CI,open,ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md
+CMAKE_BUILD_TYPE=Release 做什么用：优化等级、NDEBUG 陷阱与三种传参方式,2026-10-07,ops/tools,CMake|编译|构建|优化,resolved,ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md
+JSON 不能加注释：标准不支持，但有多种变通方案,2026-10-08,ops/tools,JSON|JSONC|JSON5|配置|注释|YAML|TOML,open,ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md
+LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别,2026-09-24,tech/ai,LiteLLM|LLM网关|模型路由|OpenAI兼容|AI基础设施,resolved,tech/ai/2026-09-24-LiteLLM-是什么.md
+rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用,2026-09-24,tech/linux,rc-local|systemd|开机自启|初始化|linux|排错,resolved,tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md
+文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑,2026-09-25,tech/linux,shell|rm|命令行|排错|文件名|陷阱,resolved,tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md
+KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具,2026-09-26,tech/linux,kde|plasma|kali|息屏|黑屏|屏保|锁屏|powerdevil|kscreenlocker|排错,resolved,tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md
+dd 命令做什么用：复制、转换、测试磁盘性能,2026-10-01,tech/linux,dd|磁盘|性能测试|备份|镜像|命令行,resolved,tech/linux/2026-10-01-dd-命令做什么用.md
+查看磁盘使用量和可用空间：df、du 和那几个坑,2026-10-01,tech/linux,磁盘|硬盘|空间|df|du|inode|ncdu|排错,resolved,tech/linux/2026-10-01-查看磁盘使用量和可用空间.md
+lsof 怎么用：输出解读、筛选规则、常用场景和实测示例,2026-10-05,tech/linux,lsof|进程|端口|排错|文件句柄|磁盘|fd,resolved,tech/linux/2026-10-05-lsof-怎么用-常用场景.md
+iperf3 是什么与怎么用：连接模型、输出每一列怎么读、TCP 与 UDP 怎么选、常用参数、压测踩坑与排错,2026-09-23,tech/network,iperf3|网络|带宽测试|性能|tcp|udp|压测,resolved,tech/network/2026-09-23-iperf3-带宽测试工具.md
+BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法,2026-09-24,tech/network,BIRD|BGP|birdc|路由过滤|过滤器|路由守护进程,open,tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md
+OpenVPN 报 User authentication failed 是什么意思：怎么区分认证失败与其它 TLS 错误、客户端与服务端日志怎么读、配置与证书怎么核对,2026-09-24,tech/network,openvpn|认证|TLS|网络排错,open,tech/network/2026-09-24-openvpn-user-authentication-failed.md
+学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建,2026-09-24,tech/network,BIRD|BGP|路由协议|学习路径|OSPF,open,tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md
+DNS 记录类型：A 与 AAAA 是什么，为什么两个都要配,2026-09-29,tech/network,DNS|域名解析|A记录|AAAA|IPv6|Happy-Eyeballs|dig,open,tech/network/2026-09-29-DNS-A与AAAA记录详解.md
+DNS 各类记录值有什么用：A / AAAA / CNAME / NS / SOA / MX / SRV / TXT / PTR / CAA / HTTPS 各管什么，以及 DNSSEC 如何防伪造,2026-09-29,tech/network,DNS|域名解析|MX|TXT|NS|SOA|SRV|PTR|CAA|DKIM|SPF|DMARC|SVCB|DNSSEC|邮件,open,tech/network/2026-09-29-DNS-记录类型各自有什么用.md
+HTTP 请求在网线上长什么样：curl 怎么把命令行变成报文,2026-09-29,tech/network,HTTP|curl|报文|请求行|Content-Length|HTTP2|HPACK|ALPN|TCP|排错,open,tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md
+Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查,2026-09-29,tech/network,bonding|网卡绑定|LACP|802.3ad|active-backup|balance-rr|balance-alb|Linux|高可用,open,tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md
+QoS CAR 流量监管怎么用：cir / cbs / pir / pbs 参数拆解、令牌桶与突发时间计算、双色与三色监管、CAR 与 GTS 的区别,2026-09-29,tech/network,QoS|CAR|流量监管|令牌桶|华为|H3C,open,tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md
+curl 常用参数与替代 Postman：一条命令顶掉整个 Postman,2026-09-29,tech/network,curl|HTTP|Postman|命令行|API调试|排错|脚本,open,tech/network/2026-09-29-curl-常用参数与替代Postman.md
+tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速,2026-09-29,tech/network,tc|流量控制|限速|TBF|HTB|netem|iptables|分流|flower|u32|fw|Linux|QoS,open,tech/network/2026-09-29-tc-流量控制限速详解.md
+ss 与 netstat 查看网络连接的区别与选择,2026-10-05,tech/network,ss|netstat|网络排查|端口占用|iproute2|net-tools|TIME_WAIT,open,tech/network/2026-10-05-ss-与-netstat-查看网络连接的区别与选择.md
+Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解,2026-10-08,tech/network,路由表|ip rule|策略路由|多宿主|负载均衡|网络命名空间|FIB|交换机|MAC地址表|VLAN|三层交换机,open,tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md
+WireGuard VPN 介绍与配置：内核态实现、Noise 协议与多 peer 组网,2026-10-08,tech/network,WireGuard|VPN|UDP|加密|隧道|内核态|Noise协议,open,tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md
+arp 命令：查看与操作 ARP 缓存，静态绑定与 ip neigh 现代替代,2026-10-08,tech/network,arp|ARP缓存|MAC地址|net-tools|iproute2|ip neigh|静态绑定,open,tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md
+arping 命令介绍：L2 层主机探测、IP 冲突检测与主动 ARP,2026-10-08,tech/network,arping|ARP|网络排查|IP冲突|主机探测|iputils,open,tech/network/2026-10-08-arping-命令介绍.md
+telnet 命令介绍：远程登录、端口连通性测试与协议调试,2026-10-08,tech/network,telnet|端口测试|协议调试|远程登录|TCP|明文传输,open,tech/network/2026-10-08-telnet-命令介绍.md
+DDoS 会导致服务器连接数突增吗：按攻击层分三类、syncookies 的抑制作用，以及连接数高企时怎么区分网络攻击与应用侧问题,2026-10-09,tech/network,DDoS|SYN flood|连接数|SYN_RECV|syncookies|半连接|CC攻击|流量型攻击|conntrack|CLOSE_WAIT|CPU-si|排障,open,tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md

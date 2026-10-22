@@ -11,7 +11,7 @@ frontmatter 的字段名也对齐了 [VanBlog](https://github.com/Mereithhh/vanb
 | 页面 | 内容 |
 | --- | --- |
 | [INDEX.md](INDEX.md) | 首页：待解决 + 最新文章 + 分类/标签概览 |
-| [CATEGORIES.md](CATEGORIES.md) | 分类页：两级分类树 |
+| [CATEGORIES.md](CATEGORIES.md) | 分类页：分类树（默认两级，专项目录可再深一层） |
 | [TAGS.md](TAGS.md) | 标签页：标签 → 文章 |
 | [TIMELINE.md](TIMELINE.md) | 时间线：按年月倒序 |
 | [ABOUT.md](ABOUT.md) | 关于：这个库为什么这么组织 |
@@ -31,14 +31,21 @@ knowledge-base/
 ├── scripts/build_index.py               生成脚本
 ├── tech/                                大类
 │   ├── linux/  python/  java/  frontend/
-│   └── database/  network/  ai/
+│   ├── database/  network/  ai/
+│   └── network/proxy/clash/             代理专项（按工具分层，见下）
 ├── ops/
 │   └── deploy/  tools/
 └── misc/                                归不了类的
 ```
 
-分类两级，目录路径就是分类名。`category` 字段写成完整路径（`tech/linux`）——脚本会校验
+分类默认两级，目录路径就是分类名。`category` 字段写成完整路径（`tech/linux`）——脚本会校验
 它和文件所在目录是否一致，不一致标 ⚠️。
+
+某个方向内容多到需要自带示例代码、抓包记录、草稿时，允许在大类下继续分层建**专项目录**。
+典型是代理工具：`tech/network/proxy/` 做总目录，下面按工具分 `clash/`、`v2ray/`，笔记的
+`category` 写全路径（`tech/network/proxy/clash`），索引里按 `proxy/clash` 显示。往下分层的
+前提是**中间那层有清晰的归类意义**（这里是「代理工具」），普通笔记仍然只用两级——层次一多，
+分类树就失去了导航作用。
 
 ## 怎么记一条问题
 
@@ -62,7 +69,7 @@ knowledge-base/
 
 | 大类 | 放什么 | 现有子类 |
 | --- | --- | --- |
-| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network、ai |
+| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network（含 `network/proxy/clash`）、ai |
 | `ops/` | 部署运维与工具链 | deploy、tools |
 | `misc/` | 暂时归不了类的 | —（单级） |
 
@@ -72,7 +79,7 @@ knowledge-base/
 ---
 title: 磁盘满了怎么排查
 date: 2026-09-23
-category: tech/linux        # 单值，两级用 / 分隔
+category: tech/linux        # 单值，层级用 / 分隔
 tags: [磁盘, 排查]           # 多值
 status: open                # 知识库自有：open 未解决 / resolved 有结论
 ---

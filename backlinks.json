@@ -4,12 +4,26 @@
     {
       "from": "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
       "text": "华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比"
+    },
+    {
+      "from": "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+      "text": "华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比"
     }
   ],
   "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md": [
     {
+      "from": "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+      "text": "华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口"
+    },
+    {
       "from": "tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md",
       "text": "华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口"
+    }
+  ],
+  "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md": [
+    {
+      "from": "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
+      "text": "H3C 交换机链路聚合：port link-aggregation group 的用法、二层与三层聚合、静态与 LACP 对比"
     }
   ],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [
@@ -156,7 +170,16 @@
       "text": "HTTP 报文结构与 curl 参数映射"
     }
   ],
-  "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [],
+  "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
+    {
+      "from": "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+      "text": "Linux bonding 网卡绑定"
+    },
+    {
+      "from": "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+      "text": "Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查"
+    }
+  ],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [
     {
       "from": "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
@@ -320,6 +343,16 @@
     {
       "from": "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
       "text": "ShellCrash DNS 覆写导致节点全部超时"
+    }
+  ],
+  "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
+      "text": "TUN 与 sing_tun"
+    },
+    {
+      "from": "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md",
+      "text": "TUN 与 sing_tun"
     }
   ],
   "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md": [],

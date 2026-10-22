@@ -1,13 +1,15 @@
 # 时间线
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-22，共 55 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-22，共 57 篇。**不要手工编辑本文件。**
 
-## 2026-10 (37)
+## 2026-10 (39)
 
 - **22日** [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/network/proxy/clash` · open
 - **22日** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/network/proxy/clash` · resolved
+- **22日** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy` · open
 - **22日** [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) — `ops/tools` · resolved
 - **22日** [ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证](tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) — `tech/network/proxy/clash` · resolved
+- **22日** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/network/proxy/clash` · resolved
 - **22日** [UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照](tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md) — `tech/network/proxy/clash` · resolved
 - **22日** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/network/proxy/clash` · resolved
 - **22日** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/network/proxy/clash` · resolved

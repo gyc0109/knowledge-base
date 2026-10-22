@@ -21,6 +21,14 @@
     <summary>mihomo, 源码阅读, DNS, fake-ip, DoH</summary>
   </entry>
   <entry>
+    <title>H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比</title>
+    <link href="ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md"/>
+    <id>ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md</id>
+    <updated>2026-10-22T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>H3C, 链路聚合, link-aggregation, Bridge-Aggregation, Route-Aggregation, LACP, 交换机, 高可用, 负载分担</summary>
+  </entry>
+  <entry>
     <title>SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数</title>
     <link href="ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md"/>
     <id>ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md</id>
@@ -35,6 +43,14 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/network/proxy/clash"/>
     <summary>ShellCrash, Clash, mihomo, DNS, OpenWrt, 排错, proxy-server-nameserver, DoH</summary>
+  </entry>
+  <entry>
+    <title>TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系</title>
+    <link href="tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md"/>
+    <id>tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md</id>
+    <updated>2026-10-22T00:00:00Z</updated>
+    <category term="tech/network/proxy/clash"/>
+    <summary>mihomo, 源码阅读, TUN, sing-tun, 透明代理</summary>
   </entry>
   <entry>
     <title>UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照</title>
@@ -147,21 +163,5 @@
     <updated>2026-10-20T00:00:00Z</updated>
     <category term="tech/network"/>
     <summary>SDN, SD-WAN, WireGuard, VNI, BGP, ASN, transit, branch, ECMP, 路由表, Overlay, 隧道, 网络规划</summary>
-  </entry>
-  <entry>
-    <title>SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照</title>
-    <link href="tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md"/>
-    <id>tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md</id>
-    <updated>2026-10-20T00:00:00Z</updated>
-    <category term="tech/network"/>
-    <summary>SDN, VXLAN, VNI, VTEP, SVI, EVPN, Overlay, BGP, ECMP, ARP抑制, MTU, 路由表</summary>
-  </entry>
-  <entry>
-    <title>mpstat 介绍：逐核心的 CPU 时间去向、十个百分比列怎么读，以及与 top/vmstat/sar/pidstat/iostat 的横向对比</title>
-    <link href="tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md"/>
-    <id>tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md</id>
-    <updated>2026-10-16T00:00:00Z</updated>
-    <category term="tech/linux"/>
-    <summary>mpstat, sysstat, CPU, 性能, 排查, 虚拟机</summary>
   </entry>
 </feed>

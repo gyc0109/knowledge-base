@@ -286,6 +286,7 @@ HandleUDPPacket (tunnel.go:102)
 
 - 前置：[一条 TCP 连接在 tunnel 里的生命周期](../2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（resolveMetadata / preHandleMetadata 的 TCP 侧原貌——本篇的 UDP 是它的镜像；`processUDP` 和 TCP 的队列是同代的第 37/181 行两个常量）、[入站 listener 如何把 TCP 连接变成 Metadata](../2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md)（mixed / 各类型入站如何「报到」）
 - 相互：[DNS 模块与 fake-ip](../2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md)（DNS 明文 UDP 是本篇所有实测包的载荷）、[出站与协议精读](../2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md)（`proxy.ListenPacketContext` 对每个出站协议有各自的 UDP 实现——trojan 的在 `adapter/outbound/trojan.go:238` 的 `ListenPacketContext`，不在 `transport/trojan` 目录）
+- 后续：[TUN 与 sing_tun](2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md)（本篇的 TPROXY 对照之外，TUN 这条更主流的透明路径；UDP 数据报最终汇入同一段 `handleUDPConn`）
 - 源码：`tunnel/tunnel.go:36-44,63`（队列与超时常量）、`tunnel/tunnel.go:83-114`（initUDP worker 池 + HandleUDPPacket 分片）、`tunnel/tunnel.go:411-467`（processUDP → handleUDPConn 首包拨号全路径）、`tunnel/connection.go:8-72`（packetSender / 目的 NAT 双表）、`tunnel/connection.go:104-160`（Process/Send/dropAll/Send 队满语义）、`tunnel/connection.go:152-190`（handleUDPToRemote 的回包 deadline 刷新 + handleUDPToLocal 下行还原）、`constant/adapters.go:295-315`（PacketAdapter.Key = SNAT 键）、`listener/tproxy/{tproxy_iptables,tproxy,udp_linux,packet}.go`（iptables 规则生成 + OOB 取原目的 + NAT 复用 socket）
 - 示例：`examples/socks_udp_assoc.py`（本篇实验客户端：握手 + 分帧 + 极简 DNS 解析三合一）
 

@@ -74,7 +74,7 @@ curl -x http://127.0.0.1:7890 -I https://example.com
 - [x] 阶段 7 DNS 与 fake-ip：[DNS 模块与 fake-ip](2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md)（四路 resolver 注入 + 中间件链 + 双上游并发与 fake-ip 池反查实测）
 - [x] 阶段 8 策略组与订阅：[策略组与订阅 provider](2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md)（四类组挑选算法实测 + fallback 切换延迟根因 + provider 热更新/store-selected）
 - [x] 阶段 9 控制面：[控制面 REST API](2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md)（路由认证全景 + PATCH/PUT force 语义实测 + 流式 logs/traffic）
-- [x] 阶段 10（可选）UDP 与透明代理：[UDP 全链路](2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md)（哈希分片队列 + 目的 NAT + SOCKS5 UDP ASSOCIATE 实测 + TPROXY 读码对照；TUN/sing_tun 未做，另行展开）
+- [x] 阶段 10（可选）UDP 与透明代理：[UDP 全链路](2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md)（哈希分片队列 + 目的 NAT + SOCKS5 UDP ASSOCIATE 实测 + TPROXY 读码对照）→ [TUN 与 sing_tun](2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md)（gvisor/system 双栈实测 + DNS 劫持 + auto-route/auto-redirect）
 
 **真实案例**
 

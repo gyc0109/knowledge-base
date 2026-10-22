@@ -2,12 +2,20 @@
   "misc/2026-09-23-怎么往知识库里记一条问题.md": [],
   "ops/deploy/2026-10-08-华为接入交换机配置归纳.md": [
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
+    "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
     "ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md",
     "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
   "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md": [
+    "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
+    "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
+    "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
+  ],
+  "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md": [
+    "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
+    "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
     "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
     "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
@@ -135,9 +143,11 @@
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
   ],
   "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
+    "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
     "tech/network/2026-09-29-tc-流量控制限速详解.md"
   ],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [
+    "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
     "tech/network/2026-09-29-tc-流量控制限速详解.md"
@@ -158,6 +168,7 @@
     "tech/network/2026-10-08-arping-命令介绍.md"
   ],
   "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md": [
+    "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
@@ -204,8 +215,8 @@
     "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"
   ],
   "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md": [
     "tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
@@ -218,6 +229,13 @@
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"
+  ],
+  "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
+    "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
+    "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
+    "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
     "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
   ],
@@ -226,7 +244,7 @@
     "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md"
   ],
   "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md": [
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
@@ -239,8 +257,8 @@
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
   ],
   "tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md": [
     "tech/network/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
@@ -254,35 +272,35 @@
     "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
     "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md"
   ],
   "tech/network/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md": [
     "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
   ],
   "tech/network/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md": [
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
     "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
+    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
   ],
   "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md": [
     "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"
   ],
   "tech/network/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md": [
     "tech/network/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
     "tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
-    "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"
+    "tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"
   ],
   "tech/network/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md": [
     "tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",

@@ -596,3 +596,4 @@ cat /sys/class/net/bond0/bonding/slaves   # slave 加进来了吗
 - [netplan bond 官方文档](https://netplan.readthedocs.io/en/stable/netplan-yaml/#bonds)
 - [netplan 官方文档](https://netplan.readthedocs.io/)
 - [Red Hat — Configuring Channel Bonding](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/configuring-channel-bonding)
+- [H3C 交换机链路聚合：port link-aggregation group 的用法、二层与三层聚合、静态与 LACP 对比](../../ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md)

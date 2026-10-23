@@ -48,7 +48,7 @@ tech/proxy/sing-box/
 
 - [x] 启动与配置加载：[JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载](2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md)
 - [x] 一条连接的生命周期：[从 Accept 到 relay 的八步链路、连接 ID 日志与规则命中实测](2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md)
-- [ ] 核心抽象：`adapter/` 的 Inbound / Outbound / Router / StartStage 接口与元数据结构
+- [x] 核心抽象：[Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo 对照](2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md)
 - [ ] 入站：`inbounds` 的 `type` 如何构造连接与元数据（mixed / socks / http 对照）
 - [ ] 路由：`route.rules` 的匹配顺序、逻辑规则、`rule_set` 与 `final` 兜底
 - [ ] 出站与协议：`direct` / `block` / `selector` / `urltest` 与 trojan 全链路

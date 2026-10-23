@@ -410,6 +410,10 @@
     {
       "from": "tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md",
       "text": "mihomo 三个核心接口验证"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md",
+      "text": "mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包"
     }
   ],
   "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md": [
@@ -573,5 +577,11 @@
       "text": "sing-box 阶段 1 启动与配置加载"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md": []
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md",
+      "text": "sing-box 阶段 2 一条连接的生命周期"
+    }
+  ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md": []
 }

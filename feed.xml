@@ -61,6 +61,14 @@
     <summary>sing-box, 源码阅读, 出站, trojan, TLS, fallback, 多路复用</summary>
   </entry>
   <entry>
+    <title>sing-box 阶段 7 DNS：type 化的 servers 与两套规则引擎、缓存键的三要素、fake-ip 的分配与反查还原</title>
+    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md"/>
+    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="tech/proxy/sing-box"/>
+    <summary>sing-box, 源码阅读, DNS, fake-ip, 缓存</summary>
+  </entry>
+  <entry>
     <title>Clash 学习实验区：目录约定、100 行教学代理与源码对照路线</title>
     <link href="tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"/>
     <id>tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>mihomo, 源码阅读, listener, HTTP代理, SOCKS5</summary>
-  </entry>
-  <entry>
-    <title>出站与协议精读：Direct→Trojan→AnyTLS 逐层对照，本机双实例打通 trojan 全链路（服务端/客户端/协议报文结构）</title>
-    <link href="tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md"/>
-    <id>tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, trojan, anytls, TLS</summary>
   </entry>
 </feed>

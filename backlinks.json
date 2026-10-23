@@ -342,6 +342,10 @@
     {
       "from": "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
       "text": "DNS 模块与 fake-ip"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
+      "text": "DNS 模块与 fake-ip：中间件链与双上游并发和 fake-ip 池反查还原"
     }
   ],
   "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md": [
@@ -619,7 +623,17 @@
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md",
       "text": "sing-box 阶段 5 路由"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
+      "text": "阶段 5 路由"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md": []
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
+      "text": "阶段 6 出站与协议"
+    }
+  ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md": []
 }

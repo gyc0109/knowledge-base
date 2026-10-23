@@ -50,7 +50,7 @@ tech/proxy/sing-box/
 - [x] 一条连接的生命周期：[从 Accept 到 relay 的八步链路、连接 ID 日志与规则命中实测](2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md)
 - [x] 核心抽象：[Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo 对照](2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md)
 - [x] 入站：[mixed 的首字节分派、socks4/4a/5 与 HTTP 代理四种形态、CONNECT 应答时机、sniff 与入站协议的两层区分](2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md)
-- [ ] 路由：`route.rules` 的匹配顺序、逻辑规则、`rule_set` 与 `final` 兜底
+- [x] 路由：[组内或/组间与的字段语义、type logical 与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md)
 - [ ] 出站与协议：`direct` / `block` / `selector` / `urltest` 与 trojan 全链路
 - [ ] DNS：`dns.servers` / `dns.rules` 与 fake-ip
 - [ ] 组与订阅：`selector` / `urltest` 的挑选算法与 provider

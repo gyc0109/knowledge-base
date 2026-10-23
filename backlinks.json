@@ -545,6 +545,14 @@
     {
       "from": "tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
       "text": "规则引擎"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md",
+      "text": "规则引擎：从 YAML 字符串到 Rule 对象"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md",
+      "text": "规则引擎：从 YAML 字符串到 Rule 对象"
     }
   ],
   "tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md": [
@@ -597,5 +605,11 @@
       "text": "sing-box 阶段 3 核心抽象"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md": []
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md",
+      "text": "sing-box 阶段 4 入站"
+    }
+  ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md": []
 }

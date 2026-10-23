@@ -21,6 +21,14 @@
     <summary>sing-box, 源码阅读, 配置, 启动流程, 生命周期, Go</summary>
   </entry>
   <entry>
+    <title>sing-box 阶段 2 一条连接的生命周期：从 Accept 到双向 relay 的八步链路、连接 ID 日志与规则命中实测</title>
+    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md"/>
+    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="tech/proxy/sing-box"/>
+    <summary>sing-box, 源码阅读, 连接生命周期, 日志, 路由, Go</summary>
+  </entry>
+  <entry>
     <title>Clash 学习实验区：目录约定、100 行教学代理与源码对照路线</title>
     <link href="tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"/>
     <id>tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>mihomo, 源码阅读, 配置, 启动流程, Go</summary>
-  </entry>
-  <entry>
-    <title>Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制</title>
-    <link href="ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md"/>
-    <id>ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md</id>
-    <updated>2026-10-21T00:00:00Z</updated>
-    <category term="ops/tools"/>
-    <summary>Python, http.server, HTTP, 静态文件, 本地服务, 局域网</summary>
   </entry>
 </feed>

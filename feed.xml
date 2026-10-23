@@ -69,6 +69,14 @@
     <summary>sing-box, 源码阅读, DNS, fake-ip, 缓存</summary>
   </entry>
   <entry>
+    <title>sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事</title>
+    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md"/>
+    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="tech/proxy/sing-box"/>
+    <summary>sing-box, 源码阅读, 策略组, urltest, 订阅</summary>
+  </entry>
+  <entry>
     <title>Clash 学习实验区：目录约定、100 行教学代理与源码对照路线</title>
     <link href="tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"/>
     <id>tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>mihomo, 源码阅读, tunnel, fake-ip, UDP</summary>
-  </entry>
-  <entry>
-    <title>入站 listener 如何把连接变成 Metadata：mixed 首字节协议探测实测、HTTP/SOCKS 两条入站路径对照</title>
-    <link href="tech/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md"/>
-    <id>tech/proxy/clash/2026-10-22-入站listener-如何把TCP连接变成Metadata-mixed协议探测与HTTP-SOCKS入站对照.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, listener, HTTP代理, SOCKS5</summary>
   </entry>
 </feed>

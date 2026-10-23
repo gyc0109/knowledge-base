@@ -53,7 +53,7 @@ tech/proxy/sing-box/
 - [x] 路由：[组内或/组间与的字段语义、type logical 与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md)
 - [x] 出站与协议：[direct 的并行拨号与回环拦截、block 出站与 reject 动作的分工、trojan 的 56 字节 key 与 UDP 帧格式、fallback 回放与 mux 双端开关](2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md)
 - [x] DNS：[type 化的 servers 与 TransportManager 三条硬校验、hijack-dns 这个连接层与 DNS 层的接缝、legacy 与 walk 两套规则引擎、缓存键四要素、fake-ip 顺序分配与 prepareMatchMetadata 反查还原](2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md)
-- [ ] 组与订阅：`selector` / `urltest` 的挑选算法与 provider
+- [x] 组与订阅：[组就是出站、selector 的缓存优先与切换三副作用、urltest 有连接才起 ticker 的懒测速、tolerance 滞回、RealTag 扁平化、内核里没有 provider 订阅](2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md)
 - [ ] 控制面：`experimental/clashapi` 与 `v2rayapi` 的 REST 接口
 - [ ] TUN 与透明代理：`tun` inbound、自动路由、UDP 与 UoT、与 Clash 的 `auto-route` 对照
 

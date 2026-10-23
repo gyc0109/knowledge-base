@@ -1,13 +1,14 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 66 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 68 篇。**不要手工编辑本文件。**
 
-## tech (55)
+## tech (57)
 
-### network (21)
+### network (22)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-10-23 | [gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比](tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md) | open | gRPC Protobuf HTTP/2 RPC 微服务 流式调用 REST |
 | 2026-10-21 | [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) | resolved | SDN SD-WAN WireGuard BIRD BGP netns veth VNI MTU ECMP 模拟实验 路由收敛 SNAT |
 | 2026-10-20 | [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) | resolved | SDN SD-WAN WireGuard VNI BGP ASN transit branch ECMP 路由表 Overlay 隧道 网络规划 |
 | 2026-10-20 | [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) | resolved | SDN VXLAN VNI VTEP SVI EVPN Overlay BGP ECMP ARP抑制 MTU 路由表 |
@@ -50,6 +51,21 @@
 | 2026-10-22 | [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) | resolved | mihomo 源码阅读 规则 no-resolve Go |
 | 2026-10-22 | [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) | resolved | mihomo 源码阅读 配置 启动流程 Go |
 
+### proxy/sing-box (10)
+
+| 日期 | 标题 | 状态 | 标签 |
+| --- | --- | --- | --- |
+| 2026-10-23 | [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) | resolved | sing-box Go 源码阅读 编译 编译标签 配置 |
+| 2026-10-23 | [sing-box 阶段 1 启动与配置加载：JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载](tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md) | resolved | sing-box 源码阅读 配置 启动流程 生命周期 Go |
+| 2026-10-23 | [sing-box 阶段 2 一条连接的生命周期：从 Accept 到双向 relay 的八步链路、连接 ID 日志与规则命中实测](tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md) | resolved | sing-box 源码阅读 连接生命周期 日志 路由 Go |
+| 2026-10-23 | [sing-box 阶段 3 核心抽象：Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo Metadata 逐项对照](tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md) | resolved | sing-box 源码阅读 接口设计 InboundContext Go |
+| 2026-10-23 | [sing-box 阶段 4 入站：mixed 首字节分派、socks4/socks5 与 HTTP 代理裸报文实测、CONNECT 应答时机差异、sniff 嗅探与入站协议的两层区分](tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md) | resolved | sing-box 源码阅读 代理协议 SOCKS5 HTTP代理 sniff |
+| 2026-10-23 | [sing-box 阶段 5 路由：规则字段分组的与或语义、type logical 的嵌套与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md) | resolved | sing-box 源码阅读 路由 规则引擎 rule_set final |
+| 2026-10-23 | [sing-box 阶段 6 出站与协议：direct 与 block 出站、trojan 全链路——56 字节 key 的握手、UDP 帧格式与 fallback 抗探测](tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md) | resolved | sing-box 源码阅读 出站 trojan TLS fallback 多路复用 |
+| 2026-10-23 | [sing-box 阶段 7 DNS：type 化的 servers 与两套规则引擎、缓存键的三要素、fake-ip 的分配与反查还原](tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md) | resolved | sing-box 源码阅读 DNS fake-ip 缓存 |
+| 2026-10-23 | [sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事](tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md) | resolved | sing-box 源码阅读 策略组 urltest 订阅 |
+| 2026-10-23 | [sing-box 阶段 9 控制面：clashapi 的 REST 与 v2rayapi 的 gRPC 统计、两种鉴权与「clash_mode 只是普通规则」、三条流式通道与 typed-nil 崩溃](tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md) | resolved | sing-box 源码阅读 控制面 Clash API gRPC v2ray 可观测性 |
+
 ### linux (9)
 
 | 日期 | 标题 | 状态 | 标签 |
@@ -63,20 +79,6 @@
 | 2026-09-26 | [KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具](tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md) | resolved | kde plasma kali 息屏 黑屏 屏保 锁屏 powerdevil kscreenlocker 排错 |
 | 2026-09-25 | [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) | resolved | shell rm 命令行 排错 文件名 陷阱 |
 | 2026-09-24 | [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) | resolved | rc-local systemd 开机自启 初始化 linux 排错 |
-
-### proxy/sing-box (9)
-
-| 日期 | 标题 | 状态 | 标签 |
-| --- | --- | --- | --- |
-| 2026-10-23 | [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) | resolved | sing-box Go 源码阅读 编译 编译标签 配置 |
-| 2026-10-23 | [sing-box 阶段 1 启动与配置加载：JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载](tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md) | resolved | sing-box 源码阅读 配置 启动流程 生命周期 Go |
-| 2026-10-23 | [sing-box 阶段 2 一条连接的生命周期：从 Accept 到双向 relay 的八步链路、连接 ID 日志与规则命中实测](tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md) | resolved | sing-box 源码阅读 连接生命周期 日志 路由 Go |
-| 2026-10-23 | [sing-box 阶段 3 核心抽象：Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo Metadata 逐项对照](tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md) | resolved | sing-box 源码阅读 接口设计 InboundContext Go |
-| 2026-10-23 | [sing-box 阶段 4 入站：mixed 首字节分派、socks4/socks5 与 HTTP 代理裸报文实测、CONNECT 应答时机差异、sniff 嗅探与入站协议的两层区分](tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md) | resolved | sing-box 源码阅读 代理协议 SOCKS5 HTTP代理 sniff |
-| 2026-10-23 | [sing-box 阶段 5 路由：规则字段分组的与或语义、type logical 的嵌套与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md) | resolved | sing-box 源码阅读 路由 规则引擎 rule_set final |
-| 2026-10-23 | [sing-box 阶段 6 出站与协议：direct 与 block 出站、trojan 全链路——56 字节 key 的握手、UDP 帧格式与 fallback 抗探测](tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md) | resolved | sing-box 源码阅读 出站 trojan TLS fallback 多路复用 |
-| 2026-10-23 | [sing-box 阶段 7 DNS：type 化的 servers 与两套规则引擎、缓存键的三要素、fake-ip 的分配与反查还原](tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md) | resolved | sing-box 源码阅读 DNS fake-ip 缓存 |
-| 2026-10-23 | [sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事](tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md) | resolved | sing-box 源码阅读 策略组 urltest 订阅 |
 
 ### ai (1)
 

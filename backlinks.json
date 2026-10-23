@@ -168,6 +168,10 @@
     {
       "from": "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
       "text": "HTTP 报文结构与 curl 参数映射"
+    },
+    {
+      "from": "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md",
+      "text": "HTTP 报文结构与 curl 参数映射"
     }
   ],
   "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
@@ -205,6 +209,10 @@
     },
     {
       "from": "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md",
       "text": "curl 常用参数与替代 Postman"
     }
   ],
@@ -324,6 +332,12 @@
     }
   ],
   "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [],
+  "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
+      "text": "gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架"
+    }
+  ],
   "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md": [
     {
       "from": "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
@@ -538,7 +552,12 @@
       "text": "出站与协议精读：本机双实例打通 trojan 全链路"
     }
   ],
-  "tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md": [],
+  "tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
+      "text": "控制面 REST API：hub/route 路由、认证、PATCH 热改与 PUT 重载的 force 语义、流式 logs 与 traffic"
+    }
+  ],
   "tech/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md": [
     {
       "from": "tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
@@ -603,6 +622,10 @@
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md",
       "text": "sing-box 阶段 1 启动与配置加载"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
+      "text": "阶段 1 启动与配置加载"
     }
   ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md": [
@@ -647,7 +670,17 @@
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md",
       "text": "阶段 7 DNS"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
+      "text": "阶段 7 DNS"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md": []
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
+      "text": "阶段 8 组与订阅"
+    }
+  ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md": []
 }

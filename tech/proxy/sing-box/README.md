@@ -55,7 +55,7 @@ tech/proxy/sing-box/
 - [x] DNS：[type 化的 servers 与 TransportManager 三条硬校验、hijack-dns 这个连接层与 DNS 层的接缝、legacy 与 walk 两套规则引擎、缓存键四要素、fake-ip 顺序分配与 prepareMatchMetadata 反查还原](2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md)
 - [x] 组与订阅：[组就是出站、selector 的缓存优先与切换三副作用、urltest 有连接才起 ticker 的懒测速、tolerance 滞回、RealTag 扁平化、内核里没有 provider 订阅](2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md)
 - [x] 控制面：[clashapi 的 REST 与 v2rayapi 的 gRPC 统计、Bearer 与 WebSocket token 两种鉴权、`/configs` 只改 mode 且 PUT 是空操作、clash_mode 只是普通规则而非内置模式、connections 的 chains 反向、三条 1 秒流式通道、v2ray 计数器懒创建与 reset、服务名改写、typed-nil 崩溃、services/api 的 daemon 通道](2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md)
-- [ ] TUN 与透明代理：`tun` inbound、自动路由、UDP 与 UoT、与 Clash 的 `auto-route` 对照
+- [x] TUN 与透明代理：[tun inbound 的字段与三段启动、system/gvisor/mixed 三栈分工、auto_route 的 table 2022 与 9000 段规则、auto_detect_interface 与 default_mark 的回环边界、auto_redirect 的 nftables 前提、redirect 与 tproxy 取原目标的两条路、UoT 的 magic 地址与帧格式](2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md)
 
 每阶段一篇笔记进本目录，写完在 `## 自测题` 里留 5 道题，路线这里打勾。
 

@@ -404,6 +404,14 @@
     {
       "from": "tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md",
       "text": "TUN 与 sing_tun"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "对照笔记"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "TUN 与 sing_tun：IP 包到 Metadata 的三栈对照、gvisor 与 system 实测、auto-route 与 TPROXY 关系"
     }
   ],
   "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md": [
@@ -414,6 +422,10 @@
     {
       "from": "tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
       "text": "UDP 全链路"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "UDP 全链路：哈希分片队列与 NAT 映射、SOCKS5 UDP ASSOCIATE 实测与透明代理对照"
     }
   ],
   "tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md": [
@@ -628,6 +640,7 @@
       "text": "阶段 1 启动与配置加载"
     }
   ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md": [],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md": [
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md",
@@ -668,6 +681,14 @@
   ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md": [
     {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "阶段 7 笔记"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "阶段 7 DNS"
+    },
+    {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md",
       "text": "阶段 7 DNS"
     },
@@ -682,5 +703,10 @@
       "text": "阶段 8 组与订阅"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md": []
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md": [
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+      "text": "阶段 9 控制面"
+    }
+  ]
 }

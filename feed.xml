@@ -29,6 +29,14 @@
     <summary>sing-box, 源码阅读, 配置, 启动流程, 生命周期, Go</summary>
   </entry>
   <entry>
+    <title>sing-box 阶段 10：TUN 与透明代理——system/gvisor/mixed 三栈、auto_route 装的 table 2022 与 9000 段规则、auto_redirect 的 nftables 前提、UoT 的 magic 地址与帧格式、redirect 与 tproxy 各自怎么取回原目标</title>
+    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md"/>
+    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="tech/proxy/sing-box"/>
+    <summary>sing-box, 源码阅读, TUN, 透明代理, gvisor, auto-route, UoT, redirect, tproxy, Go</summary>
+  </entry>
+  <entry>
     <title>sing-box 阶段 2 一条连接的生命周期：从 Accept 到双向 relay 的八步链路、连接 ID 日志与规则命中实测</title>
     <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md"/>
     <id>tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>mihomo, 源码阅读, 接口设计, fake-ip, Go</summary>
-  </entry>
-  <entry>
-    <title>mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动</title>
-    <link href="tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md"/>
-    <id>tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, Go, 源码阅读, 编译, 配置</summary>
   </entry>
 </feed>

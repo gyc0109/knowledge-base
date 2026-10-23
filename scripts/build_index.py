@@ -27,7 +27,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 def code_dirs() -> set[Path]:
     """源码副本目录：内含 .git 的子目录视为克隆进来的仓库，整体跳过。
 
-    学习专项目录（如 tech/network/proxy/clash/mihomo/）里放着源码副本，
+    学习专项目录（如 tech/proxy/clash/mihomo/）里放着源码副本，
     里面的 .md（说明、LICENSE、报告）不是笔记，也不该进索引。仓库根目录
     自己的 .git 要排除，否则全库都会被跳过。
     """
@@ -165,9 +165,9 @@ def group_key(category: str) -> str:
 
 
 def sub_label(category: str, group: str) -> str:
-    """去掉一级分类前缀，`tech/network/proxy/clash` -> `proxy/clash`。
+    """去掉一级分类前缀，`tech/proxy/clash` -> `proxy/clash`。
 
-    默认分类是两级，专项目录（如 tech/network/proxy/clash）会更深；
+    默认分类是两级，专项目录（如 tech/proxy/clash）会更深；
     展示时统一去掉大类前缀，避免子标题把 `tech` 也带出来。
     """
     prefix = f"{group}/"

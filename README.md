@@ -32,7 +32,7 @@ knowledge-base/
 ├── tech/                                大类
 │   ├── linux/  python/  java/  frontend/
 │   ├── database/  network/  ai/
-│   └── network/proxy/clash/             代理专项（按工具分层，见下）
+│   └── proxy/clash/                     代理专项：Clash 笔记 + 示例 + 源码副本
 ├── ops/
 │   └── deploy/  tools/
 └── misc/                                归不了类的
@@ -41,10 +41,10 @@ knowledge-base/
 分类默认两级，目录路径就是分类名。`category` 字段写成完整路径（`tech/linux`）——脚本会校验
 它和文件所在目录是否一致，不一致标 ⚠️。
 
-某个方向内容多到需要自带示例代码、抓包记录、草稿时，允许在大类下继续分层建**专项目录**。
-典型是代理工具：`tech/network/proxy/` 做总目录，下面按工具分 `clash/`、`v2ray/`，笔记的
-`category` 写全路径（`tech/network/proxy/clash`），索引里按 `proxy/clash` 显示。往下分层的
-前提是**中间那层有清晰的归类意义**（这里是「代理工具」），普通笔记仍然只用两级——层次一多，
+某个方向内容多到需要自带示例代码、抓包记录、草稿时，允许在大类下再分一层建**专项目录**。
+典型是代理工具：`tech/proxy/` 做总目录，下面按工具分 `clash/`、`v2ray/`，笔记的
+`category` 写全路径（`tech/proxy/clash`），索引里按 `proxy/clash` 显示。往下分层的前提是
+**中间那层有清晰的归类意义**（这里是「代理工具」），普通笔记仍然只用两级——层次一多，
 分类树就失去了导航作用。
 
 ## 怎么记一条问题
@@ -69,7 +69,7 @@ knowledge-base/
 
 | 大类 | 放什么 | 现有子类 |
 | --- | --- | --- |
-| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network（含 `network/proxy/clash`）、ai |
+| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network、ai、proxy（下分 clash） |
 | `ops/` | 部署运维与工具链 | deploy、tools |
 | `misc/` | 暂时归不了类的 | —（单级） |
 

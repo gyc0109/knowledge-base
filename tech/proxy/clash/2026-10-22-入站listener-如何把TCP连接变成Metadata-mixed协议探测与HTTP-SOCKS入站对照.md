@@ -1,7 +1,7 @@
 ---
 title: 入站 listener 如何把连接变成 Metadata：mixed 首字节协议探测实测、HTTP/SOCKS 两条入站路径对照
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, listener, HTTP代理, SOCKS5]
 status: resolved
 ---
@@ -179,7 +179,7 @@ Accept → 新 BufferedConn → Peek(1)
 
 - 前置：[配置如何变成内核状态](2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md)（updateListeners 建入口的过程）、[一条 TCP 连接在 tunnel 里的生命周期](2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md)（HandleTCPConn 消费 metadata）
 - 后续对照：阶段 5 rules/ 消费 metadata 的流程；以及 trojan server 入站（同 mixed 结构：Accept → Per-link Per-link goroutine → NewXxx metadata 递进）
-- toy_proxy.py：`tech/network/proxy/clash/examples/toy_proxy.py`，需先跑通再对比
+- toy_proxy.py：`tech/proxy/clash/examples/toy_proxy.py`，需先跑通再对比
 - 源码：`listener/listener.go`（编排）、`listener/mixed/mixed.go`（host 探测）、`listener/http/{proxy,client}.go`（HTTP 入站两条路径）、`adapter/inbound/{http,https,addition,util}.go`
 
 ## 自测题

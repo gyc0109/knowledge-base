@@ -1,7 +1,7 @@
 ---
 title: DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, DNS, fake-ip, DoH]
 status: resolved
 ---

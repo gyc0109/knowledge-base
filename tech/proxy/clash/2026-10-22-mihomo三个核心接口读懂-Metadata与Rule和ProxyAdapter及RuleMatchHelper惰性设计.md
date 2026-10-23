@@ -1,7 +1,7 @@
 ---
 title: mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, 接口设计, fake-ip, Go]
 status: resolved
 ---

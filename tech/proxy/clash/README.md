@@ -5,7 +5,7 @@
 ## 目录约定
 
 ```
-tech/network/proxy/clash/
+tech/proxy/clash/
 ├── README.md                本说明（索引会跳过 README.md）
 ├── YYYY-MM-DD-标题.md        学习笔记（带 frontmatter，会被索引）
 ├── examples/                可运行的最小示例
@@ -16,7 +16,7 @@ tech/network/proxy/clash/
 └── mihomo/                  内核源码（浅克隆 v1.19.33，.gitignore 已忽略）
 ```
 
-- **笔记**照知识库通用格式写，`category` 固定为 `tech/network/proxy/clash`，目录和分类必须一致，否则索引会标 ⚠️。
+- **笔记**照知识库通用格式写，`category` 固定为 `tech/proxy/clash`，目录和分类必须一致，否则索引会标 ⚠️。
 - **代码**不受索引影响（`build_index.py` 只扫 `.md`），随便放 `.py` / `.go` / 抓包文件。
 - **README.md 按文件名全局跳过**，所以这里可以写目录说明而不污染索引；更深层目录同理，任何名为 `README.md` 的文件都不会进索引。
 - **`mihomo/` 不进 git**：`.gitignore` 里按目录名忽略，克隆、编译、抓包产物都不会出现在 `git status` 里。
@@ -42,7 +42,7 @@ curl -x http://127.0.0.1:18080 -I https://example.com
 源码浅克隆在本目录的 `mihomo/`，固定在 tag `v1.19.33`（与路由器上的 v1.19.17 同代），编译产物放 `/tmp`，不污染仓库：
 
 ```bash
-cd tech/network/proxy/clash
+cd tech/proxy/clash
 git clone --depth 1 --branch v1.19.33 https://github.com/MetaCubeX/mihomo mihomo
 cd mihomo && go build -o /tmp/mihomo-lab .
 /tmp/mihomo-lab -v

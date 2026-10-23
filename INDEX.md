@@ -1,14 +1,14 @@
 # 首页
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-22，共 57 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 57 篇。**不要手工编辑本文件。**
 
 ## 待解决：25 篇
 
 _没搞清楚的都挂在这，相当于一份自动维护的待办。_
 
-- [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/network/proxy/clash`
+- [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/proxy/clash`
 - [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
-- [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/network/proxy/clash`
+- [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/proxy/clash`
 - [Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制](ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md) — `ops/tools`
 - [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
 - [DDoS 会导致服务器连接数突增吗：按攻击层分三类、syncookies 的抑制作用，以及连接数高企时怎么区分网络攻击与应用侧问题](tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md) — `tech/network`
@@ -34,22 +34,22 @@ _没搞清楚的都挂在这，相当于一份自动维护的待办。_
 
 ## 最新
 
-- **2026-10-22** [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/network/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/network/proxy/clash` · `Clash` `mihomo` `源码阅读` `实验` `Python` `代理`
-- **2026-10-22** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/network/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/network/proxy/clash` · `mihomo` `源码阅读` `DNS` `fake-ip` `DoH`
+- **2026-10-22** [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/proxy/clash` · `Clash` `mihomo` `源码阅读` `实验` `Python` `代理`
+- **2026-10-22** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/proxy/clash` · `mihomo` `源码阅读` `DNS` `fake-ip` `DoH`
 - **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy` · `H3C` `链路聚合` `link-aggregation` `Bridge-Aggregation` `Route-Aggregation` `LACP` `交换机` `高可用` `负载分担`
 - **2026-10-22** [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) — `ops/tools` · `SSH` `跳板` `macOS` `ssh-rsa` `自动化` `dropbear`
-- **2026-10-22** [ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证](tech/network/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) — `tech/network/proxy/clash` · `ShellCrash` `Clash` `mihomo` `DNS` `OpenWrt` `排错` `proxy-server-nameserver` `DoH`
-- **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/network/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/network/proxy/clash` · `mihomo` `源码阅读` `TUN` `sing-tun` `透明代理`
-- **2026-10-22** [UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照](tech/network/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md) — `tech/network/proxy/clash` · `mihomo` `源码阅读` `UDP` `SOCKS5` `TPROXY`
-- **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/network/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/network/proxy/clash` · `mihomo` `源码阅读` `接口设计` `fake-ip` `Go`
-- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/network/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/network/proxy/clash` · `mihomo` `Go` `源码阅读` `编译` `配置`
-- **2026-10-22** [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/network/proxy/clash` · `mihomo` `Clash` `源码阅读` `Go` `代理` `透明代理` `DNS`
+- **2026-10-22** [ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证](tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) — `tech/proxy/clash` · `ShellCrash` `Clash` `mihomo` `DNS` `OpenWrt` `排错` `proxy-server-nameserver` `DoH`
+- **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/proxy/clash` · `mihomo` `源码阅读` `TUN` `sing-tun` `透明代理`
+- **2026-10-22** [UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照](tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md) — `tech/proxy/clash` · `mihomo` `源码阅读` `UDP` `SOCKS5` `TPROXY`
+- **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/proxy/clash` · `mihomo` `源码阅读` `接口设计` `fake-ip` `Go`
+- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash` · `mihomo` `Go` `源码阅读` `编译` `配置`
+- **2026-10-22** [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/proxy/clash` · `mihomo` `Clash` `源码阅读` `Go` `代理` `透明代理` `DNS`
 
 ## 分类
 
 | 大类 | 篇数 | 子类 |
 | --- | --- | --- |
-| **tech** | 46 | ai (1)、linux (9)、network (21)、network/proxy/clash (15) |
+| **tech** | 46 | ai (1)、linux (9)、network (21)、proxy/clash (15) |
 | **ops** | 10 | deploy (3)、tools (7) |
 | **misc** | 1 | —（单级） |
 

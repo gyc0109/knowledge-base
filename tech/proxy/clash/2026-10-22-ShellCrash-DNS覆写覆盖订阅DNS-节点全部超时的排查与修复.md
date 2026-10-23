@@ -1,7 +1,7 @@
 ---
 title: ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [ShellCrash, Clash, mihomo, DNS, OpenWrt, 排错, proxy-server-nameserver, DoH]
 status: resolved
 ---
@@ -536,4 +536,4 @@ dns:
 - ShellCrash 源码：`scripts/libs/get_config.sh`（默认值）、`scripts/starts/clash_modify.sh`（DNS 段生成与配置合并）、`scripts/menus/dns.sh`（菜单与 `setconfig` 调用）、`scripts/libs/set_config.sh`：https://github.com/juewuy/ShellCrash
 - RFC 8484（DoH wire format，`?dns=` base64url、`application/dns-message`）：https://www.rfc-editor.org/rfc/rfc8484
 - BIND `dig` 手册（`+https`）：https://bind9.readthedocs.io/en/latest/manpages.html
-- 相关笔记：[telnet 命令介绍](../../2026-10-08-telnet-命令介绍.md)（测 TCP 连通的老牌手段）、[DNS A 与 AAAA 记录](../../2026-09-29-DNS-A与AAAA记录详解.md)（多答案、TTL 与解析差异的背景）、[mihomo 内核源码导读](./2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（DNS、规则、出站拨号在内核里的位置）、[Clash 学习实验区](./2026-10-22-Clash学习实验区-目录约定与最小教学代理.md)
+- 相关笔记：[telnet 命令介绍](../../network/2026-10-08-telnet-命令介绍.md)（测 TCP 连通的老牌手段）、[DNS A 与 AAAA 记录](../../network/2026-09-29-DNS-A与AAAA记录详解.md)（多答案、TTL 与解析差异的背景）、[mihomo 内核源码导读](./2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（DNS、规则、出站拨号在内核里的位置）、[Clash 学习实验区](./2026-10-22-Clash学习实验区-目录约定与最小教学代理.md)

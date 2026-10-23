@@ -1,7 +1,7 @@
 ---
 title: 出站与协议精读：Direct→Trojan→AnyTLS 逐层对照，本机双实例打通 trojan 全链路（服务端/客户端/协议报文结构）
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, trojan, anytls, TLS]
 status: resolved
 ---

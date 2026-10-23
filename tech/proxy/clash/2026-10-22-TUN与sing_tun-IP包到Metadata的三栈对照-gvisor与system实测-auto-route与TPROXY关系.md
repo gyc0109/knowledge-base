@@ -1,7 +1,7 @@
 ---
 title: TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, TUN, sing-tun, 透明代理]
 status: resolved
 ---

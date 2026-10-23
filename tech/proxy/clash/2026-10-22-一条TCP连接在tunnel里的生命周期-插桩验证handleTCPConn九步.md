@@ -1,7 +1,7 @@
 ---
 title: 一条 TCP 连接在 tunnel 里的生命周期：handleTCPConn 插桩实测，fake-ip 反查与规则匹配的落地顺序
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, tunnel, fake-ip, UDP]
 status: resolved
 ---

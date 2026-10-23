@@ -135,4 +135,4 @@ ssh -vvv ... 2>&1 | grep -E 'Authentications that can continue|Server host key|O
 - OpenSSH 发布说明（8.8 起默认禁用 ssh-rsa/SHA-1）：https://www.openssh.com/releasenotes.html
 - `ssh_config(5)`：`ProxyJump`、`HostKeyAlgorithms`、`PubkeyAcceptedAlgorithms`
 - Dropbear SSH 文档：https://dropbear.nl/dropbear/dropbear.html
-- 相关笔记：[mihomo 内核源码导读](../../tech/network/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（同一次排查中顺带积累）
+- 相关笔记：[mihomo 内核源码导读](../../tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（同一次排查中顺带积累）

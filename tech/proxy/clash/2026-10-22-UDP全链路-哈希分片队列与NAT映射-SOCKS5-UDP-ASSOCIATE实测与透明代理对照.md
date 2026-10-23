@@ -1,7 +1,7 @@
 ---
 title: UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, UDP, SOCKS5, TPROXY]
 status: resolved
 ---

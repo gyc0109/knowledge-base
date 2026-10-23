@@ -33,10 +33,10 @@
 ## 新增一个工具目录
 
 ```bash
-mkdir -p tech/network/proxy/v2ray/examples
+mkdir -p tech/proxy/v2ray/examples
 ```
 
-1. 笔记的 `category` 写全路径（`tech/network/proxy/v2ray`），必须和目录一致，否则索引标 ⚠️；
+1. 笔记的 `category` 写全路径（`tech/proxy/v2ray`），必须和目录一致，否则索引标 ⚠️；
 2. 目录说明写 `README.md`——这个文件名全局跳过索引，可以放心描述结构；
 3. `examples/` 里的代码不受索引影响（`build_index.py` 只扫 `.md`）；
 4. 要 clone 源码或放抓包文件，在新目录的 `.gitignore` 里忽略掉，参考 [`clash/.gitignore`](clash/.gitignore)。

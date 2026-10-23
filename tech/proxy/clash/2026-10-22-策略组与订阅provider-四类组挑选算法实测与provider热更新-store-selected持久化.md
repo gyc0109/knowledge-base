@@ -1,7 +1,7 @@
 ---
 title: 策略组与订阅 provider：版本号缓存 GetProxies、四类组挑选算法逐个实测、provider 热更新与 store-selected 持久化
 date: 2026-10-22
-category: tech/network/proxy/clash
+category: tech/proxy/clash
 tags: [mihomo, 源码阅读, 策略组, provider, REST-API]
 status: resolved
 ---

@@ -51,7 +51,7 @@ tech/proxy/sing-box/
 - [x] 核心抽象：[Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo 对照](2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md)
 - [x] 入站：[mixed 的首字节分派、socks4/4a/5 与 HTTP 代理四种形态、CONNECT 应答时机、sniff 与入站协议的两层区分](2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md)
 - [x] 路由：[组内或/组间与的字段语义、type logical 与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md)
-- [ ] 出站与协议：`direct` / `block` / `selector` / `urltest` 与 trojan 全链路
+- [x] 出站与协议：[direct 的并行拨号与回环拦截、block 出站与 reject 动作的分工、trojan 的 56 字节 key 与 UDP 帧格式、fallback 回放与 mux 双端开关](2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md)
 - [ ] DNS：`dns.servers` / `dns.rules` 与 fake-ip
 - [ ] 组与订阅：`selector` / `urltest` 的挑选算法与 provider
 - [ ] 控制面：`experimental/clashapi` 与 `v2rayapi` 的 REST 接口

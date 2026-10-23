@@ -53,6 +53,14 @@
     <summary>sing-box, 源码阅读, 路由, 规则引擎, rule_set, final</summary>
   </entry>
   <entry>
+    <title>sing-box 阶段 6 出站与协议：direct 与 block 出站、trojan 全链路——56 字节 key 的握手、UDP 帧格式与 fallback 抗探测</title>
+    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md"/>
+    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <category term="tech/proxy/sing-box"/>
+    <summary>sing-box, 源码阅读, 出站, trojan, TLS, fallback, 多路复用</summary>
+  </entry>
+  <entry>
     <title>Clash 学习实验区：目录约定、100 行教学代理与源码对照路线</title>
     <link href="tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"/>
     <id>tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>mihomo, 源码阅读, trojan, anytls, TLS</summary>
-  </entry>
-  <entry>
-    <title>控制面 REST API：hub/route 路由全景与认证、PATCH 热改 vs PUT 重载的 force 语义、流式 logs/traffic 实测</title>
-    <link href="tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md"/>
-    <id>tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, REST-API, external-controller</summary>
   </entry>
 </feed>

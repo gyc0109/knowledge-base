@@ -1,6 +1,6 @@
 # 标签
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 57 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 58 篇。**不要手工编辑本文件。**
 
 ## mihomo (15)
 
@@ -20,8 +20,9 @@
 - **2026-10-22** [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) — `tech/proxy/clash`
 - **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
 
-## 源码阅读 (14)
+## 源码阅读 (15)
 
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
 - **2026-10-22** [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/proxy/clash`
 - **2026-10-22** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/proxy/clash`
 - **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/proxy/clash`
@@ -50,6 +51,15 @@
 - **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
 - **2026-09-24** [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) — `tech/linux`
 
+## Go (6)
+
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
+- **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/proxy/clash`
+- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
+- **2026-10-22** [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/proxy/clash`
+- **2026-10-22** [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) — `tech/proxy/clash`
+- **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
+
 ## BGP (5)
 
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
@@ -66,20 +76,19 @@
 - **2026-09-29** [DNS 各类记录值有什么用：A / AAAA / CNAME / NS / SOA / MX / SRV / TXT / PTR / CAA / HTTPS 各管什么，以及 DNSSEC 如何防伪造](tech/network/2026-09-29-DNS-记录类型各自有什么用.md) — `tech/network`
 - **2026-09-29** [DNS 记录类型：A 与 AAAA 是什么，为什么两个都要配](tech/network/2026-09-29-DNS-A与AAAA记录详解.md) — `tech/network`
 
-## Go (5)
-
-- **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/proxy/clash`
-- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
-- **2026-10-22** [mihomo（Clash.Meta）内核源码导读：从启动、规则匹配到一条连接走完的完整路径](tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md) — `tech/proxy/clash`
-- **2026-10-22** [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) — `tech/proxy/clash`
-- **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
-
 ## 交换机 (4)
 
 - **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
 - **2026-10-10** [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
 - **2026-10-08** [Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
 - **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
+
+## 配置 (4)
+
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
+- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
+- **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
+- **2026-10-08** [JSON 不能加注释：标准不支持，但有多种变通方案](ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md) — `ops/tools`
 
 ## BIRD (3)
 
@@ -159,17 +168,17 @@
 - **2026-10-01** [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) — `tech/linux`
 - **2026-10-01** [查看磁盘使用量和可用空间：df、du 和那几个坑](tech/linux/2026-10-01-查看磁盘使用量和可用空间.md) — `tech/linux`
 
+## 编译 (3)
+
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
+- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
+- **2026-10-07** [CMAKE_BUILD_TYPE=Release 做什么用：优化等级、NDEBUG 陷阱与三种传参方式](ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md) — `ops/tools`
+
 ## 路由表 (3)
 
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
 - **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 - **2026-10-08** [Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
-
-## 配置 (3)
-
-- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
-- **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
-- **2026-10-08** [JSON 不能加注释：标准不支持，但有多种变通方案](ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md) — `ops/tools`
 
 ## Comware (2)
 
@@ -285,11 +294,6 @@
 
 - **2026-10-12** [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) — `tech/linux`
 - **2026-10-12** [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) — `tech/linux`
-
-## 编译 (2)
-
-- **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
-- **2026-10-07** [CMAKE_BUILD_TYPE=Release 做什么用：优化等级、NDEBUG 陷阱与三种传参方式](ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md) — `ops/tools`
 
 ## 网络排查 (2)
 
@@ -849,6 +853,10 @@
 
 - **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
 
+## sing-box (1)
+
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
+
 ## sing-tun (1)
 
 - **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/proxy/clash`
@@ -1152,6 +1160,10 @@
 ## 策略路由 (1)
 
 - **2026-10-08** [Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
+
+## 编译标签 (1)
+
+- **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
 
 ## 网卡绑定 (1)
 

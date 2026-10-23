@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | [`clash/`](clash/README.md) | Clash 系：mihomo 内核源码导读、ShellCrash 排错记录、可运行教学示例 | 有内容 |
 | `v2ray/` | V2Ray 系：v2ray-core / Xray 的配置结构、协议实现、路由规则 | 预留 |
-| `sing-box/` | sing-box：配置模型与出站/入站抽象 | 预留 |
+| [`sing-box/`](sing-box/README.md) | sing-box：配置模型、inbounds/outbounds/route 与 DNS | 工作区已建，笔记待补 |
 
-预留目录等有笔记时再 `mkdir`——空的分类目录不会出现在索引里，提前建反而让人以为漏了文件。
+预留目录等有笔记时再 `mkdir`——空的分类目录不会出现在索引里，提前建反而让人以为漏了文件。`sing-box/` 先建是因为它的目录约定、`.gitignore` 和对照表要先定下来，笔记随学习进度补。
 
 ## 为什么按工具分，不按协议分
 

@@ -1,0 +1,60 @@
+# sing-box 专项学习区
+
+这个目录放 sing-box 相关的**学习文档、实验配置和示例代码**，和同级的 [`clash/`](../clash/README.md) 一样是能放心折腾的工作区，而不是一次性的排错记录。
+
+## 目录约定
+
+```
+tech/proxy/sing-box/
+├── README.md                本说明（索引会跳过 README.md）
+├── YYYY-MM-DD-标题.md        学习笔记（带 frontmatter，会被索引）
+├── examples/                可运行的最小示例
+├── lab/                     学习用的最小配置（可提交，不含任何订阅信息）
+│   └── config.json          sing-box 的配置是一份 JSON
+└── sing-box/                内核源码（浅克隆固定 tag，.gitignore 已忽略）
+```
+
+- **笔记**照知识库通用格式写，`category` 固定为 `tech/proxy/sing-box`，目录和分类必须一致，否则索引会标 ⚠️。
+- **代码**不受索引影响（`build_index.py` 只扫 `.md`）。
+- **`sing-box/` 源码副本不进 git**：`.gitignore` 里按目录名忽略，克隆、编译、抓包产物都不会出现在 `git status` 里。
+- 目录结构是给「要开始读源码」准备的；`examples/`、`lab/` 等到有内容再加，空的分类目录不会出现在索引里。
+
+## 它和 Clash 的关系：同一件事的两种描述
+
+两者都是**代理内核**，骨架一致——入站收连接、构造元数据、按规则选出口、出站拨号、双向转发。差别主要在配置语言和模型组织：
+
+| | Clash / mihomo | sing-box |
+| --- | --- | --- |
+| 配置格式 | YAML（`proxies` / `proxy-groups` / `rules`） | JSON（`inbounds` / `outbounds` / `route` / `dns`） |
+| 入站 | `listeners`（mixed / socks / http / tproxy / tun） | `inbounds` 数组，每个带 `type`、`tag` |
+| 分流 | `rules` 从上到下第一条命中 | `route.rules` + `route.final`，规则可嵌套逻辑 |
+| 出站 | `proxies` + `proxy-groups` 两层 | `outbounds`，组也是一类 outbound（`selector` / `urltest`） |
+| DNS | 独立 `dns` 段，fake-ip 池 | 独立 `dns` 段，`dns.servers` + `dns.rules` |
+
+两边的概念能一一对上，读懂其中一个，另一个只是换个字段名——这也是把两者放在 `tech/proxy/` 下并列、而不是混在一个目录里的原因：配置格式和排错入口不同，放在一起标签会打架。
+
+上层仍然分三层，排错前先定位：**内核**（sing-box 本体）、**壳 / 面板**（下载内核、生成配置、管订阅）、**订阅**（服务商下发的节点或整份配置）。壳生成的配置错了，换内核没用。
+
+## 学习路线
+
+和 [`clash/README.md`](../clash/README.md) 的阶段划分对齐，方便同一套问题在两边对照：
+
+**准备**
+
+- [x] 固定版本、浅克隆源码、编译，用最小配置跑起来 —— [阶段 0 环境](2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md)
+- [x] 读懂一份最小配置的每个字段（`inbounds` 一条 + `outbounds` 一条 + `route.final`）—— 同上，第六节
+
+**分阶段精读**
+
+- [ ] 启动与配置加载：JSON 怎么变成内存里的结构、启动顺序
+- [ ] 入站：`inbounds` 的 `type` 如何构造连接与元数据
+- [ ] 路由：`route.rules` 的匹配顺序、逻辑规则、`final` 兜底
+- [ ] 出站：`direct` / `block` / `selector` / `urltest` 与协议出站
+- [ ] DNS：`dns.servers` / `dns.rules` 与 fake-ip
+- [ ] TUN 与透明代理：`tun` inbound、自动路由、与 Clash 的 `auto-route` 对照
+
+每阶段一篇笔记进本目录，写完在 `## 自测题` 里留 5 道题，路线这里打勾。
+
+## 和 Clash 笔记的对照
+
+读 sing-box 时遇到「这个字段在 mihomo 里对应什么」，先翻 Clash 那边的对应阶段笔记——`clash/README.md` 的学习路线就是索引。两边的结论都成立的部分写进各自笔记，只在一侧成立的差异单独列出来，别混写。

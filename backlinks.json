@@ -432,6 +432,10 @@
     {
       "from": "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
       "text": "mihomo 内核源码导读"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
+      "text": "mihomo 内核源码导读：从启动、规则匹配到一条连接走完"
     }
   ],
   "tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md": [
@@ -442,6 +446,10 @@
     {
       "from": "tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
       "text": "mihomo 源码环境"
+    },
+    {
+      "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
+      "text": "mihomo 源码环境搭建与第一次跑通"
     }
   ],
   "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md": [
@@ -540,5 +548,6 @@
       "from": "tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md",
       "text": "配置如何变成内核状态"
     }
-  ]
+  ],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md": []
 }

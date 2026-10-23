@@ -1,8 +1,8 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 58 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 59 篇。**不要手工编辑本文件。**
 
-## tech (47)
+## tech (48)
 
 ### network (21)
 
@@ -64,17 +64,18 @@
 | 2026-09-25 | [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) | resolved | shell rm 命令行 排错 文件名 陷阱 |
 | 2026-09-24 | [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) | resolved | rc-local systemd 开机自启 初始化 linux 排错 |
 
+### proxy/sing-box (2)
+
+| 日期 | 标题 | 状态 | 标签 |
+| --- | --- | --- | --- |
+| 2026-10-23 | [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) | resolved | sing-box Go 源码阅读 编译 编译标签 配置 |
+| 2026-10-23 | [sing-box 阶段 1 启动与配置加载：JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载](tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md) | resolved | sing-box 源码阅读 配置 启动流程 生命周期 Go |
+
 ### ai (1)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
 | 2026-09-24 | [LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别](tech/ai/2026-09-24-LiteLLM-是什么.md) | resolved | LiteLLM LLM网关 模型路由 OpenAI兼容 AI基础设施 |
-
-### proxy/sing-box (1)
-
-| 日期 | 标题 | 状态 | 标签 |
-| --- | --- | --- | --- |
-| 2026-10-23 | [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) | resolved | sing-box Go 源码阅读 编译 编译标签 配置 |
 
 ## ops (10)
 

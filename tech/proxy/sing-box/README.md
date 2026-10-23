@@ -46,7 +46,7 @@ tech/proxy/sing-box/
 
 **分阶段精读**
 
-- [ ] 启动与配置加载：JSON 怎么变成内存里的结构、启动顺序
+- [x] 启动与配置加载：[JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载](2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md)
 - [ ] 入站：`inbounds` 的 `type` 如何构造连接与元数据
 - [ ] 路由：`route.rules` 的匹配顺序、逻辑规则、`final` 兜底
 - [ ] 出站：`direct` / `block` / `selector` / `urltest` 与协议出站

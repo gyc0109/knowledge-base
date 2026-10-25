@@ -427,6 +427,8 @@ dns:
 
 代价：DNS 的全部字段从此由你负责，服务商换了 DoH、ShellCrash 调整了默认字段，都不会自动跟。**只在确实需要精细控制时用**。
 
+**从订阅逐字拷贝 `dns:` 块时必补 `listen: :1053`**（2026-10-24 实战踩坑）：服务商配置里的 `dns:` 块通常**不写 `listen` 字段**，`-t` 校验也不报错；但 ShellCrash 已把本机 53 端口重定向到内核 ：1053，缺监听就是**整机 DNS 黑洞**——连国内域名一起解析失败，透明代理模式还会把远程 SSH 掉线。症状判别（`ss -lnup` / `getent` / `curl --resolve` 三连）与完整接管步骤见：[ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操](./2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md)
+
 ### 七、验证：从配置到真机，五层
 
 | 层 | 命令 | 期望 |
@@ -536,4 +538,5 @@ dns:
 - ShellCrash 源码：`scripts/libs/get_config.sh`（默认值）、`scripts/starts/clash_modify.sh`（DNS 段生成与配置合并）、`scripts/menus/dns.sh`（菜单与 `setconfig` 调用）、`scripts/libs/set_config.sh`：https://github.com/juewuy/ShellCrash
 - RFC 8484（DoH wire format，`?dns=` base64url、`application/dns-message`）：https://www.rfc-editor.org/rfc/rfc8484
 - BIND `dig` 手册（`+https`）：https://bind9.readthedocs.io/en/latest/manpages.html
+- 同设备上的完整落地（自启持久化、自定义 `dns.json` 覆盖生成段落、节点固定、内存与吞吐实测）：[小米路由器 ShellCrash 长期落地](./2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md)
 - 相关笔记：[telnet 命令介绍](../../network/2026-10-08-telnet-命令介绍.md)（测 TCP 连通的老牌手段）、[DNS A 与 AAAA 记录](../../network/2026-09-29-DNS-A与AAAA记录详解.md)（多答案、TTL 与解析差异的背景）、[mihomo 内核源码导读](./2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md)（DNS、规则、出站拨号在内核里的位置）、[Clash 学习实验区](./2026-10-22-Clash学习实验区-目录约定与最小教学代理.md)

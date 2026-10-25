@@ -1,13 +1,15 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-23，共 69 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-25，共 74 篇。**不要手工编辑本文件。**
 
-## tech (58)
+## tech (63)
 
-### network (22)
+### network (24)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-10-25 | [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) | done | ICMP ping 透明代理 iptables NAT REDIRECT trojan TUN 排错 |
+| 2026-10-24 | [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) | resolved | SDN SD-WAN 控制器 Django DRF Celery MySQL Redis Vue uWSGI Go goroutine gRPC Protobuf TLS mTLS zap YAML FRRouting GoBGP BGP EVPN WireGuard VXLAN iptables conntrack SQLite GORM UDP |
 | 2026-10-23 | [gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比](tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md) | open | gRPC Protobuf HTTP/2 RPC 微服务 流式调用 REST |
 | 2026-10-21 | [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) | resolved | SDN SD-WAN WireGuard BIRD BGP netns veth VNI MTU ECMP 模拟实验 路由收敛 SNAT |
 | 2026-10-20 | [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) | resolved | SDN SD-WAN WireGuard VNI BGP ASN transit branch ECMP 路由表 Overlay 隧道 网络规划 |
@@ -31,10 +33,12 @@
 | 2026-09-24 | [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) | open | BIRD BGP 路由协议 学习路径 OSPF |
 | 2026-09-23 | [iperf3 是什么与怎么用：连接模型、输出每一列怎么读、TCP 与 UDP 怎么选、常用参数、压测踩坑与排错](tech/network/2026-09-23-iperf3-带宽测试工具.md) | resolved | iperf3 网络 带宽测试 性能 tcp udp 压测 |
 
-### proxy/clash (15)
+### proxy/clash (17)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-10-25 | [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) | done | ShellCrash sing-box OpenWrt 小米路由器 透明代理 自启 crontab ramfs DNS劫持 trojan GOMEMLIMIT yacd 小内存 rule_set geosite-cn DNS分流 |
+| 2026-10-24 | [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) | done | ShellCrash DNS user.yaml proxy-server-nameserver DoH 排错 nftables |
 | 2026-10-22 | [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) | open | Clash mihomo 源码阅读 实验 Python 代理 |
 | 2026-10-22 | [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) | resolved | mihomo 源码阅读 DNS fake-ip DoH |
 | 2026-10-22 | [ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证](tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md) | resolved | ShellCrash Clash mihomo DNS OpenWrt 排错 proxy-server-nameserver DoH |
@@ -86,6 +90,12 @@
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
 | 2026-09-24 | [LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别](tech/ai/2026-09-24-LiteLLM-是什么.md) | resolved | LiteLLM LLM网关 模型路由 OpenAI兼容 AI基础设施 |
+
+### proxy (1)
+
+| 日期 | 标题 | 状态 | 标签 |
+| --- | --- | --- | --- |
+| 2026-10-24 | [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) | done | ShellCrash mihomo sing-box Xray shadowsocks ipset GOMEMLIMIT 透明代理 选型 内存 |
 
 ## ops (10)
 

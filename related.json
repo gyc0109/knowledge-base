@@ -22,24 +22,25 @@
   ],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [
     "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
-    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
+    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
   ],
   "ops/tools/2026-09-29-Docker-常用指令速查.md": [],
   "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md": [
     "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md",
-    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
   ],
   "ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
     "tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md"
   ],
   "ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md": [
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md",
     "tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md",
@@ -56,25 +57,25 @@
   ],
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
-    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
   "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md": [
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/linux/2026-10-01-dd-命令做什么用.md"
+    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
   ],
   "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md": [
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
-    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
   "tech/linux/2026-10-01-dd-命令做什么用.md": [
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
@@ -84,17 +85,17 @@
   ],
   "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md": [
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/linux/2026-10-01-dd-命令做什么用.md",
-    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
   "tech/linux/2026-10-05-lsof-怎么用-常用场景.md": [
     "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
-    "tech/linux/2026-10-01-dd-命令做什么用.md",
-    "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
   "tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md": [
     "tech/linux/2026-10-12-查看-Linux-有哪些用户.md"
@@ -113,10 +114,12 @@
   "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md"
   ],
   "tech/network/2026-09-24-openvpn-user-authentication-failed.md": [
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md",
     "tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
     "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
@@ -124,29 +127,30 @@
   "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md"
   ],
   "tech/network/2026-09-29-DNS-A与AAAA记录详解.md": [
     "tech/network/2026-09-29-DNS-记录类型各自有什么用.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
   ],
   "tech/network/2026-09-29-DNS-记录类型各自有什么用.md": [
     "tech/network/2026-09-29-DNS-A与AAAA记录详解.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
   ],
   "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md": [
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md",
-    "tech/network/2026-10-08-telnet-命令介绍.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
+    "ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md"
   ],
   "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
     "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
@@ -161,11 +165,13 @@
   "tech/network/2026-09-29-curl-常用参数与替代Postman.md": [
     "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
     "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
-    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
   ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": [
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
     "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md"
   ],
@@ -181,6 +187,7 @@
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md"
   ],
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
     "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
@@ -195,30 +202,54 @@
   "tech/network/2026-10-08-telnet-命令介绍.md": [
     "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
   ],
-  "tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md": [],
+  "tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md": [
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md"
+  ],
   "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md",
-    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
-    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
+    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md"
   ],
   "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md": [
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
-    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
-    "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"
+    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
   ],
   "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
-    "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md",
-    "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md"
+    "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"
   ],
   "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md": [
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md"
+  ],
+  "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md": [
+    "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
+    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
+    "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+    "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md",
+    "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md"
+  ],
+  "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md": [
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+    "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"
+  ],
+  "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
+    "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
   ],
   "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md": [
     "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
@@ -235,18 +266,18 @@
     "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md"
   ],
   "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md": [
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
-    "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
-    "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md"
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"
   ],
   "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
     "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
-    "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
-    "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+    "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"
   ],
   "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md": [
     "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
@@ -325,6 +356,20 @@
     "tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md",
     "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
   ],
+  "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md": [
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
+    "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"
+  ],
+  "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md": [
+    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md",
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md"
+  ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md",
     "tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md",
@@ -369,17 +414,17 @@
   ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md",
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md"
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md"
   ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md": [
     "tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md",
+    "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md"
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md"
   ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md": [
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",

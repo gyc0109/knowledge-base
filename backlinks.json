@@ -111,6 +111,14 @@
     {
       "from": "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
       "text": "BIRD 是什么：配置语法与 birdc 常用命令"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "BIRD 是什么：配置语法与 birdc"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "BIRD 是什么：配置语法与 birdc"
     }
   ],
   "tech/network/2026-09-24-openvpn-user-authentication-failed.md": [],
@@ -251,6 +259,14 @@
     {
       "from": "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
       "text": "Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "Linux 路由表：local/main/default 与策略路由"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解"
     }
   ],
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
@@ -264,6 +280,14 @@
     },
     {
       "from": "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
+      "text": "WireGuard VPN 介绍与配置"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "WireGuard VPN 介绍与配置"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
       "text": "WireGuard VPN 介绍与配置"
     }
   ],
@@ -319,6 +343,14 @@
     {
       "from": "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
       "text": "SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "SD-WAN 多站点组网：线路、VNI 隧道与 BGP 对等"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上"
     }
   ],
   "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md": [
@@ -329,13 +361,51 @@
     {
       "from": "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
       "text": "SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "SDN 的 VXLAN Overlay 怎么读"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照"
     }
   ],
-  "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [],
+  "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "netns + WireGuard + BIRD 模拟 SD-WAN"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象"
+    }
+  ],
   "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md": [
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "gRPC 是什么：HTTP2 上的 Protobuf RPC 与四种流式调用"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比"
+    },
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md",
       "text": "gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架"
+    }
+  ],
+  "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md": [],
+  "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md": [
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "透明代理下 ICMP 为什么不会被代理"
+    }
+  ],
+  "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "小内存路由器跑代理的轻量方案对比"
     }
   ],
   "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md": [
@@ -363,6 +433,10 @@
     }
   ],
   "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md": [
+    {
+      "from": "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+      "text": "ShellCrash DNS 覆写导致节点全部超时"
+    },
     {
       "from": "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
       "text": "ShellCrash DNS 覆写导致节点全部超时"
@@ -394,9 +468,37 @@
     {
       "from": "tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md",
       "text": "ShellCrash DNS 覆写排查"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+      "text": "前一篇"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+      "text": "前一篇的字段语义表"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+      "text": "ShellCrash DNS 覆写覆盖订阅 DNS"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "前一篇"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "ShellCrash DNS 覆写导致节点全部超时"
     }
   ],
   "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
+    {
+      "from": "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+      "text": "TUN 与 sing_tun —— IP 包到 Metadata 的三栈对照"
+    },
+    {
+      "from": "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+      "text": "TUN 与 sing_tun 三栈对照"
+    },
     {
       "from": "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
       "text": "TUN 与 sing_tun"
@@ -465,6 +567,10 @@
     },
     {
       "from": "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
+      "text": "mihomo 内核源码导读"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
       "text": "mihomo 内核源码导读"
     },
     {
@@ -624,6 +730,38 @@
       "text": "配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链"
     }
   ],
+  "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md": [
+    {
+      "from": "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+      "text": "ShellCrash 用 user.yaml 接管订阅自带 DNS"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
+      "text": "ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "这一篇"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
+      "text": "ShellCrash 用 user.yaml 接管订阅 DNS，以及必补的 listen 行"
+    }
+  ],
+  "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md": [
+    {
+      "from": "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
+      "text": "小米路由器 ShellCrash 长期落地"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
+      "text": "小米路由器 ShellCrash 长期落地"
+    },
+    {
+      "from": "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+      "text": "小米路由器 ShellCrash 长期落地"
+    }
+  ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md": [
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md",
@@ -640,7 +778,12 @@
       "text": "阶段 1 启动与配置加载"
     }
   ],
-  "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md": [],
+  "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md": [
+    {
+      "from": "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+      "text": "sing-box 阶段 10 TUN 与透明代理"
+    }
+  ],
   "tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md": [
     {
       "from": "tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md",

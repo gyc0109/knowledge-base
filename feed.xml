@@ -2,8 +2,48 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>知识库</title>
   <link href="."/>
-  <updated>2026-10-23T00:00:00Z</updated>
+  <updated>2026-10-25T00:00:00Z</updated>
   <id>knowledge-base</id>
+  <entry>
+    <title>小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复与本地 Web 面板</title>
+    <link href="tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md"/>
+    <id>tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md</id>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <category term="tech/proxy/clash"/>
+    <summary>ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流</summary>
+  </entry>
+  <entry>
+    <title>开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障</title>
+    <link href="tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"/>
+    <id>tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md</id>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>ICMP, ping, 透明代理, iptables, NAT, REDIRECT, trojan, TUN, 排错</summary>
+  </entry>
+  <entry>
+    <title>ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行</title>
+    <link href="tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md"/>
+    <id>tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md</id>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <category term="tech/proxy/clash"/>
+    <summary>ShellCrash, DNS, user.yaml, proxy-server-nameserver, DoH, 排错, nftables</summary>
+  </entry>
+  <entry>
+    <title>一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题</title>
+    <link href="tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md"/>
+    <id>tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md</id>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>SDN, SD-WAN, 控制器, Django, DRF, Celery, MySQL, Redis, Vue, uWSGI, Go, goroutine, gRPC, Protobuf, TLS, mTLS, zap, YAML, FRRouting, GoBGP, BGP, EVPN, WireGuard, VXLAN, iptables, conntrack, SQLite, GORM, UDP</summary>
+  </entry>
+  <entry>
+    <title>小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍</title>
+    <link href="tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"/>
+    <id>tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md</id>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <category term="tech/proxy"/>
+    <summary>ShellCrash, mihomo, sing-box, Xray, shadowsocks, ipset, GOMEMLIMIT, 透明代理, 选型, 内存</summary>
+  </entry>
   <entry>
     <title>gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比</title>
     <link href="tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md"/>
@@ -123,45 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="ops/deploy"/>
     <summary>H3C, 链路聚合, link-aggregation, Bridge-Aggregation, Route-Aggregation, LACP, 交换机, 高可用, 负载分担</summary>
-  </entry>
-  <entry>
-    <title>SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数</title>
-    <link href="ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md"/>
-    <id>ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="ops/tools"/>
-    <summary>SSH, 跳板, macOS, ssh-rsa, 自动化, dropbear</summary>
-  </entry>
-  <entry>
-    <title>ShellCrash DNS覆写把订阅DNS换成公共DNS，导致节点全部超时——从 dns 段生成机制到修复与验证</title>
-    <link href="tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"/>
-    <id>tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>ShellCrash, Clash, mihomo, DNS, OpenWrt, 排错, proxy-server-nameserver, DoH</summary>
-  </entry>
-  <entry>
-    <title>TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系</title>
-    <link href="tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md"/>
-    <id>tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, TUN, sing-tun, 透明代理</summary>
-  </entry>
-  <entry>
-    <title>UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照</title>
-    <link href="tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md"/>
-    <id>tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, UDP, SOCKS5, TPROXY</summary>
-  </entry>
-  <entry>
-    <title>mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包</title>
-    <link href="tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md"/>
-    <id>tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, 接口设计, fake-ip, Go</summary>
   </entry>
 </feed>

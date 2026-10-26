@@ -55,6 +55,7 @@
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
     "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md"
   ],
+  "ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md": [],
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [
     "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",

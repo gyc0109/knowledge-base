@@ -1,12 +1,12 @@
 ---
-title: 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复与本地 Web 面板
+title: 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板
 date: 2026-10-25
 category: tech/proxy/clash
-tags: [ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流]
+tags: [ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd]
 status: done
 ---
 
-# 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复与本地 Web 面板
+# 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板
 
 ## 问题
 
@@ -17,7 +17,7 @@ status: done
 3. 能通过网页切换节点，不依赖命令行；
 4. 尽量用满订阅里的全部节点，而不是只留三个手工挑的。
 
-按这个标准落地时，七个问题**各自独立**地冒出来，任何一个没解决都会让「长期可用」不成立（第 7 条是上线运行一段时间后才浮现的）：
+按这个标准落地时，八个问题**各自独立**地冒出来，任何一个没解决都会让「长期可用」不成立（第 7 条是上线运行一段时间后才浮现的，第 8 条只在断电重启后出现）：
 
 | # | 现象 | 表面归因（错） | 实际根因 |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ status: done
 | 5 | 订阅里 50 个 trojan 节点只有几个能用 | 「机场封了」 | 入口域名 GeoDNS 返回两个已死的 IP，活的中继没被解析到 |
 | 6 | 面板装不上 | 「空间不够」 | 现代面板解包 7 MB，而 `/data` 只剩 5 MB |
 | 7 | 国内网站时快时慢，个别站首开要好几秒 | 「运营商抖动 / 机场线路差」 | DNS 直连名单只有 9 条后缀，名单外的国内域名绕香港 DoH 解析，拿到异地 CDN 的 IP 再直连 |
+| 8 | 断电重启后国内站全部打不开、国外正常，连接时断时续 | 「运营商故障 / 机场挂了」 | 内核以 root(gid 0) 运行，自己的 direct 出站又被 `OUTPUT` 的 REDIRECT 抓回 `:redir_port`，形成连接自环 |
 
 ## 结论
 
@@ -42,6 +43,7 @@ status: done
 | 节点只有几个能用 | 扫描中继端口，把 50 个 trojan 节点的 `server` 固定到唯一活着的 IP，失效节点改名 `[失效]` | `jsons/config.json` |
 | 面板装不上 | 换成 meta_yacd（解包 1.6 MB），并把前端默认后端从 `127.0.0.1:9090` 改成 `192.168.30.1:9999` | `/data/ShellCrash/ui/` |
 | 国内站时快时慢 | 改用 `dns_mod='route'` 让 ShellCrash 生成 `cn` 规则集（geosite-cn 全量 9k+ 域名），DNS 与路由两侧都按它判直连，再补一层 CN IP 段兜底 | `configs/ShellCrash.cfg` + `jsons/dns.json` + `jsons/config.json` |
+| 断电重启后出站自环 | 让内核以 **gid 7890** 运行，命中 `shellcrash_out` 里现成的 `--gid-owner 7890 -j RETURN` 豁免；并把「建 `shellcrash` 用户」提到「选 USER」之前 | `starts/shellcrash.procd`（开机被复制成 `/etc/init.d/shellcrash`） |
 
 一句话总结这台设备的生存法则：**能写进 `/data` 的规则都写进 `/data`，`/etc` 下的一切每次开机都要重新建立或重新争取；内存靠「不产生峰值」而不是靠「扛住峰值」。**
 
@@ -578,9 +580,211 @@ sh /data/ShellCrash/start.sh restart
 | 空载 RSS | 14.8 MB（加规则集前的稳态区间是 14–17 MB，规则集被 `GOMEMLIMIT` 压在同一区间内） |
 | 压测峰值 RSS / 最低可用内存 | 22.3 MB / 27 MB，`oom-killer` 0 条 |
 
+### 十五、断电重启后国内站全挂：内核以 root 运行，出站被自己的 OUTPUT 规则劫持成环
+
+#### 1、现象：国内 TCP 全灭、国外照常，还时断时连
+
+断电一晚上再开机后，LAN 里所有设备的表现一致：
+
+| 探测 | 结果 |
+| --- | --- |
+| `curl http://www.baidu.com`（经网关） | `000`，5.9 s 超时 |
+| `curl https://www.google.com` | `200`，正常 |
+| `ping www.baidu.com` | 正常，10 ms |
+| 打开国内站 | 转圈，偶尔能开一半 |
+| 整体观感 | 时断时连，越用越卡 |
+
+`ping` 通、DNS 解析对、国外能开，说明链路和 DNS 都没坏 —— 问题只在「TCP 怎么出去」这一层。
+
+#### 2、先分清「出口不通」还是「连接被劫持」
+
+不要一上来就换节点或改 DNS。先用一句话把两类原因分开：**临时让本机流量不进内核，看国内站是否恢复**。
+
+```sh
+# 在网关执行：临时把本机流量从 shellcrash_out 链里摘出去（只影响网关自身，不影响 LAN 转发）
+iptables -t nat -I shellcrash_out 1 -j RETURN
+curl -s -o /dev/null -w 'baidu=%{http_code} %{time_total}s\n' --max-time 8 http://www.baidu.com
+curl -s -o /dev/null -w 'zhihu=%{http_code} %{time_total}s\n' --max-time 8 https://www.zhihu.com
+# 测完立刻删掉
+iptables -t nat -D shellcrash_out -j RETURN
+```
+
+实测对照：
+
+| 探测 | 绕过前 | 绕过后 |
+| --- | --- | --- |
+| `http://www.baidu.com` | `000` / 5.9 s | `200` / 0.07 s |
+| `https://www.zhihu.com` | — | `302` / 0.6 s |
+| `https://www.cmbchina.com` | — | `200` / 1.4 s |
+
+绕过就恢复，说明**出口本身是好的**，问题在于流量被判给了内核之后走不出去 —— 也就是「被自己的规则抓回来了」。
+
+#### 3、根因：选用户早于建用户，而 `/etc` 是 ramfs
+
+`/etc/init.d/shellcrash`（由 `starts/shellcrash.procd` 复制而来）里，顺序是这样的：
+
+```sh
+[ -n "$(grep 'shellcrash:x:0:7890' /etc/passwd)" ] && USER=shellcrash || USER=root
+#本机代理用户
+"$CRASHDIR"/starts/bfstart.sh        # ← 用户是在这一行才被创建的
+```
+
+而 `bfstart.sh` 里才有建用户的逻辑：
+
+```sh
+if ckcmd useradd; then useradd shellcrash -u 7890
+else echo "shellcrash:x:0:7890:::" >>/etc/passwd; fi
+```
+
+`/etc` 在这台设备上是 **ramfs**（`none on /etc type ramfs`），每次重启都回到初始状态，`shellcrash` 用户不存在。于是开机第一次启动时：
+
+1. `grep` 找不到用户 → `USER=root`；
+2. `bfstart.sh` 把用户建出来 —— 但已经晚了，本次内核已经以 root 启动；
+3. 同一个 uptime 内再重启一次服务，`USER=shellcrash` 才会生效。
+
+**所以这个故障是「每次断电必现」，不是偶发**；此前一段时间没出现，是因为那段 uptime 里已经重启过服务，用户早就在 `/etc/passwd` 里了。
+
+#### 4、为什么内核以 root 运行就会自环
+
+`shellcrash_out` 链（挂在 `OUTPUT`）里有三段，顺序很关键：
+
+```sh
+-A shellcrash_out -m mark --mark 0x1ed6 -j RETURN          # 按 mark 豁免（7894）
+-A shellcrash_out -m owner --gid-owner 453 -j RETURN        # 按 gid 豁免（dnsmasq）
+-A shellcrash_out -m owner --gid-owner 7890 -j RETURN       # 按 gid 豁免（shellcrash 用户）
+...
+-A shellcrash_out -s 192.168.1.4/32 -p tcp -j REDIRECT --to-ports 7892
+```
+
+内核的 direct 出站是**由内核进程自己发起**的，源地址就是 WAN 口地址（`192.168.1.4`），目的端口 443。它本该命中前三条豁免之一直接放行；但内核以 root(gid 0) 运行时三条都匹配不上，于是落到最后一条：
+
+```text
+国内域名 → 内核判 direct → 内核从 192.168.1.4:随机端口 连 目标:443
+                                    ↓
+                     OUTPUT → shellcrash_out → REDIRECT → 127.0.0.1:7892
+                                    ↓
+                     又是内核自己接住 → 再判 direct → 再发 → 再被劫持 …
+```
+
+每一圈都新增一条 conntrack、一个 socket，直到 CPU 和 conntrack 被吃满。
+
+**为什么国外正常**：节点连接走中转端口 `26443`，既不在 `--dports 22,80,443,8080,8443` 这个 OUTPUT 劫持名单里，也不经过 direct，所以不受影响。
+**为什么时断时连**：自环把 conntrack（4,515/16,384）和 CPU（91%）都占住，正常连接只是偶尔挤进去。
+
+现场证据：
+
+| 观测项 | 数值 | 含义 |
+| --- | --- | --- |
+| 内核 CPU | 91%，load ~4 | 死循环空转，不是带宽问题 |
+| 内核 socket | 1,549 个，其中 756 个 `FIN_WAIT1` | 连接建了又废 |
+| conntrack 总数 | 3,793 条 | — |
+| 回复侧落在 `127.0.0.1:7892` | 3,510–4,575 条 | 几乎所有连接都被 NAT 抓进内核 |
+| `-s 192.168.1.4` REDIRECT 计数 | 124K 包且持续增长 | 一直有流量被重定向 |
+| `mark 0x1ed6` 豁免计数 | 753 包（等于 DNS 的量） | 出站流量**不带** mark |
+| 实际吞吐 | 3 KB/s | 连接风暴，不是流量 |
+
+判断「是自环而不是别的进程在刷」的关键是 `/connections` 和 `netstat` 两边对照：连接全部归 `CrashCore` 所有，`sourceIP` 一边倒向 `192.168.1.4`（网关自己的地址），而不是某个 LAN 客户端。
+
+#### 5、修复：先恢复，再断根
+
+**立即恢复**（用户已经在那次开机里建好了用户，重启一次服务就会按 `USER=shellcrash` 拉起）：
+
+```sh
+/etc/init.d/shellcrash restart
+pidof CrashCore                                   # 拿到 pid
+grep -E '^(Uid|Gid)' /proc/<pid>/status           # 期望 Gid: 7890
+```
+
+**断根**（把建用户提前，开机第一次启动就正确）：改持久层那份，`/etc/init.d/shellcrash` 是它开机复制出来的副本。
+
+```sh
+for f in /data/ShellCrash/starts/shellcrash.procd /etc/init.d/shellcrash; do
+  cp -f "$f" "$f.bak.gidfix"
+  awk '{ if (!d && /USER=shellcrash/) {
+           print "\t\tgrep -q \"^shellcrash:\" /etc/passwd || echo \"shellcrash:x:0:7890:::\" >> /etc/passwd"; d=1 }
+         print }' "$f" > /tmp/sc.p
+  cat /tmp/sc.p > "$f"
+done
+```
+
+改完这一段应该长这样（**建用户在选用户之前**）：
+
+```sh
+		#本机代理用户
+		grep -q "^shellcrash:" /etc/passwd || echo "shellcrash:x:0:7890:::" >> /etc/passwd
+		[ -n "$(grep 'shellcrash:x:0:7890' /etc/passwd)" ] && USER=shellcrash || USER=root
+		#检测必须文件
+		"$CRASHDIR"/starts/bfstart.sh
+```
+
+`bfstart.sh` 自己的建用户逻辑带 `id shellcrash | grep root` 判断，用户已存在时会直接跳过，不会重复追加一行。
+
+#### 6、为什么不能只靠 `route.default_mark`
+
+ShellCrash 在 `jsons/add_route.json` 里**已经**写了 `"default_mark": 7894`，合并后的配置里也能看到：
+
+```sh
+/tmp/ShellCrash/CrashCore merge /tmp/merged.json -D /data/ShellCrash -C /tmp/ShellCrash/jsons
+grep -n 'default_mark' /tmp/merged.json     # "default_mark": "0x1ed6",
+```
+
+但实测它没有落到 direct 出站的 socket 上 —— 连续发三次国内请求，豁免计数**一动不动**，重定向计数照涨：
+
+```text
+before: mark=931 redir=247K
+after : mark=931 redir=249K
+```
+
+同一个 `mark` 机制，DNS 那条路是好的（`dns.json` 里三个 server 各自显式写了 `routing_mark: 7894`，实测豁免计数就等于 DNS 流量）。差异在于 DNS 是**逐个 server 显式打标**，而 `default_mark` 要靠内核在默认 dialer 里套用（`common/dialer/default.go` 里那段 `options.RoutingMark == 0 && defaultOptions.RoutingMark != 0`）。在这台设备安装的内核版本（`1.13.0-alpha.27-reF1nd.1`）上，这条路没有生效。
+
+结论：**gid 是这条链上真正可靠的那道豁免**，`default_mark` 只能当作额外一层（换内核版本后值得重测）。
+
+#### 7、验证
+
+```sh
+# 1. 进程 gid
+grep -E '^(Uid|Gid)' /proc/$(pidof CrashCore)/status     # Gid: 7890
+
+# 2. 自环是否停止：本机流量重定向计数应该几乎不动
+iptables -t nat -L shellcrash_out -v -n | grep 'redir ports'
+
+# 3. 功能
+curl -s -o /dev/null -w 'baidu=%{http_code} %{time_total}s\n'  --max-time 10 http://www.baidu.com
+curl -s -o /dev/null -w 'google=%{http_code} %{time_total}s\n' --max-time 12 https://www.google.com
+
+# 4. conntrack 是否回落
+wc -l < /proc/net/nf_conntrack
+```
+
+修复前后：
+
+| 项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| 内核 gid | 0 | **7890** |
+| `192.168.1.4` 重定向包数 | 24 万，持续增长 | **0–2** |
+| conntrack | 4,515 | 205 |
+| `www.baidu.com` | `000` / 5.9 s | `200` / 0.03 s（连续 6 次均值） |
+| `www.google.com` | `200` | `200` / 1.3–1.8 s |
+| LAN 客户端（Mac）| 国内打不开 | `200` / 0.04 s，Google `200` / 0.8 s，ping 百度 0% 丢包 |
+| 内核 CPU | 91% | 不再是榜首（首位是 `miwifi-roam` 8.3%） |
+| 内核 RSS / 可用内存 | 25 MB / 21 MB | 22.6 MB / 30.9 MB |
+
+还做了一次「模拟刚断电」的验证：手动 `sed -i '/^shellcrash:/d' /etc/passwd` 删掉用户，再 `/etc/init.d/shellcrash restart` —— 补丁自己把用户建回来，内核仍是 gid 7890，国内依旧 200。
+
+最后做了一次**真机断电重启**（`reboot`，23:10 下发）：3 分钟后内核启动，`Gid: 7890`，用户由补丁在开机首次启动时重建，重定向计数 7、conntrack 196，网关与 LAN 客户端国内国外全部正常 —— 开机顺序 bug 不再复现。
+
+#### 8、边界与风险
+
+| 风险 | 后果 | 应对 |
+| --- | --- | --- |
+| 升级 ShellCrash | `starts/shellcrash.procd` 被覆盖，补丁丢失 | 升级后重打一次补丁，或升级后确认 `/proc/$(pidof CrashCore)/status` 的 Gid 是否为 7890 |
+| 换内核版本（换 `crashcore`） | `default_mark` 可能开始生效，两层豁免叠加 | 无害；但若改回 `USER=root`，仍要靠 gid 那条 |
+| `firewall_area=5`（主旁转发） | 走的是 `fw_start.sh` 分支，不使用本机代理用户 | 该模式下没有本机代理，不存在此自环 |
+| 把 `-s $host_ipv4` 那条 REDIRECT 删掉 | 也能断环，但路由器自身就不再走代理 | 可作为应急手段；不如 gid 方案彻底 |
+
+真正的教训是：**`/etc` 是 ramfs 的设备上，任何「依赖 `/etc` 里已有状态」的启动分支，都要假设该状态不存在。** 这次的 bug 不是配置写错，而是一句 `grep` 与一次 `useradd` 的先后顺序。
+
 ## 实测记录
-
-
 
 - 设备：OpenWrt 18.06-SNAPSHOT，Linux 4.4.60，ARMv7 双核，`MemTotal 182,868 kB`，无 swap；`/data` 23,852 kB，安装面板后剩 5,236 kB（77%）。
 - ShellCrash：`crashcore='singboxr'`，`redir_mod='Redir'`，`dns_mod='route'`（原 `redir_host`，2026-10-25 为启用 `cn` 规则集切换），`firewall_mod='iptables'`，`mix_port=7890`，`db_port=9999`。sing-box 内核 `1.13.0-alpha.27-reF1nd.1`，二进制 26,607,764 B。
@@ -601,6 +805,13 @@ sh /data/ShellCrash/start.sh restart
 - 防火墙：nat 表 60 条规则；`mangle` 为 0（Redir 模式的预期结果）。
 - crontab：9 行，与 `configs/task/cron` 一致；`/etc/rc.d/S99shellcrash` 与 `/etc/init.d/shellcrash` 均存在。
 - 日志：仅 01:28–01:29 有历史 FATAL，来自部署 50 节点配置时 `udp` 字段写错导致的连续失败，之后无新错误。
+- 自环事故（2026-10-26 断电重启后）：`Gid: 0`；conntrack 3,793 条里 3,510 条回复侧为 `127.0.0.1:7892`，`-s 192.168.1.4` REDIRECT 计数 124K 且 8 秒涨 1K+；`mark 0x1ed6` 豁免仅 753 包（等于 DNS 量）；内核 91% CPU、按进程统计 1,549 个 socket（其中 756 个 `FIN_WAIT1`）、RSS 25 MB；吞吐 3 KB/s。临时 `-I shellcrash_out 1 -j RETURN` 后国内立即 200（0.07 s）。
+- 自环修复后：`Gid: 7890`，本机 REDIRECT 计数 0–2，conntrack 205，内核 RSS 22.6 MB、可用内存 30.9 MB，`oom-killer` 0 条；国内 6 连发全 200（0.028–0.033 s），Google 3 连发全 200（1.3–1.8 s）。
+- `default_mark` 对照实测：合并配置里确有 `"default_mark": "0x1ed6"`，但三次直连请求前后 `mark 0x1ed6` 豁免计数 931 → 931 不变、REDIRECT 计数 247K → 249K；说明该内核版本上 `default_mark` 未落到 direct 出站 socket。
+- 断电复现验证：`sed -i '/^shellcrash:/d' /etc/passwd` 删掉用户后 `/etc/init.d/shellcrash restart`，补丁自动重建 `shellcrash:x:0:7890:::`，内核仍为 `Gid: 7890`，国内 200 / 0.04 s。
+- 真实断电重启复验（2026-10-26 23:10 `reboot`）：3 分钟后内核 pid 1557，`Gid: 7890`；`/etc/passwd` 里的 `shellcrash:x:0:7890:::` 由补丁在开机首次启动时重建，`/etc/init.d/shellcrash` 是打过补丁的版本。
+- 重启后指标：`-s 192.168.1.4` REDIRECT 计数 7、conntrack 196（其中落 `127.0.0.1:7892` 仅 5 条，即本机 curl 自身被劫持的正常量）；`cn.srs` 468,767 B 未变；内核 RSS 19.6 MB、可用内存 32 MB、`oom-killer` 0 条；`/connections` 中 `rule_set=cn => route(direct)` 15 条、`final` 15 条。
+- 重启后功能：网关本机 国内 4 连发全 200（0.031–0.061 s）、`zhihu` 302 / 0.31 s、`cmbchina` 200 / 1.2 s、`google` 200 / 1.7 s；LAN 客户端（Mac）`baidu` 200 / 0.05 s、`zhihu` 302、`cmbchina` 200 / 1.2 s、`google` 200 / 2.1 s、`youtube` 200 / 2.8 s，连续 6 次国内 200（0.037–0.152 s）。
 
 ## 参考资料
 

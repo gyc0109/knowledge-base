@@ -1,6 +1,6 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-25，共 74 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-27，共 75 篇。**不要手工编辑本文件。**
 
 ## tech (63)
 
@@ -37,7 +37,7 @@
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
-| 2026-10-25 | [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) | done | ShellCrash sing-box OpenWrt 小米路由器 透明代理 自启 crontab ramfs DNS劫持 trojan GOMEMLIMIT yacd 小内存 rule_set geosite-cn DNS分流 |
+| 2026-10-25 | [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) | done | ShellCrash sing-box OpenWrt 小米路由器 透明代理 自启 crontab ramfs DNS劫持 trojan GOMEMLIMIT yacd 小内存 rule_set geosite-cn DNS分流 出站自环 gid procd |
 | 2026-10-24 | [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) | done | ShellCrash DNS user.yaml proxy-server-nameserver DoH 排错 nftables |
 | 2026-10-22 | [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) | open | Clash mihomo 源码阅读 实验 Python 代理 |
 | 2026-10-22 | [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) | resolved | mihomo 源码阅读 DNS fake-ip DoH |
@@ -97,12 +97,13 @@
 | --- | --- | --- | --- |
 | 2026-10-24 | [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) | done | ShellCrash mihomo sing-box Xray shadowsocks ipset GOMEMLIMIT 透明代理 选型 内存 |
 
-## ops (10)
+## ops (11)
 
-### tools (7)
+### tools (8)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-10-26 | [Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错](ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md) | open | Mermaid 图表 Markdown 流程图 时序图 类图 状态图 ER图 语法 |
 | 2026-10-22 | [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) | resolved | SSH 跳板 macOS ssh-rsa 自动化 dropbear |
 | 2026-10-21 | [Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制](ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md) | open | Python http.server HTTP 静态文件 本地服务 局域网 |
 | 2026-10-08 | [JSON 不能加注释：标准不支持，但有多种变通方案](ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md) | open | JSON JSONC JSON5 配置 注释 YAML TOML |

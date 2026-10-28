@@ -1,12 +1,12 @@
 ---
-title: 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板
+title: 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板
 date: 2026-10-25
 category: tech/proxy/clash
-tags: [ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd]
+tags: [ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd, start_error, 配置损坏, 自愈]
 status: done
 ---
 
-# 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板
+# 小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板
 
 ## 问题
 
@@ -17,7 +17,7 @@ status: done
 3. 能通过网页切换节点，不依赖命令行；
 4. 尽量用满订阅里的全部节点，而不是只留三个手工挑的。
 
-按这个标准落地时，八个问题**各自独立**地冒出来，任何一个没解决都会让「长期可用」不成立（第 7 条是上线运行一段时间后才浮现的，第 8 条只在断电重启后出现）：
+按这个标准落地时，九个问题**各自独立**地冒出来，任何一个没解决都会让「长期可用」不成立（第 7 条是上线运行一段时间后才浮现的，第 8、9 条只在断电重启后出现）：
 
 | # | 现象 | 表面归因（错） | 实际根因 |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ status: done
 | 6 | 面板装不上 | 「空间不够」 | 现代面板解包 7 MB，而 `/data` 只剩 5 MB |
 | 7 | 国内网站时快时慢，个别站首开要好几秒 | 「运营商抖动 / 机场线路差」 | DNS 直连名单只有 9 条后缀，名单外的国内域名绕香港 DoH 解析，拿到异地 CDN 的 IP 再直连 |
 | 8 | 断电重启后国内站全部打不开、国外正常，连接时断时续 | 「运营商故障 / 机场挂了」 | 内核以 root(gid 0) 运行，自己的 direct 出站又被 `OUTPUT` 的 REDIRECT 抓回 `:redir_port`，形成连接自环 |
+| 9 | 断电重启后代理完全没起来，连 iptables 的 `shellcrash` 链都不存在，之外一切正常 | 「内核又崩了 / 配置被改了」 | 某次开机生成的合并配置损坏，失败后留下 `/data/ShellCrash/.start_error`；这个标记**跨重启保留**，之后每次开机 `bfstart.sh` 见到它就 `exit 1` |
 
 ## 结论
 
@@ -44,6 +45,7 @@ status: done
 | 面板装不上 | 换成 meta_yacd（解包 1.6 MB），并把前端默认后端从 `127.0.0.1:9090` 改成 `192.168.30.1:9999` | `/data/ShellCrash/ui/` |
 | 国内站时快时慢 | 改用 `dns_mod='route'` 让 ShellCrash 生成 `cn` 规则集（geosite-cn 全量 9k+ 域名），DNS 与路由两侧都按它判直连，再补一层 CN IP 段兜底 | `configs/ShellCrash.cfg` + `jsons/dns.json` + `jsons/config.json` |
 | 断电重启后出站自环 | 让内核以 **gid 7890** 运行，命中 `shellcrash_out` 里现成的 `--gid-owner 7890 -j RETURN` 豁免；并把「建 `shellcrash` 用户」提到「选 USER」之前 | `starts/shellcrash.procd`（开机被复制成 `/etc/init.d/shellcrash`） |
+| 一次失败锁死自启 | 开机时清掉上一轮遗留的 `.start_error`（每轮只清一次，用 `/tmp` 标记防重试风暴）＋ 给 `route.json` 提取加去重保护，从根上不产生缺逗号的坏配置 | `shellcrash_init.sh` + `starts/singbox_modify.sh` |
 
 一句话总结这台设备的生存法则：**能写进 `/data` 的规则都写进 `/data`，`/etc` 下的一切每次开机都要重新建立或重新争取；内存靠「不产生峰值」而不是靠「扛住峰值」。**
 
@@ -784,6 +786,126 @@ wc -l < /proc/net/nf_conntrack
 
 真正的教训是：**`/etc` 是 ramfs 的设备上，任何「依赖 `/etc` 里已有状态」的启动分支，都要假设该状态不存在。** 这次的 bug 不是配置写错，而是一句 `grep` 与一次 `useradd` 的先后顺序。
 
+### 十六、断电重启后代理整个没起来：一次失败留下的 `.start_error` 把自启永久锁死
+
+#### 1、现象：代理层消失，但网络层完好
+
+2026-10-28 晚，设备早上断电、晚上通电后，接入它的终端国内国外都访问不了。登进去看到的是一组很干净的对照：
+
+| 检查项 | 结果 |
+| --- | --- |
+| `pidof CrashCore` | 空 |
+| `iptables -t nat -L shellcrash` | `No chain/target/match by that name` |
+| `ip route` / WAN 地址 | 正常，默认路由在 |
+| ping 网关 / `223.5.5.5` | 0.9 ms / 14 ms |
+| 路由器本机 `curl http://www.baidu.com` | 200 / 0.03 s |
+
+网络层完全正常，缺的只是「代理内核 + 它自己那几条 iptables 链」。这组特征把范围从「网络故障」直接缩到「ShellCrash 没起来」。
+
+#### 2、先找失败证据，不要先改配置
+
+ShellCrash 的运行时目录是 `/tmp/ShellCrash`（tmpfs，每次开机重建）。里面有两个关键文件：
+
+- `/tmp/ShellCrash/ShellCrash.log` —— 脚本自己的流水账；
+- `/tmp/ShellCrash/core_test.log` —— 启动失败时把内核输出重定向到这里。
+
+这次的两份日志把因果写得很清楚：
+
+```
+2026-10-28_21:26:00~自定义配置文件校验失败，请检查【/data/ShellCrash/jsons/】文件！
+2026-10-28_21:26:00~尝试使用基础配置文件启动~
+2026-10-28_21:26:34~服务启动失败！请查看报错信息！详细信息请查看/tmp/ShellCrash/core_test.log
+2026-10-28_21:26:34~FATAL[0000] decode config at /tmp/ShellCrash/jsons/route.json:
+                    invalid character '"' after object key:value pair: row 4693, column 3
+```
+
+那句「请检查【/data/ShellCrash/jsons/】文件！」是**误导**：`singbox_modify.sh` 的 `test_json()` 用 `grep -Eo 'cust.*\.json'` 从报错里反推文件名，这次报错里根本没有 `cust_`，反推结果为空，路径就退化成了目录本身。真正坏的是自动生成的 `/tmp/ShellCrash/jsons/route.json`。
+
+#### 3、直接原因：合并后的 `route.json` 少一个逗号
+
+`route.json` 的生成方式是：先写一个 `{`，再把订阅配置里的 `route` 段拼进去，最后 `normalize_and_finalize_jsons` 补上收尾的 `}`。故障现场这份文件 9,385 行 / 266,104 B，而正常生成只有 4,693 行 / 133,054 B —— **正好两倍**。第 4693 行附近长这样：
+
+```json
+    "final": "节点选择",
+    "auto_detect_interface": true
+  }
+  "route": {
+```
+
+同一个 `route` 段被拼了两遍，接缝处没有逗号，JSON 就在这里断掉。
+
+#### 4、为什么一次坏工件能挡住以后所有开机
+
+`/data/ShellCrash/starts/bfstart.sh` 开头第二件事：
+
+```sh
+#当上次启动失败时终止自启动
+[ -f "$CRASHDIR"/.start_error ] && exit 1
+```
+
+失败时 `starts/start_error.sh` 会 `touch "$CRASHDIR"/.start_error`。关键在于 **`/data` 是 ubifs，这个标记跨重启保留** —— `/tmp` 里的坏配置早随重启没了，标记却还在。
+
+于是链路变成：
+
+```
+开机 → init.d 的 start_service → bfstart.sh → 见到 .start_error → exit 1
+                             → procd 没有实例可起 → fw_start.sh 不执行 → 防火墙链不存在
+```
+
+`start.sh` 第 40 行确实有 `rm -f "$CRASHDIR"/.start_error`，但**开机路径不经过 `start.sh`**，它直接走 init.d 的 `start_service()`；`boot_guard.sh` 的写法是 `[ -f .start_error ] && exit 0`，也不会去清。所以这是一个纯锁存：一次失败 = 永久禁用，直到有人手工 `rm`。
+
+#### 5、坏工件是怎么来的：sed 地址区间会输出每一处匹配
+
+`starts/singbox_modify.sh` 的 `extract_base_jsons()`：
+
+```sh
+"$TMPDIR"/CrashCore format -c $core_config >"$TMPDIR"/format.json
+...
+cat "$TMPDIR"/format.json | sed -n '/"route":/,/^\(  "[a-z]\|}\)/p' | sed '$d' >>"$TMPDIR"/jsons/route.json
+```
+
+`sed -n '/起点/,/终点/p'` 不是「只取第一段」，而是**每遇到一个起点就再输出一整段**。只要 `format.json` 里出现两处 `"route":`，同一个段就被拼两遍。
+
+这条可以离线复现：把正常 `route.json` 的段复制两份拼起来，`CrashCore check` 报的正是 `row 4693, column 3`，与开机日志逐字相同；把第二段截掉再补 `}`，`check` 立刻回到 0。
+
+顺带一个验证上的坑：用 `CrashCore format -c` 单文件校验**抓不到**这种坏文件——Go 的 `json.Decoder` 默认只解第一个值、忽略尾部多余内容。只有接缝落在外层对象内部（也就是这次的情况）才会报语法错。要判断合并配置是否可用，应当用 `CrashCore check -D <BINDIR> -C <jsons 目录>`，走的是真实启动时的路径。
+
+#### 6、修复：先恢复，再从两头堵死
+
+立即恢复不用改任何配置：
+
+```sh
+rm -f /data/ShellCrash/.start_error
+/etc/init.d/shellcrash restart
+```
+
+持久化修复分两处：
+
+1. **开机清标记**（`/data/shellcrash_init.sh` 的 `init()`，放在 `auto_start` 之前）：每个启动周期清一次 `.start_error`，用 `/tmp/ShellCrash/.boot_marker_cleared` 当「本轮已清过」的旗标。
+   为什么必须有旗标：`boot_guard.sh` 每分钟都会调用这个脚本（无参数时走 `init &`），如果无条件清标记，一次配置真坏就会变成每分钟重跑一遍 30 秒启动流程的风暴。旗标在 `/tmp`，随重启消失，语义正好是「每轮开机只原谅一次」。
+2. **提取去重**（`starts/singbox_modify.sh`）：提取完立刻检查是否存在第二处 `"route":`，有就从那行截到文件尾，收尾的 `}` 交给 `normalize_and_finalize_jsons` 补。
+
+```sh
+dup=$(grep -n '"route":' "$TMPDIR"/jsons/route.json | sed -n '2p' | cut -d: -f1)
+[ -n "$dup" ] && sed -i "${dup},\$d" "$TMPDIR"/jsons/route.json
+```
+
+#### 7、验证
+
+- 离线造坏文件 → `CrashCore check` 退出 1，报 `row 4693, column 3`；跑一遍去重逻辑 → 退出 0，行数回到 4,693。
+- 停掉内核、`touch .start_error`、删掉 `/tmp` 旗标，再执行 `sh /data/shellcrash_init.sh`：标记被清、内核重新拉起、`Gid: 7890`，`conntrack` 里落 `127.0.0.1:7892` 的条目 0 条。
+- 恢复后路由器本机 `baidu` 200 / 0.05 s、`google` 200 / 0.97 s、`youtube` 200 / 4.1 s；LAN 客户端 `baidu` 0.058 s、`qq` 0.072 s、`taobao` 0.159 s、`google` 0.79 s、`youtube` 2.06 s。
+
+#### 8、边界与风险
+
+| 风险 | 后果 | 应对 |
+| --- | --- | --- |
+| 升级 ShellCrash | `shellcrash_init.sh` 与 `starts/singbox_modify.sh` 里的补丁被覆盖 | 升级后重打，或至少确认 `init()` 里还有清标记那段 |
+| 配置长期坏 | 每轮开机只尝试一次就停，不会自愈 | 这是有意的：宁可停下留证据，也不要在 178 MB 的设备上每分钟重跑一遍启动流程 |
+| WAN 地址变化 | `shellcrash_out` 里 `-s <本机 WAN IP>` 那条会跟着变（这次就由 `192.168.1.4` 变成了 `192.168.1.3`） | `fw_start.sh` 每轮按当前地址重算；真正兜底的是 `--gid-owner 7890` 那条，与 IP 无关 |
+
+这轮和上一轮正好互补：上一轮是「`/etc` 里的状态每次开机都可能是空的」，这一轮是「`/data` 里的状态**会留下来**」——一个失败标记放在 ramfs 上无害，放在 ubifs 上就是一道永久闸门。
+
 ## 实测记录
 
 - 设备：OpenWrt 18.06-SNAPSHOT，Linux 4.4.60，ARMv7 双核，`MemTotal 182,868 kB`，无 swap；`/data` 23,852 kB，安装面板后剩 5,236 kB（77%）。
@@ -812,6 +934,12 @@ wc -l < /proc/net/nf_conntrack
 - 真实断电重启复验（2026-10-26 23:10 `reboot`）：3 分钟后内核 pid 1557，`Gid: 7890`；`/etc/passwd` 里的 `shellcrash:x:0:7890:::` 由补丁在开机首次启动时重建，`/etc/init.d/shellcrash` 是打过补丁的版本。
 - 重启后指标：`-s 192.168.1.4` REDIRECT 计数 7、conntrack 196（其中落 `127.0.0.1:7892` 仅 5 条，即本机 curl 自身被劫持的正常量）；`cn.srs` 468,767 B 未变；内核 RSS 19.6 MB、可用内存 32 MB、`oom-killer` 0 条；`/connections` 中 `rule_set=cn => route(direct)` 15 条、`final` 15 条。
 - 重启后功能：网关本机 国内 4 连发全 200（0.031–0.061 s）、`zhihu` 302 / 0.31 s、`cmbchina` 200 / 1.2 s、`google` 200 / 1.7 s；LAN 客户端（Mac）`baidu` 200 / 0.05 s、`zhihu` 302、`cmbchina` 200 / 1.2 s、`google` 200 / 2.1 s、`youtube` 200 / 2.8 s，连续 6 次国内 200（0.037–0.152 s）。
+- 启动失败锁死事故（2026-10-28 晚开机后）：`pidof CrashCore` 空、`shellcrash`/`shellcrash_out` 链均不存在，而默认路由正常、网关 0.958 ms、`223.5.5.5` 14 ms、本机 `baidu` 200 / 0.031 s；`/data/ShellCrash/.start_error` 0 B（21:26 创建，跨重启保留）。
+- 坏配置现场：`/tmp/ShellCrash/jsons/route.json` 9,385 行 / 266,104 B，`grep -c '"route":'` = 2；正常生成 4,693 行 / 133,054 B、只有 1 处。接缝在第 4693 行 `  }` 之后紧跟 `  "route": {`，缺逗号；`core_test.log` 报 `invalid character '"' after object key:value pair: row 4693, column 3`。
+- 离线复现与修复对照：按「段拼两遍 + 收尾 `}`」造的坏文件，`CrashCore check -D /data/ShellCrash -C <dir>` 退出 1 且报错文字与开机日志逐字一致；跑补丁的去重两行后行数回到 4,693、`check` 退出 0。同一份坏文件用 `CrashCore format -c` 单文件校验却返回 0，说明单文件校验不可用于判断合并配置。
+- 自愈验证：`start.sh stop` 后 `touch /data/ShellCrash/.start_error`、删掉 `/tmp/ShellCrash/.boot_marker_cleared`，执行 `sh /data/shellcrash_init.sh`——标记被清、内核重新拉起，procd 实例 `"user": "shellcrash"`、`Gid: 7890`、RSS 20.4–21.4 MB、`conntrack` 落 `127.0.0.1:7892` 0 条。
+- 恢复后连通性：路由器本机 `baidu` 200 / 0.050 s、`google` 200 / 0.970 s、`youtube` 200 / 4.14 s；LAN 客户端（Mac）`baidu` 200 / 0.058 s、`qq` 302 / 0.072 s、`taobao` 200 / 0.159 s、`google` 200 / 0.793 s、`youtube` 200 / 2.06 s。
+- WAN 地址漂移：本次开机上游 DHCP 把 WAN 从 `192.168.1.4` 改成 `192.168.1.3`，`fw_start.sh` 自动把 `shellcrash_out` 的 `-s 192.168.1.3` 与 `REDIRECT` 规则改成新地址，无需手工改配置。
 
 ## 参考资料
 

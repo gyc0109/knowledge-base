@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 个人技术知识库，**不是软件项目**。内容是 Markdown 笔记（日常技术问题 + 查证结论），组织形态对齐技术博客（分类 / 标签 / 时间线），frontmatter 字段名对齐 VanBlog 以便日后直接导入发布。
 
-没有构建、依赖安装和测试框架，全部逻辑就是 `scripts/build_index.py` 一个纯标准库脚本。已启用 git（分支 `main`）。
+没有构建、依赖安装和测试框架，全部逻辑就是 `scripts/` 下两个纯标准库脚本（`build_index.py` 生成索引、`report.py` 生成周报）。已启用 git（分支 `main`）。
+
+**换机器重建时看 `SPEC.md`**——它是这套库的轻量规范（最小文件集 + 笔记格式 + 「提问→归档→再问直接答」两条路径 + 验收自检）。本文是行为约定，`SPEC.md` 是提炼版；改动字段名、目录规则、hook 行为这类核心约定时要同步。
 
 ## 讲解约定
 
@@ -16,6 +18,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **结论先行**，之后展开原理、来龙去脉和边界——为什么是这样、什么情况下不成立。
 - **配举例、对比、表格、命令片段**，把抽象概念落到可观察的具体场景。
 - **排错类问题按四段走**：现象 → 排查步骤 → 修复命令 → 验证方案。这个骨架让半年后的自己（或你）能直接跳到需要的那一段，`TEMPLATE.md` 里有同样一份。
+- **讲完要收口**：一段讲解、一篇笔记写完后，最后用一句话概括，最多两句。它和开头的「结论」不是重复——结论是给赶时间的人的直接答案，收口是讲完全部细节之后的回扣，说清「这份东西到底讲明白了什么」。不要用「综上」「总而言之」起头，直接把话说出来。
 - 记笔记同理：「结论」一节是给索引和快速回看用的，可以很短；但「详细分析」要写到**半年后的自己能看懂**，包括当时踩的坑和排错路径。
 
 ## 常用命令
@@ -42,6 +45,8 @@ python3 scripts/report.py --print # 同上，额外把 MD 打到终端
 - `scripts/build_index.py` — 扫描 frontmatter，渲染索引页 + 搜索页 + 订阅源 + 关系索引。全部生成物走 `write_if_changed()`，内容没变就不写文件（避免 Stop Hook 每轮刷新 mtime）。
 - `scripts/report.py` — 周报。按 `date.today()` 推算**上一个自然周**（周一到周日），渲染 HTML 展示 + MD 留档到 `reports/<ISO周>.*`，同时写 JSON / CSV 导出。`reports/index.html` 始终是最新一周的副本。
 
+**周报里的链接必须带 `../` 前缀**（`report.py` 顶部的 `LINK_PREFIX`）。笔记路径是仓库根相对的（`tech/network/x.md`），而周报产物落在 `reports/` 下，直接写会被浏览器解析成 `reports/tech/...`——存在这样的文件才不报错，所以链接看起来是好的，点进去 404。JSON / CSV 是数据不是链接，保持原样。
+
 没有数据库、没有服务、不联网。
 
 **生成物（不要手工编辑，下次运行会被整个覆盖）**：
@@ -60,18 +65,44 @@ python3 scripts/report.py --print # 同上，额外把 MD 打到终端
 
 `report.py` 的写文件**没有**走 `write_if_changed()`，每轮都会重写——它不在 hook 链上，这是有意的。
 
-手写文件：`README.md`、`ABOUT.md`、`TEMPLATE.md`、`CLAUDE.md`，以及各分类目录下的笔记。
+手写文件：`README.md`、`ABOUT.md`、`TEMPLATE.md`、`CLAUDE.md`、`SPEC.md`，以及各分类目录下的笔记。
 
-脚本靠顶部的 `HANDWRITTEN` / `GENERATED` 两个集合，外加跳过 `scripts/` 目录、`reports/` 目录、点目录，以及**内含 `.git` 的子目录（克隆进来的源码副本，见学习专项）**，来区分笔记与其他文件。**新增手写文件（如 `CHANGELOG.md`）必须加进 `HANDWRITTEN`**，否则会被当成笔记收进索引。
+脚本靠顶部的 `HANDWRITTEN` / `GENERATED` 两个集合，外加跳过 `scripts/`、`reports/`、点目录，以及内含 `.git` 的子目录，来区分笔记与其他文件。**新增手写文件（如 `CHANGELOG.md`）必须加进 `HANDWRITTEN`**，否则会被当成笔记收进索引。`HANDWRITTEN` 和克隆副本的判定都有反直觉的地方，见下一节。
 
 ### 跨文件的不变量
 
 1. **字段名集中在脚本顶部的 `F_*` 常量**。改字段名只动常量，不要在别处写字面量。同一个字段名同时出现在三处，需同步：脚本常量、`TEMPLATE.md`、`README.md` 的 frontmatter 说明。
-2. **目录路径 == `category` 值**（默认两级如 `tech/linux`；需要自带代码/草稿的专项可以再深，如 `tech/proxy/clash` —— `proxy` 是代理工具总目录，下面按工具分 `clash/`、`v2ray/`）。脚本校验一致性，不符则标 ⚠️ 并把原因打到 stderr，但**仍按 frontmatter 归类**（frontmatter 是唯一事实来源）。加深只用于长期折腾、且中间层有明确归类的方向，普通笔记仍用两级，避免分类树失去导航作用。
+2. **目录路径 == `category` 值**（默认两级如 `tech/linux`；需要自带代码/草稿的专项可以再深，如 `tech/proxy/clash` —— `proxy` 是代理工具总目录，下面按工具分 `clash/`、`sing-box/`，`v2ray/` 已预留暂无笔记）。脚本校验一致性，不符则标 ⚠️ 并把原因打到 stderr，但**仍按 frontmatter 归类**（frontmatter 是唯一事实来源）。加深只用于长期折腾、且中间层有明确归类的方向，普通笔记仍用两级，避免分类树失去导航作用。
 3. **分类是自动发现的**——新建目录不需要改代码，但要同步 `README.md` 的分类表。
 4. **必填字段** `title` / `date` / `category` / `status`，缺任意一个标 ⚠️ 并在 stderr 提示。
 5. **输出必须幂等**——同一天重复运行，所有生成物逐字节一致。改渲染逻辑后务必验证（见文末）。
 6. **改 `GENERATED` 集合时要同步两处**：`build_index.py` 顶部的 `GENERATED`，和本文件的生成物表格。漏了任一处，下一次运行就会把该文件当笔记收进索引（或让本文件失真）。
+
+## 源码副本与专项目录
+
+`tech/proxy/` 是「学习专项」的样板：中间层 `proxy` 是「代理工具」总目录，下面按工具分 `clash/`、`sing-box/`，笔记的 `category` 写全路径。一个工具目录里除了笔记，还可能带三样东西：
+
+- **源码副本**——`git clone` 进来的内核仓库，如 `clash/mihomo/`（约 10 MB）、`sing-box/sing-box/`（约 16 MB）。改它们没有意义（下次拉取就覆盖），也不要给里面的 `.md` 写 frontmatter，它们不归本库管。
+- **实验区**——`clash/lab/`（能跑的配置与故意写错的反例）、`clash/examples/`（教学用 Python 脚本）、`sing-box/lab/`。笔记里引用的配置片段放这里，别只贴正文。
+- **`README.md`**——说明这个目录怎么组织。索引会跳过它（原因见下）。
+
+### 克隆副本靠「内含 `.git`」识别，不是靠目录名
+
+`build_index.py` 启动时跑 `code_dirs()`：`ROOT.rglob(".git")` 找出每一个 `.git`，把它的**父目录**整棵跳过；仓库根目录自己的 `.git` 排除在外（否则全库都会被跳过）。
+
+坑在这里——**判据是 `.git` 存在，不是路径长得像源码目录**。tarball 解压的副本，或者 clone 完把 `.git` 删掉的副本，不会被识别，里面几百个 `.md` 会当成笔记涌进索引，`category` 还会按目录层级自动算成 `tech/proxy/sing-box/sing-box/docs/...` 这种东西。要放源码副本就保留 `.git`；确实不能保留，就去 `code_dirs()` 里加路径排除。
+
+### `HANDWRITTEN` 按**文件名**匹配，任意层级生效
+
+`path.name in HANDWRITTEN` 不带路径，所以**任何目录下**叫 `README.md` / `TEMPLATE.md` / `ABOUT.md` / `CLAUDE.md` 的文件都不进索引——专项目录里的 `README.md` 正是靠这条被跳过的。
+
+副作用要记住：**在分类目录里写一篇命名为 `README.md` 的笔记会被静默忽略**，没有 ⚠️、没有 stderr 提示，只是不在索引里。笔记一律用 `YYYY-MM-DD-标题.md` 命名，别用这四个名字。
+
+### 分类深度
+
+默认两级（`tech/linux`）。只有「长期折腾、且中间层有明确归类意义」的方向才再分一层，目前只有 `tech/proxy/clash` 和 `tech/proxy/sing-box`。`tech/python`、`tech/database`、`tech/frontend`、`tech/java` 目录已建但还没有笔记，新建时直接用即可。
+
+层次一多，分类树就失去导航作用——所以 `README.md` 的大类表必须和实际目录同步，新增或改名分类时一起改。
 
 ## frontmatter 解析器的限制
 
@@ -121,11 +152,13 @@ python3 scripts/report.py --print # 同上，额外把 MD 打到终端
 
 **同一主题归纳进同一篇，别老开新文件**：新问题来了先翻已有笔记——`grep -ri 关键词 .`，或翻 `TAGS.md` 和 `INDEX.md`。判断是不是同一主题，用**读者视角**问一句：**有人搜到这个词时，想要的是不是同一份答案？** 是就补进那一篇，不是才新开一篇。
 
+**命中已有笔记就直接答，别重新推导。** 查重不只是为了决定写不写，也是为了回答本身：已经在库里的结论直接引用并指出文件路径，只有多出新侧面时才补充。检索顺序和判定标准见 `SPEC.md` 第四节。
+
 **不设篇幅上限。** 同一主题写到一千行也不拆——拆开之后每个文件都只讲一半，索引里两篇都沾边，反而更难找。导航靠 `##` / `###` 小节和 `search.html` 兜底，不靠文件数量。
 
 **标题要能概括住内容。** frontmatter 的 `title` 和各级小节标题是索引的一部分——`INDEX.md`、`TAGS.md`、`TIMELINE.md`、`search.html`、feed 里露出来的就是它们，读者全靠标题判断「这篇有没有我要的东西」。所以并进来的每个侧面都要在 `title` 里看得出来，别让它缩在正文中没人知道；小节标题同理，写 `### 三、最小可用：一服务端一客户端` 而不是 `### 三、最小可用`——后者在目录里等于没说话。宁可标题啰嗦一点，也不要用「详解」「说明」「原理」「浅谈」这种谁都能挂上去、谁都不指路的词。
 
-**补充时按这个阶梯选层级**：现有笔记里能安一个 `###` 小节标题且不显得突兀，就用 `###`；这个侧面已经有独立分量（比如自带一整套实测记录或完整配置清单），就升成 `##`。四段骨架（`## 问题` / `## 结论` / `## 详细分析` / `## 参考资料`）保持不变，`## 详细分析` 内部继续用 `###` 编号小节拆；实测内容照旧单独放 `## 实测记录`。补完顺手加一条指向相关笔记的**手写相对路径链接**——索引页的标签是自动的交叉链接，正文里的手写链接是补充。
+**补充时按这个阶梯选层级**：现有笔记里能安一个 `###` 小节标题且不显得突兀，就用 `###`；这个侧面已经有独立分量（比如自带一整套实测记录或完整配置清单），就升成 `##`。四段骨架（`## 问题` / `## 结论` / `## 详细分析` / `## 参考资料`）保持不变，`## 详细分析` 内部继续用 `###` 编号小节拆；实测内容照旧单独放 `## 实测记录`。**正文最后固定收一个 `## 一句话总结`**（一到两句，别照抄开头的「结论」）。补完顺手加一条指向相关笔记的**手写相对路径链接**——索引页的标签是自动的交叉链接，正文里的手写链接是补充。
 
 **什么时候才该新开一篇**：主题确实不同才开，判据还是上面那句读者视角。按这条已保留分开的例子，可以对照着看：
 
@@ -191,14 +224,20 @@ bash .claude/hooks/archive-pending.sh; echo "exit=$?"
 **相对链接的写法**：同一目录里的笔记直接用文件名 `[x](y.md)`；`../` 只有在确实要跳
 到**上一级目录**时才用（跨分类引用写清楚层级，如 `](../../linux/x.md)`）。`backlinks.json` 按笔记
 所在目录解析链接，多写一层 `../` **不会报错**——它只是静默地解析到不存在的路径，那篇笔记的反向
-链接就是空的。改完链接后跑一遍检查，输出里除了本文档的示例 `y.md` 不应该有别的东西：
+链接就是空的。改完链接后跑一遍检查，输出里除了 `CLAUDE.md` / `SPEC.md` 里的示例写法（`y.md`）
+不应该有别的东西：
 
 ```bash
 python3 - <<'EOF'
 import re, pathlib
 root = pathlib.Path('.').resolve()
+# 源码副本按「内含 .git」整棵跳过，和 build_index.code_dirs() 同一判据。
+# 别硬编码目录名——新加一个 clone 就会漏。
+clones = {g.parent for g in root.rglob('.git') if g.parent != root}
 for p in root.rglob('*.md'):
-    if any(x in p.parts for x in ('.git', 'mihomo', '.agents', 'node_modules')):
+    if any(p.is_relative_to(d) for d in clones):
+        continue
+    if any(x in p.parts for x in ('.agents', 'node_modules')):
         continue
     for m in re.finditer(r"\[[^\]]+\]\(([^)]+\.md)(#[^)]*)?\)", p.read_text(encoding='utf-8')):
         u = m.group(1)

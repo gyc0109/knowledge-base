@@ -1,13 +1,14 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-27，共 75 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-29，共 76 篇。**不要手工编辑本文件。**
 
-## tech (63)
+## tech (64)
 
-### network (24)
+### network (25)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-10-28 | [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) | resolved | SDN SD-WAN CPE VXLAN WireGuard EVPN BGP FRR Type-2 Type-3 FDB BUM MTU MSS iptables nolearning 网桥 |
 | 2026-10-25 | [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) | done | ICMP ping 透明代理 iptables NAT REDIRECT trojan TUN 排错 |
 | 2026-10-24 | [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) | resolved | SDN SD-WAN 控制器 Django DRF Celery MySQL Redis Vue uWSGI Go goroutine gRPC Protobuf TLS mTLS zap YAML FRRouting GoBGP BGP EVPN WireGuard VXLAN iptables conntrack SQLite GORM UDP |
 | 2026-10-23 | [gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比](tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md) | open | gRPC Protobuf HTTP/2 RPC 微服务 流式调用 REST |
@@ -15,7 +16,7 @@
 | 2026-10-20 | [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) | resolved | SDN SD-WAN WireGuard VNI BGP ASN transit branch ECMP 路由表 Overlay 隧道 网络规划 |
 | 2026-10-20 | [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) | resolved | SDN VXLAN VNI VTEP SVI EVPN Overlay BGP ECMP ARP抑制 MTU 路由表 |
 | 2026-10-09 | [DDoS 会导致服务器连接数突增吗：按攻击层分三类、syncookies 的抑制作用，以及连接数高企时怎么区分网络攻击与应用侧问题](tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md) | open | DDoS SYN flood 连接数 SYN_RECV syncookies 半连接 CC攻击 流量型攻击 conntrack CLOSE_WAIT CPU-si 排障 |
-| 2026-10-08 | [Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) | open | 路由表 ip rule 策略路由 多宿主 负载均衡 网络命名空间 FIB 交换机 MAC地址表 VLAN 三层交换机 |
+| 2026-10-08 | [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) | open | 路由表 ip route ip route get 最长前缀匹配 默认路由 metric 策略路由 ip rule 多宿主 负载均衡 网络命名空间 FIB 交换机 MAC地址表 VLAN 三层交换机 |
 | 2026-10-08 | [WireGuard VPN 介绍与配置：内核态实现、Noise 协议与多 peer 组网](tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md) | open | WireGuard VPN UDP 加密 隧道 内核态 Noise协议 |
 | 2026-10-08 | [arp 命令：查看与操作 ARP 缓存，静态绑定与 ip neigh 现代替代](tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md) | open | arp ARP缓存 MAC地址 net-tools iproute2 ip neigh 静态绑定 |
 | 2026-10-08 | [arping 命令介绍：L2 层主机探测、IP 冲突检测与主动 ARP](tech/network/2026-10-08-arping-命令介绍.md) | open | arping ARP 网络排查 IP冲突 主机探测 iputils |
@@ -37,7 +38,7 @@
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
-| 2026-10-25 | [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) | done | ShellCrash sing-box OpenWrt 小米路由器 透明代理 自启 crontab ramfs DNS劫持 trojan GOMEMLIMIT yacd 小内存 rule_set geosite-cn DNS分流 出站自环 gid procd |
+| 2026-10-25 | [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) | done | ShellCrash sing-box OpenWrt 小米路由器 透明代理 自启 crontab ramfs DNS劫持 trojan GOMEMLIMIT yacd 小内存 rule_set geosite-cn DNS分流 出站自环 gid procd start_error 配置损坏 自愈 |
 | 2026-10-24 | [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) | done | ShellCrash DNS user.yaml proxy-server-nameserver DoH 排错 nftables |
 | 2026-10-22 | [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) | open | Clash mihomo 源码阅读 实验 Python 代理 |
 | 2026-10-22 | [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) | resolved | mihomo 源码阅读 DNS fake-ip DoH |

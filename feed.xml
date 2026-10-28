@@ -2,8 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>知识库</title>
   <link href="."/>
-  <updated>2026-10-27T00:00:00Z</updated>
+  <updated>2026-10-29T00:00:00Z</updated>
   <id>knowledge-base</id>
+  <entry>
+    <title>VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义</title>
+    <link href="tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md"/>
+    <id>tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md</id>
+    <updated>2026-10-28T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>SDN, SD-WAN, CPE, VXLAN, WireGuard, EVPN, BGP, FRR, Type-2, Type-3, FDB, BUM, MTU, MSS, iptables, nolearning, 网桥</summary>
+  </entry>
   <entry>
     <title>Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错</title>
     <link href="ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md"/>
@@ -13,12 +21,12 @@
     <summary>Mermaid, 图表, Markdown, 流程图, 时序图, 类图, 状态图, ER图, 语法</summary>
   </entry>
   <entry>
-    <title>小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环与本地 Web 面板</title>
+    <title>小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板</title>
     <link href="tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md"/>
     <id>tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md</id>
     <updated>2026-10-25T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
-    <summary>ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd</summary>
+    <summary>ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd, start_error, 配置损坏, 自愈</summary>
   </entry>
   <entry>
     <title>开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障</title>
@@ -155,13 +163,5 @@
     <updated>2026-10-22T00:00:00Z</updated>
     <category term="tech/proxy/clash"/>
     <summary>Clash, mihomo, 源码阅读, 实验, Python, 代理</summary>
-  </entry>
-  <entry>
-    <title>DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原</title>
-    <link href="tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md"/>
-    <id>tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>mihomo, 源码阅读, DNS, fake-ip, DoH</summary>
   </entry>
 </feed>

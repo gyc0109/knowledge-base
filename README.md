@@ -27,12 +27,13 @@ python3 scripts/build_index.py
 ```
 knowledge-base/
 ├── README.md / ABOUT.md / TEMPLATE.md   手写
+├── SPEC.md                              这套库的规范（换机器重建照它做）
 ├── INDEX.md / CATEGORIES.md / TAGS.md / TIMELINE.md   自动生成
 ├── scripts/build_index.py               生成脚本
 ├── tech/                                大类
 │   ├── linux/  python/  java/  frontend/
 │   ├── database/  network/  ai/
-│   └── proxy/clash/                     代理专项：Clash 笔记 + 示例 + 源码副本
+│   └── proxy/clash/  proxy/sing-box/    代理专项：笔记 + 实验区 + 源码副本
 ├── ops/
 │   └── deploy/  tools/
 └── misc/                                归不了类的
@@ -42,7 +43,7 @@ knowledge-base/
 它和文件所在目录是否一致，不一致标 ⚠️。
 
 某个方向内容多到需要自带示例代码、抓包记录、草稿时，允许在大类下再分一层建**专项目录**。
-典型是代理工具：`tech/proxy/` 做总目录，下面按工具分 `clash/`、`v2ray/`，笔记的
+典型是代理工具：`tech/proxy/` 做总目录，下面按工具分 `clash/`、`sing-box/`，笔记的
 `category` 写全路径（`tech/proxy/clash`），索引里按 `proxy/clash` 显示。往下分层的前提是
 **中间那层有清晰的归类意义**（这里是「代理工具」），普通笔记仍然只用两级——层次一多，
 分类树就失去了导航作用。
@@ -69,7 +70,7 @@ knowledge-base/
 
 | 大类 | 放什么 | 现有子类 |
 | --- | --- | --- |
-| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network、ai、proxy（下分 clash） |
+| `tech/` | 技术本身：语言、系统、数据 | linux、python、java、frontend、database、network、ai、proxy（下分 clash、sing-box） |
 | `ops/` | 部署运维与工具链 | deploy、tools |
 | `misc/` | 暂时归不了类的 | —（单级） |
 

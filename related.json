@@ -115,9 +115,9 @@
   "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
-    "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md"
+    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md"
   ],
   "tech/network/2026-09-24-openvpn-user-authentication-failed.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
@@ -128,9 +128,9 @@
   "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
-    "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md"
+    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md"
   ],
   "tech/network/2026-09-29-DNS-A与AAAA记录详解.md": [
     "tech/network/2026-09-29-DNS-记录类型各自有什么用.md",
@@ -171,6 +171,7 @@
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
   ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": [
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
@@ -190,9 +191,9 @@
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md",
-    "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md",
-    "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md"
+    "tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md"
   ],
   "tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md": [
     "tech/network/2026-10-05-ss-与-netstat-查看网络连接的区别与选择.md"
@@ -209,41 +210,48 @@
   "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md": [
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md",
-    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md"
+    "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md"
   ],
   "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md": [
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md",
-    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
+    "tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md"
   ],
   "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md",
-    "tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md"
+    "tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md"
   ],
   "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md"
   ],
   "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md": [
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
     "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
     "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
-    "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md",
-    "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md"
+    "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md"
   ],
   "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md": [
     "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
     "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
     "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md",
+    "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md"
+  ],
+  "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"
+    "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md",
+    "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+    "tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
   ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
     "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",

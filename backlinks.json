@@ -268,6 +268,10 @@
     {
       "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
       "text": "Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解"
+    },
+    {
+      "from": "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
+      "text": "Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解"
     }
   ],
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
@@ -289,6 +293,10 @@
     },
     {
       "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "WireGuard VPN 介绍与配置"
+    },
+    {
+      "from": "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
       "text": "WireGuard VPN 介绍与配置"
     }
   ],
@@ -370,6 +378,10 @@
     {
       "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
       "text": "SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照"
+    },
+    {
+      "from": "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
+      "text": "SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照"
     }
   ],
   "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [
@@ -380,6 +392,10 @@
     {
       "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
       "text": "用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象"
+    },
+    {
+      "from": "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
+      "text": "用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN"
     }
   ],
   "tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md": [
@@ -396,11 +412,26 @@
       "text": "gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架"
     }
   ],
-  "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md": [],
+  "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md": [
+    {
+      "from": "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
+      "text": "一套 SD-WAN 控制器的技术栈逐项介绍：管理面/控制面/数据面各组件职责与最小示例"
+    }
+  ],
   "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md": [
     {
       "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
       "text": "透明代理下 ICMP 为什么不会被代理"
+    }
+  ],
+  "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md": [
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "VXLAN over WireGuard 的 CPE 二层链路：MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发"
+    },
+    {
+      "from": "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+      "text": "VXLAN over WireGuard 的 CPE 二层链路：六层分工、1432/1400/1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义"
     }
   ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [

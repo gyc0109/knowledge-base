@@ -278,3 +278,4 @@ ss -tan state established | wc -l
 - [netstat(8) man page](https://man7.org/linux/man-pages/man8/netstat.8.html)
 - [iproute2 官方仓库](https://github.com/iproute2/iproute2)
 - [proc(5) — /proc/net/tcp 的格式说明](https://man7.org/linux/man-pages/man5/proc.5.html)
+- [五元组是什么：源目 IP、端口与协议，以及它在 NAT 与哈希分流里的作用](./2026-10-30-五元组是什么-源目IP端口与协议的作用.md)

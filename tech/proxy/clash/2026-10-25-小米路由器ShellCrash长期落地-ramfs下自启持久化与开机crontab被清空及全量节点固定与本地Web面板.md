@@ -893,7 +893,8 @@ dup=$(grep -n '"route":' "$TMPDIR"/jsons/route.json | sed -n '2p' | cut -d: -f1)
 #### 7、验证
 
 - 离线造坏文件 → `CrashCore check` 退出 1，报 `row 4693, column 3`；跑一遍去重逻辑 → 退出 0，行数回到 4,693。
-- 停掉内核、`touch .start_error`、删掉 `/tmp` 旗标，再执行 `sh /data/shellcrash_init.sh`：标记被清、内核重新拉起、`Gid: 7890`，`conntrack` 里落 `127.0.0.1:7892` 的条目 0 条。
+- 停掉内核、`touch .start_error`、删掉 `/tmp` 旗标，再执行 `sh /data/shellcrash_init.sh`：标记被清、内核重新拉起、`Gid: 7890`，`conntrack` 里落 `127.0.0.1:7892` 的条目 0 条。（内核在跑时这条命令不会进 `init`，手动触发要写 `sh /data/shellcrash_init.sh init`。）
+- 真机完整重启（`sync; reboot`）：新 uptime、新 pid，`.start_error` 不存在、旗标随本次开机重建、`Gid: 7890`、链齐全、自环 0 条、面板与国内外连通性全部正常；详细数字见文末「实测记录」。
 - 恢复后路由器本机 `baidu` 200 / 0.05 s、`google` 200 / 0.97 s、`youtube` 200 / 4.1 s；LAN 客户端 `baidu` 0.058 s、`qq` 0.072 s、`taobao` 0.159 s、`google` 0.79 s、`youtube` 2.06 s。
 
 #### 8、边界与风险
@@ -937,6 +938,12 @@ dup=$(grep -n '"route":' "$TMPDIR"/jsons/route.json | sed -n '2p' | cut -d: -f1)
 - 启动失败锁死事故（2026-10-28 晚开机后）：`pidof CrashCore` 空、`shellcrash`/`shellcrash_out` 链均不存在，而默认路由正常、网关 0.958 ms、`223.5.5.5` 14 ms、本机 `baidu` 200 / 0.031 s；`/data/ShellCrash/.start_error` 0 B（21:26 创建，跨重启保留）。
 - 坏配置现场：`/tmp/ShellCrash/jsons/route.json` 9,385 行 / 266,104 B，`grep -c '"route":'` = 2；正常生成 4,693 行 / 133,054 B、只有 1 处。接缝在第 4693 行 `  }` 之后紧跟 `  "route": {`，缺逗号；`core_test.log` 报 `invalid character '"' after object key:value pair: row 4693, column 3`。
 - 离线复现与修复对照：按「段拼两遍 + 收尾 `}`」造的坏文件，`CrashCore check -D /data/ShellCrash -C <dir>` 退出 1 且报错文字与开机日志逐字一致；跑补丁的去重两行后行数回到 4,693、`check` 退出 0。同一份坏文件用 `CrashCore format -c` 单文件校验却返回 0，说明单文件校验不可用于判断合并配置。
+- 真机重启验证补丁（2026-10-29 01:20 `sync; reboot`）：开机后 `/proc/uptime` 144 s、CrashCore pid 2072（重启前 3283）、`/data/ShellCrash/.start_error` 不存在、`/tmp/ShellCrash/.boot_marker_cleared` 由本次开机新建；`Gid: 7890`、RSS 18,288 kB、8 线程；`shellcrash`/`shellcrash_out` 链重建完整（`-s 192.168.1.3` 与 `--gid-owner 7890` 两条豁免都在）；`dport=7892` 的 conntrack 0 条、总数 159；crontab 9 行；面板 307、`/version` 返回 `sing-box 1.13.0-alpha.27-reF1nd.1`；`节点选择` 组延迟 19 ms。
+- 重启后连通性：路由器本机 `baidu` 200 / 0.21 s、`google` 200 / 0.75 s、`youtube` 200 / 1.02 s；LAN 客户端（Mac，`192.168.30.121`，网关 `192.168.30.1`）`baidu` 200 / 0.09 s、`google` 200 / 0.59 s、`youtube` 200 / 0.94 s。
+- 清标记逻辑的定向验证（不依赖重启）：`touch .start_error` 且删掉 `/tmp` 旗标后执行 `sh /data/shellcrash_init.sh init`，`.start_error` 被清、旗标新建；`auto_start` 随即走了一轮 `start.sh stop` → `/etc/init.d/shellcrash start`（01:34:31 停、01:34:48 起），新 pid 854 仍为 `Gid: 7890`。
+- 旗标的一次性：旗标存在时再造 `.start_error` 并执行 `init`，`.start_error` 保留不动、旗标 mtime 不变、CrashCore pid 不变——同一轮内不会反复重试。
+- 脚本调用方式：`sh /data/shellcrash_init.sh` **不带参数**时，末尾 `case` 的默认分支只在 `pidof CrashCore` 为空时才 `init &`；内核在跑时这条命令什么都不做。要手动触发一轮开机流程必须显式传 `init`。
+- 远程重启的坑：该 BusyBox 没有 `nohup`，`nohup sh -c 'sleep 3; reboot' &` 只会得到 `nohup: not found`，加 `>/dev/null 2>&1` 后完全静默，uptime 继续增长却看不出没重启。要么前台 `sync; reboot`，要么先 `command -v nohup` 确认。
 - 自愈验证：`start.sh stop` 后 `touch /data/ShellCrash/.start_error`、删掉 `/tmp/ShellCrash/.boot_marker_cleared`，执行 `sh /data/shellcrash_init.sh`——标记被清、内核重新拉起，procd 实例 `"user": "shellcrash"`、`Gid: 7890`、RSS 20.4–21.4 MB、`conntrack` 落 `127.0.0.1:7892` 0 条。
 - 恢复后连通性：路由器本机 `baidu` 200 / 0.050 s、`google` 200 / 0.970 s、`youtube` 200 / 4.14 s；LAN 客户端（Mac）`baidu` 200 / 0.058 s、`qq` 302 / 0.072 s、`taobao` 200 / 0.159 s、`google` 200 / 0.793 s、`youtube` 200 / 2.06 s。
 - WAN 地址漂移：本次开机上游 DHCP 把 WAN 从 `192.168.1.4` 改成 `192.168.1.3`，`fw_start.sh` 自动把 `shellcrash_out` 的 `-s 192.168.1.3` 与 `REDIRECT` 规则改成新地址，无需手工改配置。

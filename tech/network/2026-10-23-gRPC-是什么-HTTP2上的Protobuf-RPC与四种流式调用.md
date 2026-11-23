@@ -391,3 +391,7 @@ code = StatusCode.UNIMPLEMENTED | numeric = 12 | details = Method not found!
 - [Protocol Buffers 编码指南](https://protobuf.dev/programming-guides/encoding/)
 - [RFC 9113 — HTTP/2](https://www.rfc-editor.org/rfc/rfc9113)
 - [gRPC 状态码说明](https://grpc.io/docs/guides/status-codes/)
+
+## 一句话总结
+
+gRPC 把接口契约交给 `.proto`、把序列化交给 Protobuf、把传输交给 HTTP/2，自己只加一层薄薄的帧格式和状态码——选它图的是强契约与流式，不用它多半卡在浏览器和调试门槛上。

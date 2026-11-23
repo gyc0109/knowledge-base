@@ -2,166 +2,166 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>知识库</title>
   <link href="."/>
-  <updated>2026-10-29T00:00:00Z</updated>
+  <updated>2026-11-23T00:00:00Z</updated>
   <id>knowledge-base</id>
   <entry>
-    <title>VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义</title>
-    <link href="tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md"/>
-    <id>tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md</id>
-    <updated>2026-10-28T00:00:00Z</updated>
+    <title>关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查</title>
+    <link href="tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"/>
+    <id>tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md</id>
+    <updated>2026-11-23T00:00:00Z</updated>
     <category term="tech/network"/>
-    <summary>SDN, SD-WAN, CPE, VXLAN, WireGuard, EVPN, BGP, FRR, Type-2, Type-3, FDB, BUM, MTU, MSS, iptables, nolearning, 网桥</summary>
+    <summary>macOS, Clash, 代理, 系统代理, TUN, 排错, networksetup, 网络</summary>
   </entry>
   <entry>
-    <title>Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错</title>
-    <link href="ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md"/>
-    <id>ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md</id>
-    <updated>2026-10-26T00:00:00Z</updated>
+    <title>在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令</title>
+    <link href="tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md"/>
+    <id>tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md</id>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>find, grep, ripgrep, fd, fzf, locate, 文件搜索, 全文搜索, PowerShell, 脚本</summary>
+  </entry>
+  <entry>
+    <title>驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异</title>
+    <link href="tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md"/>
+    <id>tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md</id>
+    <updated>2026-11-19T00:00:00Z</updated>
+    <category term="tech/ai"/>
+    <summary>Harness, 驾驭工程, Agent, 上下文工程, 提示词工程, Agent循环</summary>
+  </entry>
+  <entry>
+    <title>sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置</title>
+    <link href="tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md"/>
+    <id>tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md</id>
+    <updated>2026-11-18T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>sFlow, 网络监控, 流量采样, 交换机, NetFlow, NetStream, IPFIX, SNMP, UDP6343, ntopng, 流量分析, 华为, H3C</summary>
+  </entry>
+  <entry>
+    <title>BIOS 设置每次断电就丢、NVMe 盘认不到：CMOS 电池与 Legacy/UEFI 启动链的关系</title>
+    <link href="tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md"/>
+    <id>tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>BIOS, UEFI, NVMe, CMOS, 主板电池, Legacy, 装机</summary>
+  </entry>
+  <entry>
+    <title>KDE 登录界面允许 root 直接登录：SDDM 的 MinimumUid 配置与隐患</title>
+    <link href="tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md"/>
+    <id>tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>KDE, SDDM, root, 登录, Debian</summary>
+  </entry>
+  <entry>
+    <title>家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序</title>
+    <link href="ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md"/>
+    <id>ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md</id>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>软路由, 家庭网络, 光猫桥接, VLAN41, PPPoE, 中国移动, CMCC, Debian, nftables, dnsmasq, mihomo, TUN, fake-ip, IPv6, H3C, S5130S, VLAN, trunk, NAS, Jellyfin, Samba, NFS, Runbook, 切换, 回退</summary>
+  </entry>
+  <entry>
+    <title>软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里</title>
+    <link href="tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md"/>
+    <id>tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md</id>
+    <updated>2026-11-14T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>软路由, OpenWrt, Debian, LuCI, nftables, dnsmasq, PPPoE, mihomo, 虚拟机, KVM, NAS, Jellyfin, 选型</summary>
+  </entry>
+  <entry>
+    <title>LibreNMS 是什么：SNMP 自动发现、RRD 存储与告警的网络监控系统</title>
+    <link href="ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md"/>
+    <id>ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md</id>
+    <updated>2026-11-13T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>LibreNMS, SNMP, 网络监控, 运维, RRD, 告警, Observium, Zabbix, Prometheus</summary>
+  </entry>
+  <entry>
+    <title>cp 命令能不能显示进度：-v 只打印文件名，用 rsync、pv、advcpmv 拿到进度条的四种办法</title>
+    <link href="tech/linux/2026-11-09-cp-命令显示复制进度.md"/>
+    <id>tech/linux/2026-11-09-cp-命令显示复制进度.md</id>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>cp, rsync, pv, 进度条, 文件复制, 命令行, tar, robocopy</summary>
+  </entry>
+  <entry>
+    <title>华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试</title>
+    <link href="ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md"/>
+    <id>ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md</id>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>华为, 交换机, 端口检查, display interface, CRC, 错包, 光模块, transceiver, VLAN, MAC地址, STP, LLDP, Eth-Trunk, error-down, interface-range, port-group, virtual-cable-test, 线缆测试, 排障</summary>
+  </entry>
+  <entry>
+    <title>/var/spool/exim4 是什么：cron 输出堆成邮件队列、exim 停着文件照样涨、inode 被小文件占满怎么查和清</title>
+    <link href="tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md"/>
+    <id>tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md</id>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>exim4, 邮件队列, inode, cron, sendmail, 磁盘, 排错</summary>
+  </entry>
+  <entry>
+    <title>Django CRUD 是怎么实现的：Model/ORM、通用类视图与 DRF ModelViewSet 的三层分工</title>
+    <link href="tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md"/>
+    <id>tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md</id>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <category term="tech/python"/>
+    <summary>Django, DRF, CRUD, ORM, ModelViewSet, 通用视图, Python</summary>
+  </entry>
+  <entry>
+    <title>7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖</title>
+    <link href="ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"/>
+    <id>ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>Samba, SMB, NFS, Jellyfin, DLNA, 投影仪, VAAPI, 硬解, tinyMediaManager, TMM, 刮削, NFO, 媒体库, mihomo, Clash, 分流规则, 订阅, systemd, 文件共享, 家庭服务器, 权限</summary>
+  </entry>
+  <entry>
+    <title>7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账</title>
+    <link href="ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"/>
+    <id>ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>家庭服务器, 软路由, 主路由, 旁路由, OptiPlex 7040, H3C, 交换机, Debian, NAS, Jellyfin, 投影仪, DLNA, VLAN, 落地清单, 硬件升级, I210, 网卡</summary>
+  </entry>
+  <entry>
+    <title>7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界</title>
+    <link href="ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md"/>
+    <id>ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>家庭服务器, 保姆级, 搭建手册, OptiPlex 7040, H3C, S5130S, I210, Debian, 软路由, 主路由, 旁路由, NAS, Samba, NFS, Jellyfin, mihomo, 性能评估, 采购清单</summary>
+  </entry>
+  <entry>
+    <title>Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置</title>
+    <link href="ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md"/>
+    <id>ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>Debian, 主路由, 软路由, 旁路由, PPPoE, MTU, MSS, nftables, NAT, dnsmasq, DHCP, mihomo, TUN, fake-ip, systemd-networkd, rp_filter, 网络配置, I210, IPv6, DHCPv6-PD, RA, radvd</summary>
+  </entry>
+  <entry>
+    <title>Vim 复制下面几行：y 与动作的行数计算、可视模式、寄存器与粘贴</title>
+    <link href="ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md"/>
+    <id>ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
     <category term="ops/tools"/>
-    <summary>Mermaid, 图表, Markdown, 流程图, 时序图, 类图, 状态图, ER图, 语法</summary>
+    <summary>Vim, 复制, 寄存器, 可视模式, 快捷键, 编辑器</summary>
   </entry>
   <entry>
-    <title>小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板</title>
-    <link href="tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md"/>
-    <id>tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md</id>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>ShellCrash, sing-box, OpenWrt, 小米路由器, 透明代理, 自启, crontab, ramfs, DNS劫持, trojan, GOMEMLIMIT, yacd, 小内存, rule_set, geosite-cn, DNS分流, 出站自环, gid, procd, start_error, 配置损坏, 自愈</summary>
+    <title>python3 -m 是什么：按模块运行脚本、与直接跑文件的区别及常用 -m 工具</title>
+    <link href="tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md"/>
+    <id>tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md</id>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <category term="tech/python"/>
+    <summary>Python, python3 -m, 模块, 命令行, venv, pip, runpy</summary>
   </entry>
   <entry>
-    <title>开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障</title>
-    <link href="tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"/>
-    <id>tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md</id>
-    <updated>2026-10-25T00:00:00Z</updated>
-    <category term="tech/network"/>
-    <summary>ICMP, ping, 透明代理, iptables, NAT, REDIRECT, trojan, TUN, 排错</summary>
-  </entry>
-  <entry>
-    <title>ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行</title>
-    <link href="tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md"/>
-    <id>tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md</id>
-    <updated>2026-10-24T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>ShellCrash, DNS, user.yaml, proxy-server-nameserver, DoH, 排错, nftables</summary>
-  </entry>
-  <entry>
-    <title>一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题</title>
-    <link href="tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md"/>
-    <id>tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md</id>
-    <updated>2026-10-24T00:00:00Z</updated>
-    <category term="tech/network"/>
-    <summary>SDN, SD-WAN, 控制器, Django, DRF, Celery, MySQL, Redis, Vue, uWSGI, Go, goroutine, gRPC, Protobuf, TLS, mTLS, zap, YAML, FRRouting, GoBGP, BGP, EVPN, WireGuard, VXLAN, iptables, conntrack, SQLite, GORM, UDP</summary>
-  </entry>
-  <entry>
-    <title>小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍</title>
-    <link href="tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md"/>
-    <id>tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md</id>
-    <updated>2026-10-24T00:00:00Z</updated>
-    <category term="tech/proxy"/>
-    <summary>ShellCrash, mihomo, sing-box, Xray, shadowsocks, ipset, GOMEMLIMIT, 透明代理, 选型, 内存</summary>
-  </entry>
-  <entry>
-    <title>gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比</title>
-    <link href="tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md"/>
-    <id>tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/network"/>
-    <summary>gRPC, Protobuf, HTTP/2, RPC, 微服务, 流式调用, REST</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, Go, 源码阅读, 编译, 编译标签, 配置</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 1 启动与配置加载：JSON 两段式解码、box.New 装配顺序、四阶段 Start 与 SIGHUP 热重载</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段1-启动与配置加载-JSON两段式解码与box.New装配顺序-四阶段Start与SIGHUP热重载.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 配置, 启动流程, 生命周期, Go</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 10：TUN 与透明代理——system/gvisor/mixed 三栈、auto_route 装的 table 2022 与 9000 段规则、auto_redirect 的 nftables 前提、UoT 的 magic 地址与帧格式、redirect 与 tproxy 各自怎么取回原目标</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, TUN, 透明代理, gvisor, auto-route, UoT, redirect, tproxy, Go</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 2 一条连接的生命周期：从 Accept 到双向 relay 的八步链路、连接 ID 日志与规则命中实测</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段2-一条连接的生命周期-从Accept到relay的八步链路与连接ID日志.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 连接生命周期, 日志, 路由, Go</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 3 核心抽象：Inbound/Outbound/Router/Rule 四组接口、InboundContext 字段全景与 mihomo Metadata 逐项对照</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段3-核心抽象-Inbound与Outbound与Router与Rule四组接口-InboundContext字段全景与mihomo对照.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 接口设计, InboundContext, Go</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 4 入站：mixed 首字节分派、socks4/socks5 与 HTTP 代理裸报文实测、CONNECT 应答时机差异、sniff 嗅探与入站协议的两层区分</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段4-入站-mixed首字节分派socks4与socks5与HTTP代理裸报文实测-嗅探动作与入站协议的两层区分.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 代理协议, SOCKS5, HTTP代理, sniff</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 5 路由：规则字段分组的与或语义、type logical 的嵌套与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 路由, 规则引擎, rule_set, final</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 6 出站与协议：direct 与 block 出站、trojan 全链路——56 字节 key 的握手、UDP 帧格式与 fallback 抗探测</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段6-出站-direct与block与trojan全链路-56字节key握手-UDP帧格式与fallback抗探测.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 出站, trojan, TLS, fallback, 多路复用</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 7 DNS：type 化的 servers 与两套规则引擎、缓存键的三要素、fake-ip 的分配与反查还原</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, DNS, fake-ip, 缓存</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 策略组, urltest, 订阅</summary>
-  </entry>
-  <entry>
-    <title>sing-box 阶段 9 控制面：clashapi 的 REST 与 v2rayapi 的 gRPC 统计、两种鉴权与「clash_mode 只是普通规则」、三条流式通道与 typed-nil 崩溃</title>
-    <link href="tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md"/>
-    <id>tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md</id>
-    <updated>2026-10-23T00:00:00Z</updated>
-    <category term="tech/proxy/sing-box"/>
-    <summary>sing-box, 源码阅读, 控制面, Clash API, gRPC, v2ray, 可观测性</summary>
-  </entry>
-  <entry>
-    <title>Clash 学习实验区：目录约定、100 行教学代理与源码对照路线</title>
-    <link href="tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"/>
-    <id>tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md</id>
-    <updated>2026-10-22T00:00:00Z</updated>
-    <category term="tech/proxy/clash"/>
-    <summary>Clash, mihomo, 源码阅读, 实验, Python, 代理</summary>
+    <title>Celery 是什么：broker/worker/beat 的任务队列原理、最小示例与 Django/Flask 集成</title>
+    <link href="tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md"/>
+    <id>tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md</id>
+    <updated>2026-10-30T00:00:00Z</updated>
+    <category term="tech/python"/>
+    <summary>Celery, Python, 任务队列, 异步任务, Redis, Django, Flask, 定时任务</summary>
   </entry>
 </feed>

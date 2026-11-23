@@ -1,13 +1,19 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-10-29，共 76 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-23，共 102 篇。**不要手工编辑本文件。**
 
-## tech (64)
+## tech (81)
 
-### network (25)
+### network (31)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-23 | [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) | resolved | macOS Clash 代理 系统代理 TUN 排错 networksetup 网络 |
+| 2026-11-18 | [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) | resolved | sFlow 网络监控 流量采样 交换机 NetFlow NetStream IPFIX SNMP UDP6343 ntopng 流量分析 华为 H3C |
+| 2026-11-14 | [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) | resolved | 软路由 OpenWrt Debian LuCI nftables dnsmasq PPPoE mihomo 虚拟机 KVM NAS Jellyfin 选型 |
+| 2026-10-30 | [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) | resolved | 五元组 TCP UDP NAT conntrack 连接跟踪 哈希 ECMP 链路聚合 防火墙 ss |
+| 2026-10-30 | [改 /etc/hosts 模拟域名劫持：本地生效范围、不生效场景与在用业务的影响测试](tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md) | open | DNS hosts 域名劫持 排错 HTTPS TLS dnsmasq curl |
+| 2026-10-30 | [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) | open | 软路由 旁路由 单臂路由 OpenWrt 网关 DHCP DNS劫持 透明代理 NAT |
 | 2026-10-28 | [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) | resolved | SDN SD-WAN CPE VXLAN WireGuard EVPN BGP FRR Type-2 Type-3 FDB BUM MTU MSS iptables nolearning 网桥 |
 | 2026-10-25 | [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) | done | ICMP ping 透明代理 iptables NAT REDIRECT trojan TUN 排错 |
 | 2026-10-24 | [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) | resolved | SDN SD-WAN 控制器 Django DRF Celery MySQL Redis Vue uWSGI Go goroutine gRPC Protobuf TLS mTLS zap YAML FRRouting GoBGP BGP EVPN WireGuard VXLAN iptables conntrack SQLite GORM UDP |
@@ -56,6 +62,25 @@
 | 2026-10-22 | [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) | resolved | mihomo 源码阅读 规则 no-resolve Go |
 | 2026-10-22 | [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) | resolved | mihomo 源码阅读 配置 启动流程 Go |
 
+### linux (14)
+
+| 日期 | 标题 | 状态 | 标签 |
+| --- | --- | --- | --- |
+| 2026-11-19 | [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) | resolved | find grep ripgrep fd fzf locate 文件搜索 全文搜索 PowerShell 脚本 |
+| 2026-11-17 | [BIOS 设置每次断电就丢、NVMe 盘认不到：CMOS 电池与 Legacy/UEFI 启动链的关系](tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md) | resolved | BIOS UEFI NVMe CMOS 主板电池 Legacy 装机 |
+| 2026-11-17 | [KDE 登录界面允许 root 直接登录：SDDM 的 MinimumUid 配置与隐患](tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md) | resolved | KDE SDDM root 登录 Debian |
+| 2026-11-09 | [cp 命令能不能显示进度：-v 只打印文件名，用 rsync、pv、advcpmv 拿到进度条的四种办法](tech/linux/2026-11-09-cp-命令显示复制进度.md) | resolved | cp rsync pv 进度条 文件复制 命令行 tar robocopy |
+| 2026-11-03 | [/var/spool/exim4 是什么：cron 输出堆成邮件队列、exim 停着文件照样涨、inode 被小文件占满怎么查和清](tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md) | resolved | exim4 邮件队列 inode cron sendmail 磁盘 排错 |
+| 2026-10-16 | [mpstat 介绍：逐核心的 CPU 时间去向、十个百分比列怎么读，以及与 top/vmstat/sar/pidstat/iostat 的横向对比](tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md) | resolved | mpstat sysstat CPU 性能 排查 虚拟机 |
+| 2026-10-12 | [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) | resolved | 用户 账号 useradd sudo su |
+| 2026-10-12 | [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) | resolved | 用户 账号 passwd UID whoami 排查 |
+| 2026-10-05 | [lsof 怎么用：输出解读、筛选规则、常用场景和实测示例](tech/linux/2026-10-05-lsof-怎么用-常用场景.md) | resolved | lsof 进程 端口 排错 文件句柄 磁盘 fd |
+| 2026-10-01 | [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) | resolved | dd 磁盘 性能测试 备份 镜像 命令行 |
+| 2026-10-01 | [查看磁盘使用量和可用空间：df、du、inode，以及 ls 数不清的大目录怎么数](tech/linux/2026-10-01-查看磁盘使用量和可用空间.md) | resolved | 磁盘 硬盘 空间 df du inode ncdu ls find 排错 |
+| 2026-09-26 | [KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具](tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md) | resolved | kde plasma kali 息屏 黑屏 屏保 锁屏 powerdevil kscreenlocker 排错 |
+| 2026-09-25 | [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) | resolved | shell rm 命令行 排错 文件名 陷阱 |
+| 2026-09-24 | [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) | resolved | rc-local systemd 开机自启 初始化 linux 排错 |
+
 ### proxy/sing-box (11)
 
 | 日期 | 标题 | 状态 | 标签 |
@@ -72,24 +97,21 @@
 | 2026-10-23 | [sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事](tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md) | resolved | sing-box 源码阅读 策略组 urltest 订阅 |
 | 2026-10-23 | [sing-box 阶段 9 控制面：clashapi 的 REST 与 v2rayapi 的 gRPC 统计、两种鉴权与「clash_mode 只是普通规则」、三条流式通道与 typed-nil 崩溃](tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md) | resolved | sing-box 源码阅读 控制面 Clash API gRPC v2ray 可观测性 |
 
-### linux (9)
+### python (5)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
-| 2026-10-16 | [mpstat 介绍：逐核心的 CPU 时间去向、十个百分比列怎么读，以及与 top/vmstat/sar/pidstat/iostat 的横向对比](tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md) | resolved | mpstat sysstat CPU 性能 排查 虚拟机 |
-| 2026-10-12 | [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) | resolved | 用户 账号 useradd sudo su |
-| 2026-10-12 | [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) | resolved | 用户 账号 passwd UID whoami 排查 |
-| 2026-10-05 | [lsof 怎么用：输出解读、筛选规则、常用场景和实测示例](tech/linux/2026-10-05-lsof-怎么用-常用场景.md) | resolved | lsof 进程 端口 排错 文件句柄 磁盘 fd |
-| 2026-10-01 | [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) | resolved | dd 磁盘 性能测试 备份 镜像 命令行 |
-| 2026-10-01 | [查看磁盘使用量和可用空间：df、du 和那几个坑](tech/linux/2026-10-01-查看磁盘使用量和可用空间.md) | resolved | 磁盘 硬盘 空间 df du inode ncdu 排错 |
-| 2026-09-26 | [KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具](tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md) | resolved | kde plasma kali 息屏 黑屏 屏保 锁屏 powerdevil kscreenlocker 排错 |
-| 2026-09-25 | [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) | resolved | shell rm 命令行 排错 文件名 陷阱 |
-| 2026-09-24 | [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) | resolved | rc-local systemd 开机自启 初始化 linux 排错 |
+| 2026-11-03 | [Django CRUD 是怎么实现的：Model/ORM、通用类视图与 DRF ModelViewSet 的三层分工](tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md) | resolved | Django DRF CRUD ORM ModelViewSet 通用视图 Python |
+| 2026-10-31 | [python3 -m 是什么：按模块运行脚本、与直接跑文件的区别及常用 -m 工具](tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md) | resolved | Python python3 -m 模块 命令行 venv pip runpy |
+| 2026-10-30 | [Celery 是什么：broker/worker/beat 的任务队列原理、最小示例与 Django/Flask 集成](tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md) | resolved | Celery Python 任务队列 异步任务 Redis Django Flask 定时任务 |
+| 2026-10-30 | [Python 接口怎么构建：原生 WSGI、Flask 路由与 Django 视图/DRF 的对照](tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md) | resolved | Python Flask Django DRF WSGI Web API HTTP |
+| 2026-10-30 | [Python 接口怎么被调用：curl/requests/fetch 三种客户端与框架内部的路由分派](tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md) | resolved | Python Flask Django HTTP requests fetch curl WSGI |
 
-### ai (1)
+### ai (2)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-19 | [驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异](tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md) | resolved | Harness 驾驭工程 Agent 上下文工程 提示词工程 Agent循环 |
 | 2026-09-24 | [LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别](tech/ai/2026-09-24-LiteLLM-是什么.md) | resolved | LiteLLM LLM网关 模型路由 OpenAI兼容 AI基础设施 |
 
 ### proxy (1)
@@ -98,12 +120,29 @@
 | --- | --- | --- | --- |
 | 2026-10-24 | [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) | done | ShellCrash mihomo sing-box Xray shadowsocks ipset GOMEMLIMIT 透明代理 选型 内存 |
 
-## ops (11)
+## ops (20)
 
-### tools (8)
+### deploy (11)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-14 | [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) | open | 软路由 家庭网络 光猫桥接 VLAN41 PPPoE 中国移动 CMCC Debian nftables dnsmasq mihomo TUN fake-ip IPv6 H3C S5130S VLAN trunk NAS Jellyfin Samba NFS Runbook 切换 回退 |
+| 2026-11-13 | [LibreNMS 是什么：SNMP 自动发现、RRD 存储与告警的网络监控系统](ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md) | open | LibreNMS SNMP 网络监控 运维 RRD 告警 Observium Zabbix Prometheus |
+| 2026-11-09 | [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) | resolved | 华为 交换机 端口检查 display interface CRC 错包 光模块 transceiver VLAN MAC地址 STP LLDP Eth-Trunk error-down interface-range port-group virtual-cable-test 线缆测试 排障 |
+| 2026-10-31 | [7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖](ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md) | open | Samba SMB NFS Jellyfin DLNA 投影仪 VAAPI 硬解 tinyMediaManager TMM 刮削 NFO 媒体库 mihomo Clash 分流规则 订阅 systemd 文件共享 家庭服务器 权限 |
+| 2026-10-31 | [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) | open | 家庭服务器 软路由 主路由 旁路由 OptiPlex 7040 H3C 交换机 Debian NAS Jellyfin 投影仪 DLNA VLAN 落地清单 硬件升级 I210 网卡 |
+| 2026-10-31 | [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) | open | 家庭服务器 保姆级 搭建手册 OptiPlex 7040 H3C S5130S I210 Debian 软路由 主路由 旁路由 NAS Samba NFS Jellyfin mihomo 性能评估 采购清单 |
+| 2026-10-31 | [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) | open | Debian 主路由 软路由 旁路由 PPPoE MTU MSS nftables NAT dnsmasq DHCP mihomo TUN fake-ip systemd-networkd rp_filter 网络配置 I210 IPv6 DHCPv6-PD RA radvd |
+| 2026-10-30 | [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) | resolved | 交换机 三层交换 二层交换 无风扇 二手设备 H3C S5130S Comware VLAN OSPF 家用组网 选型 |
+| 2026-10-22 | [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) | open | H3C 链路聚合 link-aggregation Bridge-Aggregation Route-Aggregation LACP 交换机 高可用 负载分担 |
+| 2026-10-10 | [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) | open | 华为 交换机 Comware 端口流量 Peak rate flow-interval 利用率 SNMP NetStream |
+| 2026-10-08 | [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) | open | 华为 交换机 IRF VPN实例 BFD MAD uRPF 接入层 Comware SSH stelnet ACL |
+
+### tools (9)
+
+| 日期 | 标题 | 状态 | 标签 |
+| --- | --- | --- | --- |
+| 2026-10-31 | [Vim 复制下面几行：y 与动作的行数计算、可视模式、寄存器与粘贴](ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md) | open | Vim 复制 寄存器 可视模式 快捷键 编辑器 |
 | 2026-10-26 | [Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错](ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md) | open | Mermaid 图表 Markdown 流程图 时序图 类图 状态图 ER图 语法 |
 | 2026-10-22 | [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) | resolved | SSH 跳板 macOS ssh-rsa 自动化 dropbear |
 | 2026-10-21 | [Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制](ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md) | open | Python http.server HTTP 静态文件 本地服务 局域网 |
@@ -112,14 +151,6 @@
 | 2026-10-01 | [gh auth login 与 GitHub 私库认证：credential helper 让 git clone 不再手贴 token](ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md) | open | gh GitHub 认证 credential-helper git SSH token 私有仓库 排错 CI |
 | 2026-09-29 | [Docker 常用指令：镜像、容器、数据卷、网络、清理五条线，外加底层机制、网络全链路与实验测试](ops/tools/2026-09-29-Docker-常用指令速查.md) | resolved | docker 容器 命令速查 运维 |
 | 2026-09-25 | [推送连续被分类器的临时故障挡住：怎么分清临时故障与内容违规，以及怎么重试](ops/tools/2026-09-25-推送被分类器临时故障挡住.md) | resolved | 内容审核 分类器 推送 git 排错 |
-
-### deploy (3)
-
-| 日期 | 标题 | 状态 | 标签 |
-| --- | --- | --- | --- |
-| 2026-10-22 | [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) | open | H3C 链路聚合 link-aggregation Bridge-Aggregation Route-Aggregation LACP 交换机 高可用 负载分担 |
-| 2026-10-10 | [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) | open | 华为 交换机 Comware 端口流量 Peak rate flow-interval 利用率 SNMP NetStream |
-| 2026-10-08 | [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) | open | 华为 交换机 IRF VPN实例 BFD MAD uRPF 接入层 Comware SSH stelnet ACL |
 
 ## misc (1)
 

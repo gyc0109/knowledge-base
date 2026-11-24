@@ -5,21 +5,21 @@
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
     "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
-    "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md": [
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
@@ -32,22 +32,22 @@
     "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
-    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
-    "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md"
   ],
   "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md": [
     "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
-    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
-    "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
+    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md"
   ],
   "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md": [
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
-    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
-    "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
+    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md"
   ],
   "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md": [
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
@@ -65,6 +65,7 @@
   ],
   "ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
     "ops/tools/2026-09-29-Docker-常用指令速查.md"
   ],
@@ -72,25 +73,33 @@
     "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
     "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"
+  ],
+  "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md": [
+    "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
+    "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
+    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
   ],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md"
   ],
   "ops/tools/2026-09-29-Docker-常用指令速查.md": [
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md"
   ],
   "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md": [
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "ops/tools/2026-09-25-推送被分类器临时故障挡住.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md"
   ],
   "ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md",
@@ -120,25 +129,25 @@
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
   "tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md": [],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
-    "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+    "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
   ],
   "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md": [
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-09-cp-命令显示复制进度.md",
-    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
-    "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md"
+    "tech/linux/2026-11-09-cp-命令显示复制进度.md"
   ],
   "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md": [
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
-    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md"
+    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md"
   ],
   "tech/linux/2026-10-01-dd-命令做什么用.md": [
     "tech/linux/2026-11-09-cp-命令显示复制进度.md",
@@ -150,16 +159,16 @@
   "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md": [
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
+    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
   ],
   "tech/linux/2026-10-05-lsof-怎么用-常用场景.md": [
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
     "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md"
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
+    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
   ],
   "tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md": [
     "tech/linux/2026-10-12-查看-Linux-有哪些用户.md"
@@ -176,9 +185,9 @@
   "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md": [
     "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
+    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
   ],
   "tech/linux/2026-11-09-cp-命令显示复制进度.md": [
     "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md",
@@ -188,11 +197,11 @@
   ],
   "tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md": [],
   "tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md": [
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
-    "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
-    "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md"
+    "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md"
   ],
   "tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md": [
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
@@ -226,24 +235,24 @@
   ],
   "tech/network/2026-09-29-DNS-A与AAAA记录详解.md": [
     "tech/network/2026-09-29-DNS-记录类型各自有什么用.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
-    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
-    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md"
+    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md"
   ],
   "tech/network/2026-09-29-DNS-记录类型各自有什么用.md": [
     "tech/network/2026-09-29-DNS-A与AAAA记录详解.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
     "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
-    "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md",
-    "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md"
+    "tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md"
   ],
   "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md": [
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
     "tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md"
   ],
   "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
     "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
@@ -261,7 +270,7 @@
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
     "tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md",
     "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": [
     "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
@@ -279,8 +288,8 @@
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
-    "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md"
   ],
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
@@ -359,11 +368,11 @@
     "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md"
   ],
   "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md": [
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
     "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
-    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md"
   ],
   "tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md": [
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
@@ -375,9 +384,9 @@
   "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md": [
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md",
-    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
-    "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
+    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"
   ],
   "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md": [
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
@@ -386,12 +395,19 @@
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md"
   ],
+  "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md": [
+    "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
+    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
+    "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
+    "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
+    "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md"
+  ],
   "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md": [
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
     "tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md",
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
-    "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
-    "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md"
+    "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md"
   ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
     "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
@@ -418,8 +434,8 @@
     "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md",
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
     "tech/proxy/clash/2026-10-22-mihomo内核源码导读-从启动到一条连接走完.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md"
   ],
   "tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md": [
     "tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md",
@@ -507,10 +523,10 @@
   ],
   "tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md": [
     "tech/proxy/clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md",
+    "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
     "tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md"
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md": [
     "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",

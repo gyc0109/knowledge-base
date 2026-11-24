@@ -1,9 +1,11 @@
 # 时间线
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-23，共 102 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-24，共 104 篇。**不要手工编辑本文件。**
 
-## 2026-11 (13)
+## 2026-11 (15)
 
+- **23日** [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) — `ops/deploy` · open
+- **23日** [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) — `tech/network` · open
 - **23日** [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) — `tech/network` · resolved
 - **19日** [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) — `tech/linux` · resolved
 - **19日** [驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异](tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md) — `tech/ai` · resolved

@@ -1,13 +1,14 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-23，共 102 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-24，共 104 篇。**不要手工编辑本文件。**
 
-## tech (81)
+## tech (82)
 
-### network (31)
+### network (32)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-23 | [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) | open | GitHub 下载慢 跨境网络 DNS CDN git 代理 排错 |
 | 2026-11-23 | [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) | resolved | macOS Clash 代理 系统代理 TUN 排错 networksetup 网络 |
 | 2026-11-18 | [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) | resolved | sFlow 网络监控 流量采样 交换机 NetFlow NetStream IPFIX SNMP UDP6343 ntopng 流量分析 华为 H3C |
 | 2026-11-14 | [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) | resolved | 软路由 OpenWrt Debian LuCI nftables dnsmasq PPPoE mihomo 虚拟机 KVM NAS Jellyfin 选型 |
@@ -120,12 +121,13 @@
 | --- | --- | --- | --- |
 | 2026-10-24 | [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) | done | ShellCrash mihomo sing-box Xray shadowsocks ipset GOMEMLIMIT 透明代理 选型 内存 |
 
-## ops (20)
+## ops (21)
 
-### deploy (11)
+### deploy (12)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-23 | [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) | open | 运维 速查 软路由 NAS mihomo Jellyfin Samba Netdata 监控 交换机 frp Debian 排错 端口 |
 | 2026-11-14 | [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) | open | 软路由 家庭网络 光猫桥接 VLAN41 PPPoE 中国移动 CMCC Debian nftables dnsmasq mihomo TUN fake-ip IPv6 H3C S5130S VLAN trunk NAS Jellyfin Samba NFS Runbook 切换 回退 |
 | 2026-11-13 | [LibreNMS 是什么：SNMP 自动发现、RRD 存储与告警的网络监控系统](ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md) | open | LibreNMS SNMP 网络监控 运维 RRD 告警 Observium Zabbix Prometheus |
 | 2026-11-09 | [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) | resolved | 华为 交换机 端口检查 display interface CRC 错包 光模块 transceiver VLAN MAC地址 STP LLDP Eth-Trunk error-down interface-range port-group virtual-cable-test 线缆测试 排障 |

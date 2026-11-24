@@ -108,6 +108,10 @@
     {
       "from": "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
       "text": "7040 上的服务层配置：Samba 与 NFS 共享、Jellyfin 用 VAAPI 硬解、mihomo 策略组与订阅更新"
+    },
+    {
+      "from": "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+      "text": "7040 上的服务层配置"
     }
   ],
   "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md": [
@@ -196,6 +200,10 @@
       "text": "Debian 13 做主路由的完整配置：PPPoE、MTU 1492、MSS 钳制、nftables、rp_filter 与 mihomo TUN"
     },
     {
+      "from": "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+      "text": "Debian 13 做主路由的逐条配置"
+    },
+    {
       "from": "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
       "text": "Debian 13 做主路由的完整配置：PPPoE、MTU 1492、MSS 钳制、nftables、rp_filter 与 mihomo TUN"
     }
@@ -242,6 +250,10 @@
       "text": "家庭软路由与 NAS 完整实施方案"
     },
     {
+      "from": "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+      "text": "家庭软路由与 NAS 完整实施方案"
+    },
+    {
       "from": "tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md",
       "text": "家庭软路由与 NAS 完整实施方案：阶段 0 的 CMOS 电池与 M.2 记录"
     },
@@ -250,6 +262,7 @@
       "text": "家庭软路由与 NAS 完整实施方案"
     }
   ],
+  "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md": [],
   "ops/tools/2026-09-25-推送被分类器临时故障挡住.md": [
     {
       "from": "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
@@ -257,7 +270,12 @@
     }
   ],
   "ops/tools/2026-09-29-Docker-常用指令速查.md": [],
-  "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md": [],
+  "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md": [
+    {
+      "from": "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
+      "text": "gh auth 与 GitHub 私库认证"
+    }
+  ],
   "ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md": [],
   "ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md": [],
   "ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md": [
@@ -530,6 +548,14 @@
     },
     {
       "from": "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
+      "text": "curl 常用参数与替代 Postman"
+    },
+    {
+      "from": "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
       "text": "curl 常用参数与替代 Postman"
     },
     {
@@ -819,7 +845,13 @@
       "text": "sFlow 是什么：交换机报文采样与计数器采样、采样率与误差、和 NetFlow/SNMP 的区别"
     }
   ],
-  "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md": [],
+  "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md": [],
+  "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md": [
+    {
+      "from": "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
+      "text": "关闭 Clash 后全部断网：系统代理与 TUN 路由残留"
+    }
+  ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
     {
       "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",

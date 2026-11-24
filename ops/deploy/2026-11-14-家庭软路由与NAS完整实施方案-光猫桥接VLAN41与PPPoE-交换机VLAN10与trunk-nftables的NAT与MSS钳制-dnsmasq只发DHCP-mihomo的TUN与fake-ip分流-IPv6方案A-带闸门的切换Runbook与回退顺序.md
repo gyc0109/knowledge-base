@@ -1861,63 +1861,46 @@ Before=mihomo.service
 
 **关于自动更新**：本机启用了 `unattended-upgrades`，但保持 `Automatic-Reboot` 为默认的 false——只自动装安全更新、**不自动重启**。路由器的重启时机仍然自己控制，需要重启生效的更新（内核）等下次手动重启再做。这样既不长期漏安全补丁，也不会半夜断网。
 
-### 轻量监控（2026-11-23）：Prometheus + node_exporter + snmp_exporter
+### 轻量监控（2026-11-24）：Netdata
 
 ```text
-http://192.168.10.10:9095        # Prometheus 查询界面，仅内网口放行
+http://192.168.10.10:19999
 ```
 
-三个组件全部来自 Debian 官方源，不执行任何外部安装脚本：
+Netdata 2.13，官方 kickstart 安装（`--disable-telemetry`），当前状态：
 
-| 组件 | 作用 | 实测占用 |
-| --- | --- | --- |
-| `prometheus` | 时序库 + 查询/绘图界面 | ~83 MB |
-| `prometheus-node-exporter` | 7040 本机 CPU/内存/磁盘/网络 | ~25 MB |
-| `prometheus-snmp-exporter` | 轮询交换机 SNMP | ~22 MB |
+| 项 | 值 |
+| --- | --- |
+| 采集间隔 | 2 秒 |
+| 图表 | 2800+，自动生成 |
+| 内置告警 | 172 条 |
+| 历史 | dbengine 配额 6 GB，约 28 天（滚动淘汰） |
+| 内存 | 约 283 MB |
 
-合计约 130 MB，空闲 CPU 接近 0。
+**数据来源**：
 
-**为什么不用现成的**：Netdata 不在 Debian 13 源里（官网 kickstart 属于外部脚本，未采用）；LibreNMS 要 MySQL + PHP，对 8 GB 的机器偏重。Prometheus 这套是主流、能用 apt 管理、配置就是几个 YAML。
+| 来源 | 方式 |
+| --- | --- |
+| 本机指标 | Netdata 自带收集器 |
+| 交换机 | `snmp_exporter`（仅 `127.0.0.1:9116`）→ Netdata 的 Prometheus 收集器 |
+| mihomo | 15 秒一次的导出器 + 本地 HTTP（`127.0.0.1:9200`）→ Netdata 的 Prometheus 收集器 |
 
-**端口**：Prometheus 默认 9090 被 Cockpit 的 `cockpit.socket` 占着，改到 **9095**；两个 exporter 只监听 `127.0.0.1`，不对外暴露。
+**为什么从 Prometheus + Grafana 换过来**：那套先上过（27 个自定义面板、30 天历史、约 515 MB），功能没问题，但看板要自己定义、没有告警。Netdata 开箱即用、2 秒刷新、自带告警、内存更低，适合「打开就看」的场景。Grafana/Prometheus 已于 2026-11-24 卸载，`snmp_exporter` 保留作为交换机数据源。
 
-**交换机侧（Comware 7）**：
+**踩过的两个坑**：
 
-```text
-system-view
-snmp-agent
-snmp-agent sys-info version v2c
-snmp-agent community read <随机串> acl 2000
-quit
-save force
-```
-
-ACL 2000 只放行 `192.168.10.0/24`。community 是随机的，只存在交换机配置和 `/etc/prometheus/snmp.yml` 里，不写进笔记。
-
-**snmp.yml**：Debian 因许可原因不附带现成文件（只有 generator 示例），按官方 schema 手写了 `if_mib` 模块，覆盖接口描述/别名/状态/速率、64 位进出流量、错包与丢包、`sysUpTime`、`sysName`。踩过的坑：YAML 里 `help:` 文本含冒号（`Operational status: 1=up`）必须加引号，否则 exporter 直接起不来，日志只报 `mapping values are not allowed in this context`。
+1. **Netdata 2.13 自带的 SNMP 收集器不产出图表**。任务能连上交换机、采集状态返回成功，但 `manual_profiles`（`generic-device`、`hp-h3c-switch`、`_std-if-mib`）都试过，一个接口图表都没有。最后改成 `snmp_exporter` + Prometheus 收集器，31 个端口全部正常。
+2. **19999 必须在 nftables 放行**。Netdata 的 `allow connections from` 只是第二道；防火墙 `input policy drop` 不放行的话，只有本机能打开。
 
 **验证**：
 
 ```bash
-# exporter 直采
-curl -s "http://127.0.0.1:9116/snmp?target=192.168.10.2&module=if_mib&auth=switch_v2" | head
-# Prometheus 目标状态
-curl -s http://127.0.0.1:9095/api/v1/targets?state=active
+curl -s http://192.168.10.10:19999/api/v1/charts | jq '.charts | length'
+curl -s http://192.168.10.10:19999/api/v1/alarms?all | jq '.alarms | length'
+curl -s http://192.168.10.10:19999/api/v1/info | jq .multidb-disk-quota
 ```
 
-三个目标 `prometheus` / `node` / `snmp-switch` 应全部 `up`，交换机侧能看到 31 个接口的序列。
-
-**常用查询**：
-
-```promql
-ifOperStatus                                                        # 接口状态，1=up 2=down
-rate(ifHCInOctets[5m])*8                                            # 接口入向速率 bit/s
-rate(ifInErrors[5m])                                                # 错包速率
-node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}  # 根分区剩余
-node_load1                                                          # 负载
-```
-
-Prometheus 自带规则引擎，但发通知需要额外的 Alertmanager；当前阶段先用查询界面看，需要推送时再加。
+**历史容量**：`[db] dbengine multihost disk space MB = 6144`。满了自动淘汰最旧的数据，不需要手工清理；改小配额重启即裁掉超出部分。
 
 ### 后续待办（2026-11-23 决定）
 

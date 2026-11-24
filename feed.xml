@@ -2,8 +2,24 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>知识库</title>
   <link href="."/>
-  <updated>2026-11-23T00:00:00Z</updated>
+  <updated>2026-11-24T00:00:00Z</updated>
   <id>knowledge-base</id>
+  <entry>
+    <title>7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界</title>
+    <link href="ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"/>
+    <id>ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <category term="ops/deploy"/>
+    <summary>运维, 速查, 软路由, NAS, mihomo, Jellyfin, Samba, Netdata, 监控, 交换机, frp, Debian, 排错, 端口</summary>
+  </entry>
+  <entry>
+    <title>GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法</title>
+    <link href="tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md"/>
+    <id>tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>GitHub, 下载慢, 跨境网络, DNS, CDN, git, 代理, 排错</summary>
+  </entry>
   <entry>
     <title>关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查</title>
     <link href="tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"/>
@@ -147,21 +163,5 @@
     <updated>2026-10-31T00:00:00Z</updated>
     <category term="ops/tools"/>
     <summary>Vim, 复制, 寄存器, 可视模式, 快捷键, 编辑器</summary>
-  </entry>
-  <entry>
-    <title>python3 -m 是什么：按模块运行脚本、与直接跑文件的区别及常用 -m 工具</title>
-    <link href="tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md"/>
-    <id>tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="tech/python"/>
-    <summary>Python, python3 -m, 模块, 命令行, venv, pip, runpy</summary>
-  </entry>
-  <entry>
-    <title>Celery 是什么：broker/worker/beat 的任务队列原理、最小示例与 Django/Flask 集成</title>
-    <link href="tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md"/>
-    <id>tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="tech/python"/>
-    <summary>Celery, Python, 任务队列, 异步任务, Redis, Django, Flask, 定时任务</summary>
   </entry>
 </feed>

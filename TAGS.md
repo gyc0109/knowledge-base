@@ -1,6 +1,6 @@
 # 标签
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-24，共 104 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-03，共 106 篇。**不要手工编辑本文件。**
 
 ## 源码阅读 (25)
 
@@ -37,7 +37,7 @@
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
 - **2026-10-31** [7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖](ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-24** [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) — `tech/proxy`
 - **2026-10-22** [Clash 学习实验区：目录约定、100 行教学代理与源码对照路线](tech/proxy/clash/2026-10-22-Clash学习实验区-目录约定与最小教学代理.md) — `tech/proxy/clash`
 - **2026-10-22** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/proxy/clash`
@@ -55,7 +55,7 @@
 - **2026-10-22** [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) — `tech/proxy/clash`
 - **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
 
-## 排错 (17)
+## 排错 (18)
 
 - **2026-11-23** [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) — `ops/deploy`
 - **2026-11-23** [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) — `tech/network`
@@ -73,6 +73,7 @@
 - **2026-09-26** [KDE Plasma 桌面怎么设置常亮不息屏（含 Kali）：powerdevil 与 kscreenlocker 配置、改完不生效怎么排查、X11 与 Wayland 差异，以及五种免改设置的临时工具](tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md) — `tech/linux`
 - **2026-09-25** [推送连续被分类器的临时故障挡住：怎么分清临时故障与内容违规，以及怎么重试](ops/tools/2026-09-25-推送被分类器临时故障挡住.md) — `ops/tools`
 - **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 - **2026-09-24** [rc.local 是什么、现在还有没有必要用，以及 After=network.target 为什么仍不等于网络可用](tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md) — `tech/linux`
 
 ## sing-box (13)
@@ -136,7 +137,7 @@
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
 - **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
 
 ## Debian (7)
@@ -147,7 +148,7 @@
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## H3C (7)
 
@@ -176,7 +177,7 @@
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
 
 ## 透明代理 (7)
@@ -202,7 +203,7 @@
 
 - **2026-11-23** [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) — `tech/network`
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
 - **2026-10-23** [sing-box 阶段 10：TUN 与透明代理——system/gvisor/mixed 三栈、auto_route 装的 table 2022 与 9000 段规则、auto_redirect 的 nftables 前提、UoT 的 magic 地址与帧格式、redirect 与 tproxy 各自怎么取回原目标](tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md) — `tech/proxy/sing-box`
 - **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/proxy/clash`
@@ -210,7 +211,7 @@
 ## fake-ip (6)
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-23** [sing-box 阶段 7 DNS：type 化的 servers 与两套规则引擎、缓存键的三要素、fake-ip 的分配与反查还原](tech/proxy/sing-box/2026-10-23-sing-box阶段7-DNS-type化servers与两套规则引擎-缓存键三要素与fake-ip分配反查还原.md) — `tech/proxy/sing-box`
 - **2026-10-22** [DNS 模块与 fake-ip：四路 resolver 全局注入、中间件链新解、双上游并发实测、fake-ip 池递增回收与反查还原](tech/proxy/clash/2026-10-22-DNS模块与fake-ip-中间件链与双上游并发和fake-ip池反查还原.md) — `tech/proxy/clash`
 - **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/proxy/clash`
@@ -288,6 +289,22 @@
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
 - **2026-10-08** [WireGuard VPN 介绍与配置：内核态实现、Noise 协议与多 peer 组网](tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md) — `tech/network`
 
+## iptables (5)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
+- **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
+- **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
+- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
+
+## nftables (5)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
+- **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-24** [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) — `tech/proxy/clash`
+
 ## 华为 (5)
 
 - **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
@@ -321,14 +338,14 @@
 
 ## MTU (4)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## NAT (4)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
 - **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
 - **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
@@ -372,22 +389,8 @@
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-30** [改 /etc/hosts 模拟域名劫持：本地生效范围、不生效场景与在用业务的影响测试](tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md) — `tech/network`
-
-## iptables (4)
-
-- **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
-- **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
-- **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
-- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
-
-## nftables (4)
-
-- **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
-- **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
-- **2026-10-24** [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) — `tech/proxy/clash`
 
 ## trojan (4)
 
@@ -407,7 +410,7 @@
 
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
 
 ## 磁盘 (4)
@@ -417,10 +420,17 @@
 - **2026-10-01** [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) — `tech/linux`
 - **2026-10-01** [查看磁盘使用量和可用空间：df、du、inode，以及 ls 数不清的大目录怎么数](tech/linux/2026-10-01-查看磁盘使用量和可用空间.md) — `tech/linux`
 
+## 路由表 (4)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+- **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
+
 ## BIRD (3)
 
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
 
 ## Comware (3)
@@ -457,13 +467,19 @@
 
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## IPv6 (3)
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-09-29** [DNS 记录类型：A 与 AAAA 是什么，为什么两个都要配](tech/network/2026-09-29-DNS-A与AAAA记录详解.md) — `tech/network`
+
+## Linux (3)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
+- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
 
 ## NFS (3)
 
@@ -475,7 +491,7 @@
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## S5130S (3)
 
@@ -541,7 +557,7 @@
 
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## 家庭服务器 (3)
 
@@ -554,12 +570,6 @@
 - **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
 - **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
 - **2026-10-07** [CMAKE_BUILD_TYPE=Release 做什么用：优化等级、NDEBUG 陷阱与三种传参方式](ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md) — `ops/tools`
-
-## 路由表 (3)
-
-- **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
-- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
 
 ## 运维 (3)
 
@@ -580,7 +590,7 @@
 
 ## DHCP (2)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
 
 ## DLNA (2)
@@ -613,11 +623,6 @@
 - **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
 - **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
 
-## Linux (2)
-
-- **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
-- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
-
 ## MAC地址 (2)
 
 - **2026-11-09** [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) — `ops/deploy`
@@ -625,7 +630,7 @@
 
 ## MSS (2)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 
 ## NetStream (2)
@@ -668,6 +673,11 @@
 - **2026-10-30** [Celery 是什么：broker/worker/beat 的任务队列原理、最小示例与 Django/Flask 集成](tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md) — `tech/python`
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
 
+## TPROXY (2)
+
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-22** [UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照](tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md) — `tech/proxy/clash`
+
 ## WSGI (2)
 
 - **2026-10-30** [Python 接口怎么构建：原生 WSGI、Flask 路由与 Django 视图/DRF 的对照](tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md) — `tech/python`
@@ -697,6 +707,11 @@
 
 - **2026-10-08** [arp 命令：查看与操作 ARP 缓存，静态绑定与 ip neigh 现代替代](tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md) — `tech/network`
 - **2026-10-05** [ss 与 netstat 查看网络连接的区别与选择](tech/network/2026-10-05-ss-与-netstat-查看网络连接的区别与选择.md) — `tech/network`
+
+## ipset (2)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-10-24** [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) — `tech/proxy`
 
 ## macOS (2)
 
@@ -828,6 +843,11 @@
 - **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
 - **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
 
+## 防火墙 (2)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
+
 ## 隧道 (2)
 
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
@@ -878,6 +898,10 @@
 
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
 
+## AWS (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
 ## Agent (1)
 
 - **2026-11-19** [驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异](tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md) — `tech/ai`
@@ -893,6 +917,14 @@
 ## BFD (1)
 
 - **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
+
+## BGP入门 (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+
+## BGP配置 (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## BIOS (1)
 
@@ -925,6 +957,10 @@
 ## CI (1)
 
 - **2026-10-01** [gh auth login 与 GitHub 私库认证：credential helper 让 git clone 不再手贴 token](ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md) — `ops/tools`
+
+## CIDR (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## CLOSE_WAIT (1)
 
@@ -962,6 +998,10 @@
 
 - **2026-11-03** [Django CRUD 是怎么实现的：Model/ORM、通用类视图与 DRF ModelViewSet 的三层分工](tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md) — `tech/python`
 
+## Cisco-vPC (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
 ## Clash API (1)
 
 - **2026-10-23** [sing-box 阶段 9 控制面：clashapi 的 REST 与 v2rayapi 的 gRPC 统计、两种鉴权与「clash_mode 只是普通规则」、三条流式通道与 typed-nil 崩溃](tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md) — `tech/proxy/sing-box`
@@ -976,7 +1016,7 @@
 
 ## DHCPv6-PD (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## DKIM (1)
 
@@ -1146,6 +1186,14 @@
 
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
 
+## NACL (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
+## NAT网关 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
 ## NFO (1)
 
 - **2026-10-31** [7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖](ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md) — `ops/deploy`
@@ -1204,7 +1252,7 @@
 
 ## RA (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## REDIRECT (1)
 
@@ -1294,13 +1342,17 @@
 
 - **2026-10-08** [JSON 不能加注释：标准不支持，但有多种变通方案](ops/tools/2026-10-08-JSON-不能加注释-标准不支持与变通方案.md) — `ops/tools`
 
-## TPROXY (1)
-
-- **2026-10-22** [UDP 全链路：哈希分片队列与目的 NAT 映射、SOCKS5 UDP ASSOCIATE 分帧实测、透明代理 TPROXY 对照](tech/proxy/clash/2026-10-22-UDP全链路-哈希分片队列与NAT映射-SOCKS5-UDP-ASSOCIATE实测与透明代理对照.md) — `tech/proxy/clash`
-
 ## TXT (1)
 
 - **2026-09-29** [DNS 各类记录值有什么用：A / AAAA / CNAME / NS / SOA / MX / SRV / TXT / PTR / CAA / HTTPS 各管什么，以及 DNSSEC 如何防伪造](tech/network/2026-09-29-DNS-记录类型各自有什么用.md) — `tech/network`
+
+## Telegram (1)
+
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+
+## Transit-Gateway (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## Type-2 (1)
 
@@ -1333,6 +1385,10 @@
 ## VLAN41 (1)
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
+
+## VPC (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## VPN (1)
 
@@ -1370,6 +1426,10 @@
 
 - **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
 
+## adduser (1)
+
+- **2026-10-12** [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) — `tech/linux`
+
 ## anytls (1)
 
 - **2026-10-22** [出站与协议精读：Direct→Trojan→AnyTLS 逐层对照，本机双实例打通 trojan 全链路（服务端/客户端/协议报文结构）](tech/proxy/clash/2026-10-22-出站与协议精读-本机双实例打通trojan全链路-direct与trojan与anytls逐层对照.md) — `tech/proxy/clash`
@@ -1396,7 +1456,7 @@
 
 ## birdc (1)
 
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## bonding (1)
 
@@ -1449,6 +1509,10 @@
 ## du (1)
 
 - **2026-10-01** [查看磁盘使用量和可用空间：df、du、inode，以及 ls 数不清的大目录怎么数](tech/linux/2026-10-01-查看磁盘使用量和可用空间.md) — `tech/linux`
+
+## eBGP (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## error-down (1)
 
@@ -1518,6 +1582,14 @@
 
 - **2026-10-23** [sing-box 阶段 10：TUN 与透明代理——system/gvisor/mixed 三栈、auto_route 装的 table 2022 与 9000 段规则、auto_redirect 的 nftables 前提、UoT 的 magic 地址与帧格式、redirect 与 tproxy 各自怎么取回原目标](tech/proxy/sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md) — `tech/proxy/sing-box`
 
+## hash:ip (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+
+## hash:net (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+
 ## hosts (1)
 
 - **2026-10-30** [改 /etc/hosts 模拟域名劫持：本地生效范围、不生效场景与在用业务的影响测试](tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md) — `tech/network`
@@ -1525,6 +1597,10 @@
 ## http.server (1)
 
 - **2026-10-21** [Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制](ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md) — `ops/tools`
+
+## iBGP (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## interface-range (1)
 
@@ -1549,10 +1625,6 @@
 ## iperf3 (1)
 
 - **2026-09-23** [iperf3 是什么与怎么用：连接模型、输出每一列怎么读、TCP 与 UDP 怎么选、常用参数、压测踩坑与排错](tech/network/2026-09-23-iperf3-带宽测试工具.md) — `tech/network`
-
-## ipset (1)
-
-- **2026-10-24** [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) — `tech/proxy`
 
 ## iputils (1)
 
@@ -1613,6 +1685,10 @@
 ## netem (1)
 
 - **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
+
+## netfilter (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
 
 ## netns (1)
 
@@ -1684,7 +1760,7 @@
 
 ## radvd (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## ramfs (1)
 
@@ -1720,7 +1796,7 @@
 
 ## rp_filter (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## rsync (1)
 
@@ -1784,7 +1860,7 @@
 
 ## systemd-networkd (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## tar (1)
 
@@ -1801,6 +1877,10 @@
 ## telnet (1)
 
 - **2026-10-08** [telnet 命令介绍：远程登录、端口连通性测试与协议调试](tech/network/2026-10-08-telnet-命令介绍.md) — `tech/network`
+
+## timeout (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
 
 ## tinyMediaManager (1)
 
@@ -1921,6 +2001,10 @@
 ## 二手设备 (1)
 
 - **2026-10-30** [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) — `ops/deploy`
+
+## 云计算 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## 五元组 (1)
 
@@ -2086,9 +2170,21 @@
 
 - **2026-10-31** [7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖](ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md) — `ops/deploy`
 
+## 子网 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
 ## 学习路径 (1)
 
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
+
+## 安全组 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
+
+## 安装 (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## 定时任务 (1)
 
@@ -2113,6 +2209,10 @@
 ## 寄存器 (1)
 
 - **2026-10-31** [Vim 复制下面几行：y 与动作的行数计算、可视模式、寄存器与粘贴](ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md) — `ops/tools`
+
+## 对等连接 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## 小内存 (1)
 
@@ -2298,6 +2398,10 @@
 
 - **2026-11-17** [KDE 登录界面允许 root 直接登录：SDDM 的 MinimumUid 配置与隐患](tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md) — `tech/linux`
 
+## 白名单 (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+
 ## 监控 (1)
 
 - **2026-11-23** [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) — `ops/deploy`
@@ -2337,6 +2441,10 @@
 ## 端口测试 (1)
 
 - **2026-10-08** [telnet 命令介绍：远程登录、端口连通性测试与协议调试](tech/network/2026-10-08-telnet-命令介绍.md) — `tech/network`
+
+## 端口通道 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## 策略路由 (1)
 
@@ -2396,7 +2504,7 @@
 
 ## 网络配置 (1)
 
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## 自动化 (1)
 
@@ -2413,6 +2521,10 @@
 ## 落地清单 (1)
 
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
+
+## 虚拟私有云 (1)
+
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## 装机 (1)
 
@@ -2450,9 +2562,13 @@
 
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
 
+## 路由反射 (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+
 ## 路由守护进程 (1)
 
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## 路由收敛 (1)
 
@@ -2460,7 +2576,7 @@
 
 ## 路由过滤 (1)
 
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## 跳板 (1)
 
@@ -2468,7 +2584,7 @@
 
 ## 过滤器 (1)
 
-- **2026-09-24** [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 
 ## 进度条 (1)
 
@@ -2530,9 +2646,9 @@
 
 - **2026-10-01** [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) — `tech/linux`
 
-## 防火墙 (1)
+## 阿里云 (1)
 
-- **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
+- **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
 ## 限速 (1)
 
@@ -2550,9 +2666,17 @@
 
 - **2026-10-08** [arp 命令：查看与操作 ARP 缓存，静态绑定与 ip neigh 现代替代](tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md) — `tech/network`
 
+## 静态路由 (1)
+
+- **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
+
 ## 驾驭工程 (1)
 
 - **2026-11-19** [驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异](tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md) — `tech/ai`
+
+## 黑名单 (1)
+
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
 
 ## 黑屏 (1)
 

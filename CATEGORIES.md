@@ -1,13 +1,15 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-11-24，共 104 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-03，共 106 篇。**不要手工编辑本文件。**
 
-## tech (82)
+## tech (84)
 
-### network (32)
+### network (34)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-11-30 | [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) | resolved | VPC 虚拟私有云 云计算 AWS 阿里云 子网 CIDR 路由表 NAT网关 对等连接 安全组 NACL Transit-Gateway Cisco-vPC 端口通道 |
+| 2026-11-30 | [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) | resolved | ipset iptables nftables 防火墙 黑名单 白名单 hash:ip hash:net timeout netfilter Linux |
 | 2026-11-23 | [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) | open | GitHub 下载慢 跨境网络 DNS CDN git 代理 排错 |
 | 2026-11-23 | [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) | resolved | macOS Clash 代理 系统代理 TUN 排错 networksetup 网络 |
 | 2026-11-18 | [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) | resolved | sFlow 网络监控 流量采样 交换机 NetFlow NetStream IPFIX SNMP UDP6343 ntopng 流量分析 华为 H3C |
@@ -36,7 +38,7 @@
 | 2026-09-29 | [QoS CAR 流量监管怎么用：cir / cbs / pir / pbs 参数拆解、令牌桶与突发时间计算、双色与三色监管、CAR 与 GTS 的区别](tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md) | open | QoS CAR 流量监管 令牌桶 华为 H3C |
 | 2026-09-29 | [curl 常用参数与替代 Postman：一条命令顶掉整个 Postman](tech/network/2026-09-29-curl-常用参数与替代Postman.md) | open | curl HTTP Postman 命令行 API调试 排错 脚本 |
 | 2026-09-29 | [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) | open | tc 流量控制 限速 TBF HTB netem iptables 分流 flower u32 fw Linux QoS |
-| 2026-09-24 | [BIRD 是什么：只做控制平面的路由守护进程，配置语言、过滤器语法、birdc 与选路算法](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) | open | BIRD BGP birdc 路由过滤 过滤器 路由守护进程 |
+| 2026-09-24 | [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) | open | BIRD BGP BGP入门 静态路由 eBGP iBGP 路由反射 birdc 路由过滤 过滤器 路由守护进程 BGP配置 安装 排错 |
 | 2026-09-24 | [OpenVPN 报 User authentication failed 是什么意思：怎么区分认证失败与其它 TLS 错误、客户端与服务端日志怎么读、配置与证书怎么核对](tech/network/2026-09-24-openvpn-user-authentication-failed.md) | open | openvpn 认证 TLS 网络排错 |
 | 2026-09-24 | [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) | open | BIRD BGP 路由协议 学习路径 OSPF |
 | 2026-09-23 | [iperf3 是什么与怎么用：连接模型、输出每一列怎么读、TCP 与 UDP 怎么选、常用参数、压测踩坑与排错](tech/network/2026-09-23-iperf3-带宽测试工具.md) | resolved | iperf3 网络 带宽测试 性能 tcp udp 压测 |
@@ -73,7 +75,7 @@
 | 2026-11-09 | [cp 命令能不能显示进度：-v 只打印文件名，用 rsync、pv、advcpmv 拿到进度条的四种办法](tech/linux/2026-11-09-cp-命令显示复制进度.md) | resolved | cp rsync pv 进度条 文件复制 命令行 tar robocopy |
 | 2026-11-03 | [/var/spool/exim4 是什么：cron 输出堆成邮件队列、exim 停着文件照样涨、inode 被小文件占满怎么查和清](tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md) | resolved | exim4 邮件队列 inode cron sendmail 磁盘 排错 |
 | 2026-10-16 | [mpstat 介绍：逐核心的 CPU 时间去向、十个百分比列怎么读，以及与 top/vmstat/sar/pidstat/iostat 的横向对比](tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md) | resolved | mpstat sysstat CPU 性能 排查 虚拟机 |
-| 2026-10-12 | [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) | resolved | 用户 账号 useradd sudo su |
+| 2026-10-12 | [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) | resolved | 用户 账号 useradd adduser sudo su |
 | 2026-10-12 | [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) | resolved | 用户 账号 passwd UID whoami 排查 |
 | 2026-10-05 | [lsof 怎么用：输出解读、筛选规则、常用场景和实测示例](tech/linux/2026-10-05-lsof-怎么用-常用场景.md) | resolved | lsof 进程 端口 排错 文件句柄 磁盘 fd |
 | 2026-10-01 | [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) | resolved | dd 磁盘 性能测试 备份 镜像 命令行 |
@@ -134,7 +136,7 @@
 | 2026-10-31 | [7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖](ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md) | open | Samba SMB NFS Jellyfin DLNA 投影仪 VAAPI 硬解 tinyMediaManager TMM 刮削 NFO 媒体库 mihomo Clash 分流规则 订阅 systemd 文件共享 家庭服务器 权限 |
 | 2026-10-31 | [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) | open | 家庭服务器 软路由 主路由 旁路由 OptiPlex 7040 H3C 交换机 Debian NAS Jellyfin 投影仪 DLNA VLAN 落地清单 硬件升级 I210 网卡 |
 | 2026-10-31 | [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) | open | 家庭服务器 保姆级 搭建手册 OptiPlex 7040 H3C S5130S I210 Debian 软路由 主路由 旁路由 NAS Samba NFS Jellyfin mihomo 性能评估 采购清单 |
-| 2026-10-31 | [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) | open | Debian 主路由 软路由 旁路由 PPPoE MTU MSS nftables NAT dnsmasq DHCP mihomo TUN fake-ip systemd-networkd rp_filter 网络配置 I210 IPv6 DHCPv6-PD RA radvd |
+| 2026-10-31 | [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) | open | Debian 主路由 软路由 旁路由 PPPoE MTU MSS nftables NAT dnsmasq DHCP mihomo TUN fake-ip TPROXY Telegram systemd-networkd rp_filter 网络配置 I210 IPv6 DHCPv6-PD RA radvd |
 | 2026-10-30 | [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) | resolved | 交换机 三层交换 二层交换 无风扇 二手设备 H3C S5130S Comware VLAN OSPF 家用组网 选型 |
 | 2026-10-22 | [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) | open | H3C 链路聚合 link-aggregation Bridge-Aggregation Route-Aggregation LACP 交换机 高可用 负载分担 |
 | 2026-10-10 | [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) | open | 华为 交换机 Comware 端口流量 Peak rate flow-interval 利用率 SNMP NetStream |

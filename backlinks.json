@@ -60,6 +60,10 @@
     {
       "from": "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
       "text": "H3C 交换机链路聚合：port link-aggregation group 的用法、二层与三层聚合、静态与 LACP 对比"
+    },
+    {
+      "from": "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
+      "text": "H3C 链路聚合 port link-aggregation group 命令"
     }
   ],
   "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md": [
@@ -509,6 +513,10 @@
     {
       "from": "tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md",
       "text": "Linux bonding 网卡绑定：七种模式与 LACP"
+    },
+    {
+      "from": "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
+      "text": "Linux bonding 网卡绑定"
     }
   ],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [
@@ -732,6 +740,14 @@
     {
       "from": "tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md",
       "text": "SDN 的 VXLAN Overlay 怎么读：VNI、VTEP 与 ECMP"
+    },
+    {
+      "from": "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
+      "text": "SDN 的 VXLAN Overlay 怎么读"
+    },
+    {
+      "from": "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
+      "text": "SDN 的 VXLAN Overlay 怎么读：VNI、VTEP 与 ECMP"
     }
   ],
   "tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md": [
@@ -804,6 +820,14 @@
     {
       "from": "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
       "text": "五元组是什么：源目 IP、端口与协议，以及它在 NAT 与哈希分流里的作用"
+    },
+    {
+      "from": "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
+      "text": "五元组是什么：源目 IP、端口与协议，以及它在 NAT 与哈希分流里的作用"
+    },
+    {
+      "from": "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
+      "text": "五元组是什么：源目 IP、端口与协议，以及它在 NAT 与哈希分流里的作用"
     }
   ],
   "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md": [],
@@ -852,7 +876,27 @@
       "text": "关闭 Clash 后全部断网：系统代理与 TUN 路由残留"
     }
   ],
+  "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md": [
+    {
+      "from": "tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md",
+      "text": "VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由、网关与安全组，以及和 Cisco vPC 的区别"
+    }
+  ],
+  "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md": [
+    {
+      "from": "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md",
+      "text": "ipset 命令详解：集合类型、iptables 匹配与动态黑白名单"
+    }
+  ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
+    {
+      "from": "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
+      "text": "小内存路由器跑代理的轻量方案对比"
+    },
+    {
+      "from": "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
+      "text": "小内存路由器跑代理的轻量方案对比：Xray + ipset 分流"
+    },
     {
       "from": "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
       "text": "小内存路由器跑代理的轻量方案对比"

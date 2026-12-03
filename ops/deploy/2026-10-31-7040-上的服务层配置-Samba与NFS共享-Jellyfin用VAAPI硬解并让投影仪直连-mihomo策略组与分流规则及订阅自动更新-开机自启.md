@@ -213,6 +213,70 @@ smbpasswd -a gyc          # 给系统用户 gyc 设置 SMB 密码（系统里有
 
 密码只存在于本机 Samba 用户库（`/var/lib/samba/private/passdb.tdb`），不写入笔记。改密码用 `smbpasswd gyc`。
 
+#### Linux 客户端怎么访问这个共享
+
+服务端是 SMB2/3（`server min protocol = SMB2`），Linux 客户端用 `cifs-utils` 和 `smbclient`。图形界面和命令行是两套写法：**图形界面用 `smb://`，命令行用 `//`**。
+
+图形界面：
+
+- GNOME Files：`Ctrl+L` → `smb://192.168.10.10/media` → 选 **Anonymous / Guest**；
+- KDE Dolphin：地址栏同样输入 `smb://192.168.10.10/media`；
+- XFCE Thunar：需要装 `gvfs-smb`（Debian/Ubuntu：`sudo apt install gvfs-backends`）。
+
+命令行临时访问：
+
+```bash
+sudo apt install smbclient cifs-utils        # Debian/Ubuntu
+sudo dnf install samba-client cifs-utils     # Fedora
+sudo pacman -S smbclient cifs-utils          # Arch
+
+smbclient -L //192.168.10.10 -N              # 列共享
+smbclient //192.168.10.10/media -N           # 进共享（匿名）
+# 认证方式：smbclient //192.168.10.10/media -U gyc
+
+smbclient //192.168.10.10/media -N -c 'ls; cd movies; ls'
+```
+
+交互模式里常用 `ls`、`cd`、`get 文件名`、`put 本地文件`、`mkdir`、`rm`。文件名带空格要加引号。
+
+挂载成目录（临时）：
+
+```bash
+sudo mkdir -p /mnt/media
+sudo mount -t cifs //192.168.10.10/media /mnt/media \
+  -o guest,uid=$(id -u),gid=$(id -g),iocharset=utf8,vers=3.0
+```
+
+认证挂载把 `guest` 换成 `username=gyc`，回车后输入 SMB 密码。`uid/gid` 不写的话文件会显示成 root，普通用户写不进去。
+
+开机自动挂载：密码放 credentials 文件，不要写进 `/etc/fstab`：
+
+```bash
+sudo install -m 600 /dev/null /etc/samba/credentials-media
+sudo tee /etc/samba/credentials-media >/dev/null <<'EOF'
+username=gyc
+password=你的SMB密码
+EOF
+```
+
+```fstab
+//192.168.10.10/media  /mnt/media  cifs  credentials=/etc/samba/credentials-media,uid=1000,gid=1000,iocharset=utf8,vers=3.0,nofail,x-systemd.automount,_netdev  0 0
+```
+
+`nofail` 防止 NAS 不在线时卡住开机，`x-systemd.automount` 让第一次访问时才挂载。
+
+常见报错：
+
+| 报错 | 原因 | 处理 |
+| --- | --- | --- |
+| `mount error(13): Permission denied` | 匿名被拒或密码错 | 先用 `smbclient -L //192.168.10.10 -N` 确认；认证用 `-U gyc` |
+| `mount error(112): Host is down` / 协议错误 | 客户端默认 SMB1，服务端已禁 | 加 `vers=3.0`（或 `3.1.1`） |
+| `mount error(2): No such file or directory` | 把 `smb://` 写进了 mount | mount 只认 `//服务器/共享` |
+| 中文文件名乱码 | 缺字符集 | 加 `iocharset=utf8` |
+| 挂载后普通用户不能写 | 没映射 uid/gid | 加 `uid=$(id -u),gid=$(id -g)` |
+
+如果 Linux 就是 7040 本机：不用挂 SMB，直接用 `/srv/data/media`，少一层网络开销。
+
 ---
 
 ### 三、NFS：给 Linux 和播放器的共享

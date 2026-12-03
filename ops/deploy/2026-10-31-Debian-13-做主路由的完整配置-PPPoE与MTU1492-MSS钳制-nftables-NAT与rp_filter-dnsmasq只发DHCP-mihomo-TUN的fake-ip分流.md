@@ -1,8 +1,8 @@
 ---
-title: Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置
+title: Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置
 date: 2026-10-31
 category: ops/deploy
-tags: [Debian, 主路由, 软路由, 旁路由, PPPoE, MTU, MSS, nftables, NAT, dnsmasq, DHCP, mihomo, TUN, fake-ip, systemd-networkd, rp_filter, 网络配置, I210, IPv6, DHCPv6-PD, RA, radvd]
+tags: [Debian, 主路由, 软路由, 旁路由, PPPoE, MTU, MSS, nftables, NAT, dnsmasq, DHCP, mihomo, TUN, fake-ip, TPROXY, Telegram, systemd-networkd, rp_filter, 网络配置, I210, IPv6, DHCPv6-PD, RA, radvd]
 status: open
 ---
 
@@ -663,6 +663,81 @@ tun:
 
 方案一不改动你手写的 nftables；方案二吞吐更高，但 mihomo 会额外维护自己的 nftables 表，和手写规则共存时要确认没有互相覆盖。**排查顺序上永远先测 mixed-port 再测 TUN**，一步就能把「节点问题」和「TUN 配置问题」分开。
 
+#### fake-ip 只接住域名流量：硬编码 IP 的 App 会漏，要 TPROXY 补一刀
+
+**现象**：某个 App（最典型是 Telegram）一直“正在连接”，其他网站都正常。路由器上抓包能看到手机在反复发 SYN，但**没有 SYN-ACK**；mihomo 日志里没有对应记录，`conntrack` 里也没有：
+
+```bash
+tcpdump -i enp0s31f6 -n 'host 192.168.10.148 and (net 149.154.0.0/16 or net 91.108.0.0/16)'
+```
+
+**原因有两层，症状一模一样，很容易只修到第一层就卡住**：
+
+1. **fake-ip 只接管“查过 DNS”的流量。** `enhanced-mode: fake-ip` + `auto-route: false` 时，只有 `198.18.0.0/16` 被路由进 `tun0`。Telegram 这类客户端内置数据中心 IP（`149.154.x.x`、`91.108.x.x`），不查 DNS，直接连真实 IP，于是走默认路由 `ppp0` 出公网，被墙掉。域名类 App 全正常，所以很容易误判成“只有 Telegram 坏了”。
+2. **补上 TPROXY 后还有一道 `input` 防火墙。** TPROXY 把包交到本机后，包仍然要过 `input` 链；如果 `input` 策略是 `drop`、只放行了 22/53/8096 等端口，443/5222 的新连接会在 mihomo 门口被丢掉。此时抓包仍然是“只有 SYN、没有 SYN-ACK”，mihomo 也**不会**留下记录——和第二层症状完全一样。
+
+**完整配置**（IPv4，mihomo 1.19 实测）：
+
+```yaml
+# /etc/mihomo/config.yaml 顶层
+tproxy-port: 7895
+```
+
+```nft
+# /etc/nftables.conf
+table inet mangle {
+    chain prerouting {
+        type filter hook prerouting priority mangle; policy accept;
+        # 内网、保留地址、fake-ip、组播不走 TPROXY
+        iifname "enp0s31f6" ip daddr { 0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 198.18.0.0/16, 224.0.0.0/3 } return
+        # DNS(53)、NTP(123) 交给原来的链路；其余 TCP/UDP 全部 tproxy
+        iifname "enp0s31f6" meta l4proto { tcp, udp } th dport != { 53, 123 } tproxy ip to :7895 meta mark set 0x1 counter accept
+    }
+}
+
+table inet filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        meta mark 0x1 counter accept          # 关键：放行 TPROXY 标记过的本机投递包
+        # ...原有放行规则...
+    }
+}
+```
+
+```bash
+# 策略路由：让打上 0x1 标记的包投递到本机，由 mihomo 的 7895 端口接住
+ip rule add fwmark 0x1 lookup 100 priority 100
+ip route replace local default dev lo table 100
+```
+
+**为什么 fake-ip 和 TPROXY 要并存**：fake-ip 负责域名流量（规则能按域名精确匹配），TPROXY 只负责“没有域名、直接连 IP”的流量。两者用 `198.18.0.0/16` 隔开，不会重复处理。只开 TPROXY、关掉 fake-ip 也能工作，但会失去 GeoSite 的域名匹配，国内分流会变粗。
+
+**验证**：
+
+```bash
+nft list table inet mangle | grep counter        # 计数在涨
+ip rule show | grep 0x1                          # 策略路由在
+ip route show table 100                          # local default dev lo
+
+# 手机重试时应该看到 SYN-ACK，而不是只有 SYN
+tcpdump -i enp0s31f6 -n 'host 192.168.10.148 and (net 149.154.0.0/16 or net 91.108.0.0/16)'
+
+# mihomo 日志出现真实 IP 的连接
+journalctl -u mihomo -f | grep -E '149\.154|91\.108'
+```
+
+日志里出现 `192.168.10.148:xxxxx --> 91.108.56.159:443 match Match using PROXY[...]`，说明整条链路通了。
+
+**持久化三处都要**：
+
+| 内容 | 放在哪 |
+| --- | --- |
+| `tproxy-port: 7895` | `/etc/mihomo/config.yaml` |
+| `table inet mangle` + input 放行规则 | `/etc/nftables.conf` |
+| `ip rule` / `ip route` | systemd oneshot（`After=mihomo.service`），开机执行 |
+
+只把 nftables 规则写进文件、不持久化策略路由，重启后会出现“包被标记并 tproxy，但没有 `ip rule` 把它交给本机”的状态，表现为局域网真实 IP 流量全部断掉——这是这套配置最容易漏的一处。
+
 #### 国内 DoH 上游会返回污染应答：分流三层与 fallback 的取舍
 
 把 `nameserver` 设成 `https://doh.pub/dns-query`、`https://dns.alidns.com/dns-query` 看起来很干净，但**这两个是境内解析器，对境外域名返回的是污染结果**。用 mihomo 自己的 DNS 接口能直接看到：
@@ -906,6 +981,7 @@ systemctl status pppoe dnsmasq mihomo nftables --no-pager
 | 配置正确但地址是 DHCP 来的 | NetworkManager 也在管这块网卡 | `systemctl status NetworkManager` | 禁用 NM |
 | 国内站变慢、国外正常 | 分流规则把国内流量也代理了 | 看 mihomo 日志的规则命中 | 更新 GeoIP/GeoSite 规则 |
 | 部分设备（游戏机/IoT）连不上 | fake-ip 地址不被识别 | 该域名配 `real-ip` | 加规则 |
+| 只有某个 App（Telegram 等）一直“正在连接”，其他网站正常 | fake-ip 漏掉硬编码 IP，流量走 `ppp0`；或 TPROXY 被 `input` 链 drop | 抓包只有 SYN 无 SYN-ACK，mihomo 日志无记录 | 按第七节补 TPROXY，并在 `input` 链放行 `mark 0x1` |
 | IPv6 网站绕过代理 | IPv6 转发或 RA 没关 | `ip -6 route` | 按第十二节选 A 或 B；只想少踩坑就关转发 + `IPv6AcceptRA=no` |
 
 ---

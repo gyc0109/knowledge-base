@@ -386,6 +386,7 @@ ovs-appctl tunnel/portlist
 - [RFC 8365 — EVPN Overlay Networks for Data Centers](https://www.rfc-editor.org/rfc/rfc8365)
 - [RFC 6598 — IANA-Reserved IPv4 Prefix for Shared Address Space（100.64.0.0/10）](https://www.rfc-editor.org/rfc/rfc6598)
 - [Linux 内核 VXLAN 文档](https://www.kernel.org/doc/Documentation/networking/vxlan.txt)
+- [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由、网关与安全组，以及和 Cisco vPC 的区别](./2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md)
 - [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上](./2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md)
 - [Linux 路由表为什么分多个表：local/main/default 与策略路由（ip rule）详解](./2026-10-08-Linux-路由表-为什么分多个表与策略路由.md)
 - [arp 命令：查看与操作 ARP 缓存，静态绑定与 ip neigh 现代替代](./2026-10-08-arp-命令-查看与操作ARP缓存.md)

@@ -185,4 +185,5 @@ top -b -n1 | head -15                                            # 排序看大�
 - Go `GOMEMLIMIT`（运行时环境变量）：https://pkg.go.dev/runtime#hdr-Environment_Variables
 - Shadowsocks-libev（`ss-redir`）：https://github.com/shadowsocks/shadowsocks-libev
 - chinadns-ng：https://github.com/zfl9/chinadns-ng
+- 相关笔记：[ipset 命令详解：集合类型、iptables 匹配与动态黑白名单](../../tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md)
 - 相关笔记：[ShellCrash DNS 覆写导致节点全部超时](./clash/2026-10-22-ShellCrash-DNS覆写覆盖订阅DNS-节点全部超时的排查与修复.md)、[ShellCrash 用 user.yaml 接管订阅自带 DNS](./clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md)、[TUN 与 sing_tun 三栈对照](./clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md)、[sing-box 阶段 10 TUN 与透明代理](./sing-box/2026-10-23-sing-box阶段10-TUN与透明代理-三栈对照与auto-route-UoT帧格式-redirect与tproxy的取原目标方式.md)

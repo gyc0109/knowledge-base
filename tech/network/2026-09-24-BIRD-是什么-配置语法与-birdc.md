@@ -622,9 +622,9 @@ TCP 三次握手
 
 下图是 BGP 有限状态机，状态名和 `birdc show protocols` 里的短名一致：
 
-![BGP 有限状态机：Idle、Connect、Active、OpenSent、OpenConfirm、Established](../../assets/bgp-fsm.svg)
+![BGP 有限状态机：Idle、Connect、Active、OpenSent、OpenConfirm、Established](../../assets/bgp-fsm-h3c.png)
 
-*图：BGP FSM illustration。作者 Johannes Rössel，[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BGP_FSM.svg)，未修改。*
+*图：BGP 有限状态机变化过程（图 1-7）。来源：[新华三《01-BGP 配置》1.6 节](https://www.h3c.com/cn/d_202509/2644746_30005_0.htm)，版权属新华三技术有限公司，仅作学习引用；转存时仅将透明背景改为白底。*
 
 四种消息：
 

@@ -435,7 +435,7 @@ WireGuard 默认 MTU 是 **1420**（比标准以太网 1500 小 80 字节）：
 
 ![WireGuard 与 IPsec、OpenVPN 的吞吐量和延迟对比](../../assets/wireguard-performance.png)
 
-*图：WireGuard Performance Comparison。作者 Jason A. Donenfeld，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WireGuard_Performance_Comparison.png)，未修改。*
+*图：WireGuard Performance Comparison（出自 WireGuard 官方白皮书，作者即 WireGuard 作者 Jason A. Donenfeld），[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，经 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WireGuard_Performance_Comparison.png) 转存，未修改。*
 
 #### 缺点
 

@@ -1,6 +1,13 @@
 # 时间线
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-03，共 106 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 110 篇。**不要手工编辑本文件。**
+
+## 2026-12 (4)
+
+- **16日** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network` · resolved
+- **15日** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux` · resolved
+- **15日** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network` · resolved
+- **03日** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux` · resolved
 
 ## 2026-11 (17)
 
@@ -76,7 +83,7 @@
 - **21日** [Python 起本地 HTTP 服务：http.server 的命令参数、默认行为与限制](ops/tools/2026-10-21-Python-起本地HTTP服务-http.server命令与限制.md) — `ops/tools` · open
 - **21日** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network` · resolved
 - **20日** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network` · resolved
-- **20日** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network` · resolved
+- **20日** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network` · resolved
 - **16日** [mpstat 介绍：逐核心的 CPU 时间去向、十个百分比列怎么读，以及与 top/vmstat/sar/pidstat/iostat 的横向对比](tech/linux/2026-10-16-mpstat-逐核心看CPU时间去向.md) — `tech/linux` · resolved
 - **12日** [Linux 新建用户并切换：adduser 与 useradd 的差异、su 与 su - 的区别、加 sudo 权限](tech/linux/2026-10-12-新建用户并切换-su-与-sudo-加权限.md) — `tech/linux` · resolved
 - **12日** [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) — `tech/linux` · resolved

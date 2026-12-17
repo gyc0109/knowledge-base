@@ -1,6 +1,6 @@
 # 标签
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-03，共 106 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 110 篇。**不要手工编辑本文件。**
 
 ## 源码阅读 (25)
 
@@ -106,6 +106,19 @@
 - **2026-10-22** [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) — `tech/proxy/clash`
 - **2026-10-22** [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) — `tech/proxy/clash`
 
+## 交换机 (10)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+- **2026-11-23** [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) — `ops/deploy`
+- **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
+- **2026-11-09** [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) — `ops/deploy`
+- **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
+- **2026-10-30** [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) — `ops/deploy`
+- **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
+- **2026-10-10** [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
+- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
+- **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
+
 ## DNS (9)
 
 - **2026-11-23** [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) — `tech/network`
@@ -118,25 +131,13 @@
 - **2026-09-29** [DNS 各类记录值有什么用：A / AAAA / CNAME / NS / SOA / MX / SRV / TXT / PTR / CAA / HTTPS 各管什么，以及 DNSSEC 如何防伪造](tech/network/2026-09-29-DNS-记录类型各自有什么用.md) — `tech/network`
 - **2026-09-29** [DNS 记录类型：A 与 AAAA 是什么，为什么两个都要配](tech/network/2026-09-29-DNS-A与AAAA记录详解.md) — `tech/network`
 
-## 交换机 (9)
-
-- **2026-11-23** [7040 家庭软路由运维手册：设备与地址清单、服务端口与日常入口、文件布局、命令速查、故障对照表、维护计划与安全边界](ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md) — `ops/deploy`
-- **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
-- **2026-11-09** [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) — `ops/deploy`
-- **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
-- **2026-10-30** [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) — `ops/deploy`
-- **2026-10-22** [H3C 交换机 port link-aggregation group 1 是干什么的：成员口入组、二层与三层聚合的完整配置、静态与 LACP 动态聚合对比](ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md) — `ops/deploy`
-- **2026-10-10** [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
-- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
-- **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
-
 ## BGP (7)
 
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 - **2026-09-24** [BIRD 是什么：控制平面路由守护进程、配置语言与过滤器、birdc、选路算法，以及从静态路由到 BGP 的入门与逐项配置（eBGP/iBGP/路由反射/过滤/社区/上限）和邻居排错](tech/network/2026-09-24-BIRD-是什么-配置语法与-birdc.md) — `tech/network`
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
 
@@ -217,6 +218,24 @@
 - **2026-10-22** [mihomo 三个核心接口验证：Metadata 全字段、RuleMatchHelper 的惰性 DNS、ProxyAdapter 的 Unwrap 组解包](tech/proxy/clash/2026-10-22-mihomo三个核心接口读懂-Metadata与Rule和ProxyAdapter及RuleMatchHelper惰性设计.md) — `tech/proxy/clash`
 - **2026-10-22** [一条 TCP 连接在 tunnel 里的生命周期：handleTCPConn 插桩实测，fake-ip 反查与规则匹配的落地顺序](tech/proxy/clash/2026-10-22-一条TCP连接在tunnel里的生命周期-插桩验证handleTCPConn九步.md) — `tech/proxy/clash`
 
+## 华为 (6)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+- **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
+- **2026-11-09** [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) — `ops/deploy`
+- **2026-10-10** [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
+- **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
+- **2026-09-29** [QoS CAR 流量监管怎么用：cir / cbs / pir / pbs 参数拆解、令牌桶与突发时间计算、双色与三色监管、CAR 与 GTS 的区别](tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md) — `tech/network`
+
+## 命令行 (6)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+- **2026-11-09** [cp 命令能不能显示进度：-v 只打印文件名，用 rsync、pv、advcpmv 拿到进度条的四种办法](tech/linux/2026-11-09-cp-命令显示复制进度.md) — `tech/linux`
+- **2026-10-31** [python3 -m 是什么：按模块运行脚本、与直接跑文件的区别及常用 -m 工具](tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md) — `tech/python`
+- **2026-10-01** [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) — `tech/linux`
+- **2026-09-29** [curl 常用参数与替代 Postman：一条命令顶掉整个 Postman](tech/network/2026-09-29-curl-常用参数与替代Postman.md) — `tech/network`
+- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
+
 ## Clash (5)
 
 - **2026-11-23** [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) — `tech/network`
@@ -249,13 +268,21 @@
 - **2026-10-31** [7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账](ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md) — `ops/deploy`
 - **2026-10-31** [7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界](ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md) — `ops/deploy`
 
+## NAT (5)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
+- **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
+- **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
+- **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
+
 ## SDN (5)
 
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## TLS (5)
 
@@ -305,22 +332,6 @@
 - **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-24** [ShellCrash 用 user.yaml 接管订阅自带 DNS 的实操——机场防阻断调整后的修复步骤与必补的 listen 行](tech/proxy/clash/2026-10-24-ShellCrash保留机场订阅自带DNS的方法-防阻断调整后节点全超时的修复.md) — `tech/proxy/clash`
 
-## 华为 (5)
-
-- **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
-- **2026-11-09** [华为交换机端口检查命令：从 display interface brief 判断 up/down，到错包 CRC、光模块收发光、VLAN 与 MAC/STP/LLDP，以及 interface range 批量开关端口与 virtual-cable-test 线缆测试](ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md) — `ops/deploy`
-- **2026-10-10** [华为交换机查看端口流量：实时速率、历史峰值 Peak rate、利用率与采样窗口](ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md) — `ops/deploy`
-- **2026-10-08** [华为接入交换机配置归纳：IRF 堆叠、VPN 实例、BFD MAD 与两种接入场景对比](ops/deploy/2026-10-08-华为接入交换机配置归纳.md) — `ops/deploy`
-- **2026-09-29** [QoS CAR 流量监管怎么用：cir / cbs / pir / pbs 参数拆解、令牌桶与突发时间计算、双色与三色监管、CAR 与 GTS 的区别](tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md) — `tech/network`
-
-## 命令行 (5)
-
-- **2026-11-09** [cp 命令能不能显示进度：-v 只打印文件名，用 rsync、pv、advcpmv 拿到进度条的四种办法](tech/linux/2026-11-09-cp-命令显示复制进度.md) — `tech/linux`
-- **2026-10-31** [python3 -m 是什么：按模块运行脚本、与直接跑文件的区别及常用 -m 工具](tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md) — `tech/python`
-- **2026-10-01** [dd 命令做什么用：复制、转换、测试磁盘性能](tech/linux/2026-10-01-dd-命令做什么用.md) — `tech/linux`
-- **2026-09-29** [curl 常用参数与替代 Postman：一条命令顶掉整个 Postman](tech/network/2026-09-29-curl-常用参数与替代Postman.md) — `tech/network`
-- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
-
 ## 配置 (5)
 
 - **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
@@ -334,21 +345,21 @@
 - **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+
+## Linux (4)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
+- **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
+- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
 
 ## MTU (4)
 
 - **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
-
-## NAT (4)
-
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
-- **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
-- **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
-- **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## OpenWrt (4)
 
@@ -424,7 +435,7 @@
 
 - **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 - **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
 
 ## BIRD (3)
@@ -455,7 +466,7 @@
 
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## Flask (3)
 
@@ -474,12 +485,6 @@
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
 - **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 - **2026-09-29** [DNS 记录类型：A 与 AAAA 是什么，为什么两个都要配](tech/network/2026-09-29-DNS-A与AAAA记录详解.md) — `tech/network`
-
-## Linux (3)
-
-- **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
-- **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
-- **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
 
 ## NFS (3)
 
@@ -527,13 +532,13 @@
 
 - **2026-10-21** [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) — `tech/network`
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## VXLAN (3)
 
 - **2026-10-28** [VXLAN over WireGuard 的 CPE 二层链路：六层分工、wg1432/VXLAN1400/实测1382 的 MTU 逐字节账、nolearning+禁泛洪下的 EVPN 转发与 Type-2/Type-3 精确语义](tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md) — `tech/network`
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## conntrack (3)
 
@@ -570,6 +575,12 @@
 - **2026-10-23** [sing-box 阶段 0 环境：浅克隆 v1.14.3、ldflags 版本注入、编译标签体系与最小配置跑通](tech/proxy/sing-box/2026-10-23-sing-box阶段0-环境与跑起来-浅克隆v1.14.3编译标签与最小配置.md) — `tech/proxy/sing-box`
 - **2026-10-22** [mihomo 源码环境搭建与第一次跑通：浅克隆固定版本、ldflags 版本注入、最小配置启动](tech/proxy/clash/2026-10-22-mihomo源码环境-浅克隆v1.19.33编译与最小配置启动.md) — `tech/proxy/clash`
 - **2026-10-07** [CMAKE_BUILD_TYPE=Release 做什么用：优化等级、NDEBUG 陷阱与三种传参方式](ops/tools/2026-10-07-CMAKE_BUILD_TYPE-Release-做什么用.md) — `ops/tools`
+
+## 脚本 (3)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+- **2026-11-19** [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) — `tech/linux`
+- **2026-09-29** [curl 常用参数与替代 Postman：一条命令顶掉整个 Postman](tech/network/2026-09-29-curl-常用参数与替代Postman.md) — `tech/network`
 
 ## 运维 (3)
 
@@ -651,7 +662,7 @@
 ## Overlay (2)
 
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## Protobuf (2)
 
@@ -733,6 +744,11 @@
 - **2026-10-25** [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) — `tech/proxy/clash`
 - **2026-10-23** [sing-box 阶段 5 路由：规则字段分组的与或语义、type logical 的嵌套与 invert、inline/local/remote 三种 rule_set、动作终结性与 final 兜底](tech/proxy/sing-box/2026-10-23-sing-box阶段5-路由-规则字段分组的与或语义-逻辑规则与三种rule_set-动作终结性与final兜底.md) — `tech/proxy/sing-box`
 
+## shell (2)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
+
 ## ss (2)
 
 - **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
@@ -793,6 +809,11 @@
 - **2026-10-23** [sing-box 阶段 8 组与订阅：selector 与 urltest 的挑选算法、懒启动测速与 tolerance 滞回、内核里没有「订阅」这件事](tech/proxy/sing-box/2026-10-23-sing-box阶段8-组与订阅-selector与urltest的挑选算法-懒测速与tolerance滞回-内核没有订阅.md) — `tech/proxy/sing-box`
 - **2026-10-22** [策略组与订阅 provider：版本号缓存 GetProxies、四类组挑选算法逐个实测、provider 热更新与 store-selected 持久化](tech/proxy/clash/2026-10-22-策略组与订阅provider-四类组挑选算法实测与provider热更新-store-selected持久化.md) — `tech/proxy/clash`
 
+## 策略路由 (2)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
+
 ## 网络 (2)
 
 - **2026-11-23** [关掉 Clash 后所有网站都打不开：系统代理与 TUN 路由残留的排查](tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md) — `tech/network`
@@ -808,10 +829,10 @@
 - **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
 - **2026-11-13** [LibreNMS 是什么：SNMP 自动发现、RRD 存储与告警的网络监控系统](ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md) — `ops/deploy`
 
-## 脚本 (2)
+## 网络配置 (2)
 
-- **2026-11-19** [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) — `tech/linux`
-- **2026-09-29** [curl 常用参数与替代 Postman：一条命令顶掉整个 Postman](tech/network/2026-09-29-curl-常用参数与替代Postman.md) — `tech/network`
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
 ## 虚拟机 (2)
 
@@ -847,6 +868,11 @@
 
 - **2026-11-30** [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) — `tech/network`
 - **2026-10-30** [五元组是什么：源 IP、源端口、目的 IP、目的端口、传输层协议，以及它在 NAT、conntrack、ACL 与哈希分流里的作用](tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md) — `tech/network`
+
+## 陷阱 (2)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
 
 ## 隧道 (2)
 
@@ -888,7 +914,7 @@
 
 ## ARP抑制 (1)
 
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## ARP缓存 (1)
 
@@ -1006,9 +1032,17 @@
 
 - **2026-10-23** [sing-box 阶段 9 控制面：clashapi 的 REST 与 v2rayapi 的 gRPC 统计、两种鉴权与「clash_mode 只是普通规则」、三条流式通道与 typed-nil 崩溃](tech/proxy/sing-box/2026-10-23-sing-box阶段9-控制面-clashapi的REST与v2rayapi的gRPC统计-鉴权与clash-mode规则化-流式三通道与typed-nil崩溃.md) — `tech/proxy/sing-box`
 
+## CloudEngine (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
 ## Content-Length (1)
 
 - **2026-09-29** [HTTP 请求在网线上长什么样：curl 怎么把命令行变成报文](tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md) — `tech/network`
+
+## DCQCN (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
 
 ## DDoS (1)
 
@@ -1034,9 +1068,21 @@
 
 - **2026-10-25** [小米路由器 ShellCrash 长期落地——ramfs 下的自启持久化、开机 crontab 被清空、全量节点固定到可用中继、国内站时快时慢的 DNS 分流修复、断电重启后的出站自环、一次失败就锁死自启的 .start_error 与本地 Web 面板](tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md) — `tech/proxy/clash`
 
+## ECN (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
+## EIP (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
 ## ER图 (1)
 
 - **2026-10-26** [Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错](ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md) — `ops/tools`
+
+## ETS (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
 
 ## Eth-Trunk (1)
 
@@ -1098,6 +1144,14 @@
 
 - **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
 
+## IDC (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
+## IFS (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+
 ## IPFIX (1)
 
 - **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
@@ -1133,6 +1187,14 @@
 ## KVM (1)
 
 - **2026-11-14** [软路由系统选型：OpenWrt 与 Debian 各自适合什么、同一台机器兼顾 NAS 时为什么不该裸装 OpenWrt、真要 OpenWrt 就跑在虚拟机里](tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md) — `tech/network`
+
+## L2-Overlay (1)
+
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+
+## L3-Overlay (1)
+
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## LLDP (1)
 
@@ -1230,6 +1292,14 @@
 
 - **2026-09-24** [LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别](tech/ai/2026-09-24-LiteLLM-是什么.md) — `tech/ai`
 
+## PAM (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
+
+## PFC (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
 ## PTR (1)
 
 - **2026-09-29** [DNS 各类记录值有什么用：A / AAAA / CNAME / NS / SOA / MX / SRV / TXT / PTR / CAA / HTTPS 各管什么，以及 DNSSEC 如何防伪造](tech/network/2026-09-29-DNS-记录类型各自有什么用.md) — `tech/network`
@@ -1254,6 +1324,10 @@
 
 - **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
 
+## RDMA (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
 ## REDIRECT (1)
 
 - **2026-10-25** [开了透明代理后 ping 谷歌不通但网页能开——ICMP 为什么进不了代理隧道、怎么判断是不是真故障](tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md) — `tech/network`
@@ -1269,6 +1343,14 @@
 ## RRD (1)
 
 - **2026-11-13** [LibreNMS 是什么：SNMP 自动发现、RRD 存储与告警的网络监控系统](ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md) — `ops/deploy`
+
+## RoCE (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
+## RoCEv2 (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
 
 ## Route-Aggregation (1)
 
@@ -1316,7 +1398,7 @@
 
 ## SVI (1)
 
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## SYN flood (1)
 
@@ -1390,6 +1472,10 @@
 
 - **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
 
+## VPLS (1)
+
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+
 ## VPN (1)
 
 - **2026-10-08** [WireGuard VPN 介绍与配置：内核态实现、Noise 协议与多 peer 组网](tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md) — `tech/network`
@@ -1400,7 +1486,7 @@
 
 ## VTEP (1)
 
-- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
+- **2026-10-20** [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) — `tech/network`
 
 ## Vim (1)
 
@@ -1453,6 +1539,10 @@
 ## balance-rr (1)
 
 - **2026-09-29** [Linux bonding 网卡绑定：七种模式逐个详解、LACP 为什么只有 802.3ad 需要、核心参数、配置与故障排查](tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md) — `tech/network`
+
+## bash (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
 
 ## birdc (1)
 
@@ -1525,6 +1615,10 @@
 ## external-controller (1)
 
 - **2026-10-22** [控制面 REST API：hub/route 路由全景与认证、PATCH 热改 vs PUT 重载的 force 语义、流式 logs/traffic 实测](tech/proxy/clash/2026-10-22-控制面REST-API-hub-route路由认证-PATCH热改与PUT重载的force语义-流式logs与traffic.md) — `tech/proxy/clash`
+
+## faillock (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
 
 ## fallback (1)
 
@@ -1718,6 +1812,14 @@
 
 - **2026-09-24** [OpenVPN 报 User authentication failed 是什么意思：怎么区分认证失败与其它 TLS 错误、客户端与服务端日志怎么读、配置与证书怎么核对](tech/network/2026-09-24-openvpn-user-authentication-failed.md) — `tech/network`
 
+## pam_faillock (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
+
+## pam_tally2 (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
+
 ## passwd (1)
 
 - **2026-10-12** [Linux 用户怎么看：当前身份、账号列表、谁在线、哪些账号真能登录](tech/linux/2026-10-12-查看-Linux-有哪些用户.md) — `tech/linux`
@@ -1818,10 +1920,6 @@
 
 - **2026-10-24** [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) — `tech/proxy`
 
-## shell (1)
-
-- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
-
 ## sing-tun (1)
 
 - **2026-10-22** [TUN 与 sing_tun：/dev/net/tun 的 IP 包如何变成 Metadata、mips/gvisor/system/mixed 四栈对照、DNS 劫持与 auto-route 和 TPROXY 的关系](tech/proxy/clash/2026-10-22-TUN与sing_tun-IP包到Metadata的三栈对照-gvisor与system实测-auto-route与TPROXY关系.md) — `tech/proxy/clash`
@@ -1833,6 +1931,10 @@
 ## ssh-rsa (1)
 
 - **2026-10-22** [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) — `ops/tools`
+
+## sshd (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
 
 ## start_error (1)
 
@@ -1966,6 +2068,10 @@
 
 - **2026-10-24** [一套 SD-WAN 控制器的技术栈逐项介绍：管理面 Django/Celery/MySQL/Redis/Vue/uWSGI、控制面 Go/gRPC/TLS、数据面 FRR/GoBGP/WireGuard/VXLAN/iptables 各自解决什么问题](tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md) — `tech/network`
 
+## zsh (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+
 ## 三层交换 (1)
 
 - **2026-10-30** [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) — `ops/deploy`
@@ -2001,6 +2107,10 @@
 ## 二手设备 (1)
 
 - **2026-10-30** [家用二手企业级交换机怎么选：二层与三层的分界、无风扇只能看官方名单、候选型号对比与 H3C S5130S-28P-EI 的参数和 Comware 开局配置](ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md) — `ops/deploy`
+
+## 云服务器 (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
 
 ## 云计算 (1)
 
@@ -2050,6 +2160,10 @@
 
 - **2026-11-19** [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) — `tech/linux`
 
+## 公网IP (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
 ## 内存 (1)
 
 - **2026-10-24** [小内存路由器跑代理的轻量方案对比——内存花在内核的哪一层，以及 GOMEMLIMIT / sing-box / Xray+ipset / ss-redir 四档取舍](tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md) — `tech/proxy`
@@ -2082,6 +2196,10 @@
 
 - **2026-09-25** [推送连续被分类器的临时故障挡住：怎么分清临时故障与内容违规，以及怎么重试](ops/tools/2026-09-25-推送被分类器临时故障挡住.md) — `ops/tools`
 
+## 分词 (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+
 ## 切换 (1)
 
 - **2026-11-14** [家庭软路由与 NAS 完整实施方案（现行版）：光猫桥接 VLAN 41 与 PPPoE 拨号、交换机 VLAN 10 与 trunk 上联、nftables 的 NAT 与 MSS 钳制、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip 分流、IPv6 方案 A、带闸门的切换 Runbook 与回退顺序](ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md) — `ops/deploy`
@@ -2113,6 +2231,10 @@
 ## 单臂路由 (1)
 
 - **2026-10-30** [旁路由与软路由的区别：两个词不在同一维度、单臂路由的数据流与带宽代价、网关指向与 DNS 劫持两种实现](tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md) — `tech/network`
+
+## 单词分割 (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
 
 ## 压测 (1)
 
@@ -2158,6 +2280,10 @@
 
 - **2026-10-31** [Vim 复制下面几行：y 与动作的行数计算、可视模式、寄存器与粘贴](ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md) — `ops/tools`
 
+## 多IP (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
 ## 多宿主 (1)
 
 - **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
@@ -2177,6 +2303,10 @@
 ## 学习路径 (1)
 
 - **2026-09-24** [学 BIRD 需要哪些前置知识：从 IP 转发到 BGP 的四层自测、学习路径与实验环境搭建](tech/network/2026-09-24-学-BIRD-需要哪些前置知识.md) — `tech/network`
+
+## 安全 (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
 
 ## 安全组 (1)
 
@@ -2242,6 +2372,14 @@
 
 - **2026-10-30** [Celery 是什么：broker/worker/beat 的任务队列原理、最小示例与 Django/Flask 集成](tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md) — `tech/python`
 
+## 引号 (1)
+
+- **2026-12-15** [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) — `tech/linux`
+
+## 弹性公网IP (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
 ## 微服务 (1)
 
 - **2026-10-23** [gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比](tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md) — `tech/network`
@@ -2265,6 +2403,10 @@
 ## 报文 (1)
 
 - **2026-09-29** [HTTP 请求在网线上长什么样：curl 怎么把命令行变成报文](tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md) — `tech/network`
+
+## 拥塞控制 (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
 
 ## 接入层 (1)
 
@@ -2309,6 +2451,14 @@
 ## 文件搜索 (1)
 
 - **2026-11-19** [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) — `tech/linux`
+
+## 无损网络 (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
+
+## 无损队列 (1)
+
+- **2026-12-16** [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) — `tech/network`
 
 ## 无风扇 (1)
 
@@ -2386,6 +2536,10 @@
 
 - **2026-11-18** [sFlow 是什么：交换机的报文采样与计数器采样、UDP 6343 报文结构、采样率与误差估算，以及和 NetFlow/NetStream/SNMP/端口镜像的区别和华为 H3C 配置](tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md) — `tech/network`
 
+## 源地址路由 (1)
+
+- **2026-12-15** [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) — `tech/network`
+
 ## 状态图 (1)
 
 - **2026-10-26** [Mermaid 语法：流程图、时序图、类图、状态图、ER 图的写法与常见报错](ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md) — `ops/tools`
@@ -2397,6 +2551,10 @@
 ## 登录 (1)
 
 - **2026-11-17** [KDE 登录界面允许 root 直接登录：SDDM 的 MinimumUid 配置与隐患](tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md) — `tech/linux`
+
+## 登录失败 (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
 
 ## 白名单 (1)
 
@@ -2445,10 +2603,6 @@
 ## 端口通道 (1)
 
 - **2026-11-30** [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) — `tech/network`
-
-## 策略路由 (1)
-
-- **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
 
 ## 类图 (1)
 
@@ -2502,10 +2656,6 @@
 
 - **2026-10-20** [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) — `tech/network`
 
-## 网络配置 (1)
-
-- **2026-10-31** [Debian 13 做家用主路由的逐条配置：每个文件解决什么问题、产生什么效果、怎么验证，含网卡固定命名、PPPoE 与 MTU 1492、MSS 钳制在 nftables 的正确位置、rp_filter 必须关、dnsmasq 只发 DHCP、mihomo TUN 与 fake-ip、TPROXY 补硬编码 IP（Telegram）的盲区、IPv6 的三种开法与 accept_ra=2 这个坑，以及光猫改不了桥接时的退路配置](ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md) — `ops/deploy`
-
 ## 自动化 (1)
 
 - **2026-10-22** [SSH 两级跳板：macOS 上免 sshpass 传密码，以及老设备只提供 ssh-rsa 主机密钥时的连接参数](ops/tools/2026-10-22-SSH两级跳板-macOS-askpass与老设备ssh-rsa.md) — `ops/tools`
@@ -2553,6 +2703,10 @@
 ## 负载均衡 (1)
 
 - **2026-10-08** [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) — `tech/network`
+
+## 账号锁定 (1)
+
+- **2026-12-03** [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) — `tech/linux`
 
 ## 跨境网络 (1)
 
@@ -2653,10 +2807,6 @@
 ## 限速 (1)
 
 - **2026-09-29** [tc 流量控制详解：TBF / HTB / netem 三类 qdisc，以及按 IP、端口用 flower / u32 / iptables MARK 分流限速](tech/network/2026-09-29-tc-流量控制限速详解.md) — `tech/network`
-
-## 陷阱 (1)
-
-- **2026-09-25** [文件名以横杠开头导致 rm 报错：五种写法实测哪些能用、怎么找出全部这类文件、三个真实成因，以及其他命令的同类坑](tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md) — `tech/linux`
 
 ## 静态文件 (1)
 

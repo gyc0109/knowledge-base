@@ -339,6 +339,25 @@ ping 223.5.5.5          # 先确认三层可达
 
 ### 五、nftables：NAT、放行、MSS 钳制
 
+下图把第五节的三张表放回实际路径：内网包从 `lan0` 进 `forward` 链先做 MSS 钳制再放行，出 `tun0` 或 `ppp0`，只有出 `ppp0` 的包在 `postrouting` 被 `masquerade`。
+
+```mermaid
+flowchart LR
+    TERM["内网终端"] --> LANIN["lan0 入站"]
+    LANIN --> F1["forward ① tcp flags syn：maxseg size set rt mtu（MSS 钳制）"]
+    F1 --> F2["forward ② ct state established,related accept"]
+    F2 --> F3["forward ③ iifname lan0 accept"]
+    F3 --> OUT{"出接口"}
+    OUT -->|"代理 / TUN"| TUN["tun0 交给 mihomo"]
+    OUT -->|"直连"| PPP["ppp0"]
+    TUN --> MIH["mihomo 改写后从 ppp0 发出"]
+    PPP --> NAT["nat postrouting：oifname ppp0 masquerade"]
+    MIH --> NAT
+    NAT --> WAN["公网"]
+    WAN -.->|"回程包"| BACK["forward：iifname ppp0 oifname lan0 accept"]
+    BACK -.-> LANIN
+```
+
 **做什么**：三件事——把内网出去的包做源地址伪装（NAT）、放行从内网发起的转发、改写 TCP 握手里的 MSS 值。
 
 **怎么做**：
@@ -545,6 +564,22 @@ FAILED to start up
 ---
 
 ### 七、mihomo：TUN 接管 + fake-ip 分流
+
+下图对照两条入站流量路径：查过 DNS 的域名连接走 fake-ip 进 `tun0`，不查 DNS 的硬编码 IP 连接由 TPROXY 标成 `0x1` 后交给本机 `7895` 端口。
+
+```mermaid
+flowchart TD
+    TERM["内网终端"] -->|"① 发起域名查询"| DNS["mihomo DNS 监听 :53，enhanced-mode: fake-ip"]
+    DNS -->|"② 返回 198.18.x.x 占位地址"| TERM
+    TERM -->|"③ 连接 198.18.x.x"| TUN["路由进 tun0，mihomo TUN 接管"]
+    TUN --> RULE["反查 fake-ip 得域名，按规则分流"]
+    RULE --> OUT["经代理或直连从 ppp0 出网"]
+    TERM -->|"硬编码 IP 不查 DNS（如 Telegram）"| MANGLE["nftables mangle prerouting：tproxy to :7895，mark 0x1"]
+    MANGLE --> RULE100["ip rule fwmark 0x1 lookup 100：local default dev lo"]
+    RULE100 --> INPUT["nftables input：meta mark 0x1 accept"]
+    INPUT --> TPROXY["mihomo tproxy-port 7895 接住"]
+    TPROXY --> OUT
+```
 
 **做什么**：建一个 TUN 虚拟网卡接管全部 IP 流量，用 fake-ip 让域名解析先返回占位地址，连接建立时再按域名匹配分流规则。
 

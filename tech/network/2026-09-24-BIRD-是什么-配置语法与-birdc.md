@@ -92,6 +92,21 @@ BIRD 是 CZ.NIC 的开源**动态路由守护进程**：和别的路由器交换
 
 BIRD 是 CZ.NIC 的开源路由守护进程（纯 C，GPLv2），最初为 .cz 域名注册局开发，现在全球 ISP、云厂商、大量站点拿它跑 BGP。它把选路结果同步进 Linux 内核 FIB。
 
+下面用一张流程图概括 BIRD 从邻居收路由、经过滤器与选路、最终写入内核 FIB 或对外通告的完整链路：
+
+```mermaid
+flowchart TD
+    P["外部 BGP 邻居（TCP 179）"] --> B["协议实例 protocol bgp（收）"]
+    B --> IF["import 过滤器（收 / 拒 / 改）"]
+    IF --> T["BIRD 路由表（master4 / master6）"]
+    T --> S["选路算法（preference → 来源协议 → 同类型协议）"]
+    S --> OF["export 过滤器"]
+    OF --> K["协议实例 protocol kernel"]
+    K --> F["内核 FIB（数据包在这里真正转发）"]
+    OF --> BP["协议实例 protocol bgp（发）"]
+    BP --> NB["对端 BGP 邻居"]
+```
+
 ### 1. 配置语言基础：语句规则与 define / filter / function / protocol / template
 
 语句一律 `;` 结尾，注释用 `#` 或 `/* */`，**关键字大小写不敏感**。顶层元素就是 protocol 块。
@@ -358,6 +373,22 @@ birdc configure            # 交互式逐条确认
 ```
 
 ### 6. 安装与最小可运行配置
+
+下面用一次会话时序说明下文两台路由器（A 10.0.0.1 / AS 65000 与 B 10.0.0.2 / AS 65001）按最小配置建立 eBGP 邻居并交换路由的过程：
+
+```mermaid
+sequenceDiagram
+    participant RA as 路由器 A 10.0.0.1 AS 65000
+    participant RB as 路由器 B 10.0.0.2 AS 65001
+    RA->>RB: TCP 179 三次握手
+    RA->>RB: OPEN，本端 AS 65000，Router ID 10.0.0.1
+    RB->>RA: OPEN，本端 AS 65001，Router ID 10.0.0.2
+    RA->>RB: KEEPALIVE
+    RB->>RA: KEEPALIVE
+    Note over RA,RB: 会话进入 Established
+    RA->>RB: UPDATE 宣告 192.0.2.0/24
+    RB->>RA: UPDATE 宣告 198.51.100.0/24
+```
 
 #### 安装
 

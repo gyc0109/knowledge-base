@@ -36,6 +36,19 @@ status: resolved
 
 ## 详细分析
 
+下面的图先鸟瞰一条连接从 `Accept` 到双向 relay 的八步链路，后面各节逐个展开每一步。
+
+```mermaid
+flowchart TD
+    A["① listener.Accept：建元数据与连接 ID（loopTCPIn）"] --> B["② mixed 首字节分流：Peek 1 区分 SOCKS 与 HTTP"]
+    B --> C["③ 协议层解析出目标地址（sing 库 HandleConnectionEx）"]
+    C --> D["④ 回调入站 newUserConnection：补齐 Inbound 与 Destination"]
+    D --> E["⑤ routeConnection 进入 matchRule 路由匹配"]
+    E --> F["⑥ 选出出站：Outbound(tag) 或 Default()"]
+    F --> G["⑦ ConnectionManager.NewConnection 拨号"]
+    G --> H["⑧ 双向 connectionCopy 直到关闭"]
+```
+
 ### 一、第 1 步：listener 先建好元数据和连接 ID
 
 `common/listener/listener_tcp.go` 的 `loopTCPIn` 就是整个链路的入口：
@@ -129,6 +142,24 @@ h.router.RouteConnectionEx(ctx, conn, metadata, onClose)
 这些分支都在日志里有迹可循：detour 会换 `Inbound` 标签，TUN DNS 劫持不会出现 `outbound connection to`，废弃地址直接报 `global multiplex is deprecated ...`。
 
 ### 五、第 5~6 步：`matchRule` 的顺序匹配与动作
+
+下图把第五节的匹配流程画成一条分支链：按顺序遍历规则、首个命中即停，命中后按 action 取对象，全部未命中才走 `Default()`。
+
+```mermaid
+flowchart TD
+    A["prepareMatchMetadata：查进程、邻居、fake-ip 反查"] --> B["按顺序遍历 rules（首个命中即停）"]
+    B --> C{"currentRule.Match(metadata)?"}
+    C -->|"否：看下一条"| B
+    C -->|"是"| D["debug 日志：match[i] ... => action"]
+    D --> E{"action 类型（这里只看 Route 与 Reject）"}
+    E -->|"RuleActionReject"| R["路由阶段终止连接：connection closed rejected"]
+    E -->|"RuleActionRoute"| F["记录出站 tag，routeConnection 取 Outbound(tag)"]
+    F --> G{"outbound 已加载?"}
+    G -->|"否"| H["报错：router: outbound not found: xxx"]
+    G -->|"是"| I["进入第 7 步拨号"]
+    B -->|"全部未命中"| J["取 outbound.Default()：route.final，为空时兜底 direct"]
+    J --> I
+```
 
 `matchRule` 先调 `prepareMatchMetadata` 补齐匹配所需的元数据：
 

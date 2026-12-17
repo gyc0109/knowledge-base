@@ -29,6 +29,18 @@ WireGuard 是一个**现代 VPN 工具**，基于 **UDP**，使用 **Noise 协�
 
 ### 一、WireGuard 是什么
 
+下面这张图对比 GRE 隧道与 WireGuard 隧道的封装层次：
+
+```mermaid
+flowchart LR
+    subgraph GRE["GRE 隧道：明文"]
+        G1["外层 IP 头"] --> G2["GRE 头"] --> G3["内层 IP 包（明文）"]
+    end
+    subgraph WG["WireGuard 隧道：加密"]
+        W1["UDP 头"] --> W2["WireGuard 头"] --> W3["加密的内层 IP 包"]
+    end
+```
+
 WireGuard 是一个**点对点 VPN 隧道**，由 Jason A. Donenfeld 设计，2018 年并入 Linux 5.6 内核。核心设计哲学：**简单、安全、高性能**。
 
 **和传统 VPN 的对比**：
@@ -330,6 +342,21 @@ WireGuard 原生支持 **roaming**（漫游）：
 - IP 变化后，下次通信自动用新 IP
 
 ### 六、WireGuard 的多 peer 组网
+
+下面这张图对比 Full Mesh 与 Hub-Spoke 两种组网方式：
+
+```mermaid
+flowchart LR
+    subgraph MESH["Full Mesh：任意两点直连"]
+        M1["wg1"] <--> M2["wg2"]
+        M1 <--> M3["wg3"]
+        M2 <--> M3
+    end
+    subgraph HUB["Hub-Spoke：wg2 与 wg3 只和中心 wg1 通信"]
+        H1["wg1（中心）"] <--> H2["wg2"]
+        H1 <--> H3["wg3"]
+    end
+```
 
 WireGuard 支持 **full mesh**（全互联）或 **hub-spoke**（中心辐射）组网：
 

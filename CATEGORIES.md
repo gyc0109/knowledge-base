@@ -1,13 +1,15 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-03，共 106 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 110 篇。**不要手工编辑本文件。**
 
-## tech (84)
+## tech (88)
 
-### network (34)
+### network (36)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-12-16 | [华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错](tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md) | resolved | RoCE RoCEv2 RDMA 华为 交换机 CloudEngine 无损网络 PFC ECN DCQCN ETS 拥塞控制 无损队列 |
+| 2026-12-15 | [服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑](tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md) | resolved | 公网IP EIP 弹性公网IP 多IP 云服务器 IDC 源地址路由 策略路由 NAT Linux 网络配置 |
 | 2026-11-30 | [VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别](tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md) | resolved | VPC 虚拟私有云 云计算 AWS 阿里云 子网 CIDR 路由表 NAT网关 对等连接 安全组 NACL Transit-Gateway Cisco-vPC 端口通道 |
 | 2026-11-30 | [ipset 命令详解：hash/bitmap/list 各集合类型怎么选、create/add/test/save/restore 常用命令、和 iptables 的 set 匹配、动态黑白名单与开机持久化](tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md) | resolved | ipset iptables nftables 防火墙 黑名单 白名单 hash:ip hash:net timeout netfilter Linux |
 | 2026-11-23 | [GitHub 国内下载慢：跨境链路、CDN 分流、git 协议开销与可落地的加速办法](tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md) | open | GitHub 下载慢 跨境网络 DNS CDN git 代理 排错 |
@@ -23,7 +25,7 @@
 | 2026-10-23 | [gRPC 是什么：HTTP/2 上跑 Protobuf 的 RPC 框架，四种流式调用与 REST 对比](tech/network/2026-10-23-gRPC-是什么-HTTP2上的Protobuf-RPC与四种流式调用.md) | open | gRPC Protobuf HTTP/2 RPC 微服务 流式调用 REST |
 | 2026-10-21 | [用 netns + WireGuard + BIRD 在一台机器上最小化模拟 SD-WAN：netns 拓扑、BGP 过滤器与可复现的收敛现象](tech/network/2026-10-21-netns-WireGuard-BIRD-最小化模拟SD-WAN组网.md) | resolved | SDN SD-WAN WireGuard BIRD BGP netns veth VNI MTU ECMP 模拟实验 路由收敛 SNAT |
 | 2026-10-20 | [SD-WAN 多站点组网是怎么搭起来的：节点 ASN、物理线路、VNI 隧道、BGP 对等与路由表如何逐层对上（transit 与 branch 节点对照）](tech/network/2026-10-20-SD-WAN-多站点组网-线路-VNI隧道与BGP对等的关系.md) | resolved | SDN SD-WAN WireGuard VNI BGP ASN transit branch ECMP 路由表 Overlay 隧道 网络规划 |
-| 2026-10-20 | [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归，以及面板字段逐项对照](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) | resolved | SDN VXLAN VNI VTEP SVI EVPN Overlay BGP ECMP ARP抑制 MTU 路由表 |
+| 2026-10-20 | [SDN 的 VXLAN Overlay 怎么读：VNI 与 VTEP、远端 ARP 抑制、BGP 下一跳递归、面板字段逐项对照，以及 L2 Overlay 与 L3 Overlay 的区别](tech/network/2026-10-20-SDN-VXLAN-Overlay-面板字段解读.md) | resolved | SDN VXLAN VNI VTEP SVI EVPN Overlay L2-Overlay L3-Overlay VPLS BGP ECMP ARP抑制 MTU 路由表 |
 | 2026-10-09 | [DDoS 会导致服务器连接数突增吗：按攻击层分三类、syncookies 的抑制作用，以及连接数高企时怎么区分网络攻击与应用侧问题](tech/network/2026-10-09-DDoS-与服务器连接数-哪些攻击会让连接突增.md) | open | DDoS SYN flood 连接数 SYN_RECV syncookies 半连接 CC攻击 流量型攻击 conntrack CLOSE_WAIT CPU-si 排障 |
 | 2026-10-08 | [Linux 路由表怎么看：逐字段解读、最长前缀匹配，以及为什么分多个表与策略路由](tech/network/2026-10-08-Linux-路由表-为什么分多个表与策略路由.md) | open | 路由表 ip route ip route get 最长前缀匹配 默认路由 metric 策略路由 ip rule 多宿主 负载均衡 网络命名空间 FIB 交换机 MAC地址表 VLAN 三层交换机 |
 | 2026-10-08 | [WireGuard VPN 介绍与配置：内核态实现、Noise 协议与多 peer 组网](tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md) | open | WireGuard VPN UDP 加密 隧道 内核态 Noise协议 |
@@ -65,10 +67,12 @@
 | 2026-10-22 | [规则引擎从 YAML 字符串到 Rule 对象：ParseRulePayload 拆包、Match 命中实测、no-resolve 拼错静默失效的坑](tech/proxy/clash/2026-10-22-规则引擎从YAML字符串到Rule对象-parse拆包Match命中与no-resolve静默失效的坑.md) | resolved | mihomo 源码阅读 规则 no-resolve Go |
 | 2026-10-22 | [配置如何变成内核状态：main.go → executor.Parse → ApplyConfig 分发链与 -t 校验定位](tech/proxy/clash/2026-10-22-配置如何变成内核状态-main.go到executor.ApplyConfig的启动链.md) | resolved | mihomo 源码阅读 配置 启动流程 Go |
 
-### linux (14)
+### linux (16)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-12-15 | [Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异](tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md) | resolved | shell bash zsh 单词分割 IFS 引号 命令行 脚本 分词 陷阱 |
+| 2026-12-03 | [pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块](tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md) | resolved | PAM pam_faillock pam_tally2 faillock 账号锁定 登录失败 sshd 安全 |
 | 2026-11-19 | [在多层目录里按文件名或内容找脚本：find 通配匹配、fzf 模糊筛选、grep 与 ripgrep 全文搜索及 Windows 对应命令](tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md) | resolved | find grep ripgrep fd fzf locate 文件搜索 全文搜索 PowerShell 脚本 |
 | 2026-11-17 | [BIOS 设置每次断电就丢、NVMe 盘认不到：CMOS 电池与 Legacy/UEFI 启动链的关系](tech/linux/2026-11-17-BIOS设置断电就丢与NVMe认不到-CMOS电池和Legacy与UEFI启动链.md) | resolved | BIOS UEFI NVMe CMOS 主板电池 Legacy 装机 |
 | 2026-11-17 | [KDE 登录界面允许 root 直接登录：SDDM 的 MinimumUid 配置与隐患](tech/linux/2026-11-17-KDE-登录界面允许root直接登录-SDDM的MinimumUid配置与风险.md) | resolved | KDE SDDM root 登录 Debian |

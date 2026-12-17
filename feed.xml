@@ -2,8 +2,40 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>知识库</title>
   <link href="."/>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <id>knowledge-base</id>
+  <entry>
+    <title>华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错</title>
+    <link href="tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md"/>
+    <id>tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md</id>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>RoCE, RoCEv2, RDMA, 华为, 交换机, CloudEngine, 无损网络, PFC, ECN, DCQCN, ETS, 拥塞控制, 无损队列</summary>
+  </entry>
+  <entry>
+    <title>Shell 单词分割（Word Splitting）是什么：IFS 规则、引号与展开顺序、$@ 与数组的写法、常见坑，以及 bash/dash/zsh 的差异</title>
+    <link href="tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md"/>
+    <id>tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>shell, bash, zsh, 单词分割, IFS, 引号, 命令行, 脚本, 分词, 陷阱</summary>
+  </entry>
+  <entry>
+    <title>服务器新增第二个公网 IP 是否可行：云主机 EIP、IDC 同网段与跨网段、路由器 1:1 NAT 三种路径，以及 Linux 多 IP 配置、源地址选择与常见坑</title>
+    <link href="tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md"/>
+    <id>tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md</id>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <category term="tech/network"/>
+    <summary>公网IP, EIP, 弹性公网IP, 多IP, 云服务器, IDC, 源地址路由, 策略路由, NAT, Linux, 网络配置</summary>
+  </entry>
+  <entry>
+    <title>pam_tally2 与 pam_faillock/faillock 是什么：登录失败计数、账号锁定、查看与解锁的两代 PAM 模块</title>
+    <link href="tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md"/>
+    <id>tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <category term="tech/linux"/>
+    <summary>PAM, pam_faillock, pam_tally2, faillock, 账号锁定, 登录失败, sshd, 安全</summary>
+  </entry>
   <entry>
     <title>VPC 网络是什么：云上虚拟私有云的 CIDR、子网、路由表、IGW/NAT 网关、对等连接与安全组，AWS 与阿里云逐项对照，以及它和 Cisco vPC（Virtual PortChannel）的区别</title>
     <link href="tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md"/>
@@ -131,37 +163,5 @@
     <updated>2026-11-03T00:00:00Z</updated>
     <category term="tech/linux"/>
     <summary>exim4, 邮件队列, inode, cron, sendmail, 磁盘, 排错</summary>
-  </entry>
-  <entry>
-    <title>Django CRUD 是怎么实现的：Model/ORM、通用类视图与 DRF ModelViewSet 的三层分工</title>
-    <link href="tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md"/>
-    <id>tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md</id>
-    <updated>2026-11-03T00:00:00Z</updated>
-    <category term="tech/python"/>
-    <summary>Django, DRF, CRUD, ORM, ModelViewSet, 通用视图, Python</summary>
-  </entry>
-  <entry>
-    <title>7040 上的服务层配置：磁盘挂载与目录规划、Samba 与 NFS 共享各自给谁用、Jellyfin 用 VAAPI 硬解的驱动与用户组、TMM 刮削与 NFO 落盘、投影仪走 DLNA 还是客户端、mihomo 的策略组与分流规则顺序及订阅自动更新、systemd 自启与依赖</title>
-    <link href="ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"/>
-    <id>ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="ops/deploy"/>
-    <summary>Samba, SMB, NFS, Jellyfin, DLNA, 投影仪, VAAPI, 硬解, tinyMediaManager, TMM, 刮削, NFO, 媒体库, mihomo, Clash, 分流规则, 订阅, systemd, 文件共享, 家庭服务器, 权限</summary>
-  </entry>
-  <entry>
-    <title>7040 家庭主路由与 NAS 落地清单：i7-6700 的四槽内存与 M.2 协议限制、S5130S-28P-EI 的端口与地址规划、加 I210 网卡后直接做主路由的阶段划分与回退、投影仪与智能音响走无线的带宽账</title>
-    <link href="ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"/>
-    <id>ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="ops/deploy"/>
-    <summary>家庭服务器, 软路由, 主路由, 旁路由, OptiPlex 7040, H3C, 交换机, Debian, NAS, Jellyfin, 投影仪, DLNA, VLAN, 落地清单, 硬件升级, I210, 网卡</summary>
-  </entry>
-  <entry>
-    <title>7040 家庭服务器保姆级搭建手册：现状盘点与采购清单、加了网卡后直接做主路由的接线、从装系统到交换机开局再到 SMB/NFS/Jellyfin/mihomo 跑通的逐步操作与每步的预期输出、一次性切桥接的顺序与回退、以及 i7-6700 这套配置在各场景下的性能边界</title>
-    <link href="ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md"/>
-    <id>ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="ops/deploy"/>
-    <summary>家庭服务器, 保姆级, 搭建手册, OptiPlex 7040, H3C, S5130S, I210, Debian, 软路由, 主路由, 旁路由, NAS, Samba, NFS, Jellyfin, mihomo, 性能评估, 采购清单</summary>
   </entry>
 </feed>

@@ -2,24 +2,24 @@
   "misc/2026-09-23-怎么往知识库里记一条问题.md": [],
   "ops/deploy/2026-10-08-华为接入交换机配置归纳.md": [
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
-    "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
+    "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md"
   ],
   "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
-    "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
+    "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md"
   ],
   "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
     "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md",
-    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md"
   ],
   "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md": [
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
@@ -57,11 +57,11 @@
     "tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md"
   ],
   "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md": [
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
-    "ops/deploy/2026-10-08-华为接入交换机配置归纳.md"
+    "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md"
   ],
   "ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
@@ -136,11 +136,11 @@
     "ops/deploy/2026-10-31-7040-上的服务层配置-Samba与NFS共享-Jellyfin用VAAPI硬解并让投影仪直连-mihomo策略组与分流规则及订阅自动更新-开机自启.md"
   ],
   "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md": [
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
     "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
-    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
-    "tech/linux/2026-11-09-cp-命令显示复制进度.md"
+    "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
   ],
   "tech/linux/2026-09-26-KDE-Plasma-设置不息屏不锁屏.md": [
     "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
@@ -150,11 +150,11 @@
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md"
   ],
   "tech/linux/2026-10-01-dd-命令做什么用.md": [
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/linux/2026-11-09-cp-命令显示复制进度.md",
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
     "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md",
-    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
-    "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md"
+    "tech/linux/2026-10-05-lsof-怎么用-常用场景.md"
   ],
   "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md": [
     "tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md",
@@ -190,6 +190,7 @@
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md"
   ],
   "tech/linux/2026-11-09-cp-命令显示复制进度.md": [
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md",
     "tech/linux/2026-10-01-dd-命令做什么用.md",
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
@@ -204,9 +205,18 @@
     "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md"
   ],
   "tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md": [
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/linux/2026-10-05-lsof-怎么用-常用场景.md",
     "tech/linux/2026-10-01-查看磁盘使用量和可用空间.md",
     "tech/network/2026-09-29-curl-常用参数与替代Postman.md"
+  ],
+  "tech/linux/2026-12-03-pam_tally2与pam_faillock-faillock登录失败锁定与解锁.md": [],
+  "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md": [
+    "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
+    "tech/network/2026-09-29-curl-常用参数与替代Postman.md",
+    "tech/linux/2026-11-19-在多层目录里按文件名或内容找脚本-find模糊匹配与grep与rg全文搜索.md",
+    "tech/linux/2026-11-09-cp-命令显示复制进度.md",
+    "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md"
   ],
   "tech/network/2026-09-23-iperf3-带宽测试工具.md": [
     "tech/network/2026-11-23-关闭Clash后全部断网-系统代理与TUN路由残留.md",
@@ -256,29 +266,30 @@
   ],
   "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md": [
     "ops/deploy/2026-10-22-H3C-链路聚合-port-link-aggregation-group命令.md",
+    "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md",
     "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
     "tech/network/2026-09-29-tc-流量控制限速详解.md"
   ],
   "tech/network/2026-09-29-QoS-CAR-流量监管命令详解.md": [
     "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
-    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
-    "ops/deploy/2026-10-31-7040-家庭服务器保姆级搭建手册-现状盘点与采购清单-两种拓扑接线-从装系统到SMB与Jellyfin与mihomo跑通的逐步操作-性能边界评估.md"
+    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"
   ],
   "tech/network/2026-09-29-curl-常用参数与替代Postman.md": [
     "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md",
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md",
     "tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md",
-    "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md",
-    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
+    "tech/linux/2026-09-25-文件名以横杠开头导致-rm-报错.md"
   ],
   "tech/network/2026-09-29-tc-流量控制限速详解.md": [
     "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
+    "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md",
     "tech/network/2026-10-28-CPE六层链路与VXLAN-over-WireGuard-MTU账与无泛洪EVPN转发.md",
     "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md",
-    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
-    "tech/network/2026-09-29-Linux-bonding-网卡绑定详解.md"
+    "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md"
   ],
   "tech/network/2026-10-05-ss-与-netstat-查看网络连接的区别与选择.md": [
     "tech/network/2026-10-08-arp-命令-查看与操作ARP缓存.md",
@@ -289,8 +300,8 @@
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
     "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
     "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md",
-    "tech/network/2026-11-30-VPC网络是什么-云上虚拟私有云的CIDR子网路由网关对等连接与安全组-以及和Cisco-vPC的区别.md",
-    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
+    "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md"
   ],
   "tech/network/2026-10-08-WireGuard-VPN-介绍与配置.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
@@ -363,10 +374,10 @@
   ],
   "tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md": [
     "tech/network/2026-10-24-SD-WAN控制器技术栈-管理面控制面数据面各组件职责与最小示例.md",
+    "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md",
     "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
-    "tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md",
-    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+    "tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md"
   ],
   "tech/network/2026-10-30-改hosts模拟域名劫持-生效范围与不生效场景.md": [
     "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",
@@ -391,10 +402,10 @@
   ],
   "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md": [
     "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
+    "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md",
     "ops/deploy/2026-11-13-LibreNMS-是什么-SNMP自动发现与RRD存储的网络监控.md",
     "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
-    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md",
-    "ops/deploy/2026-10-30-家用二手企业级交换机怎么选-二层与三层分界-无风扇判定与H3C-S5130S-28P-EI配置.md"
+    "ops/deploy/2026-10-31-7040-家庭主路由与NAS落地清单-硬件升级-交换机端口地址规划-加I210网卡直接做主路由的阶段划分与回退.md"
   ],
   "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md": [
     "ops/tools/2026-10-01-gh-auth-与GitHub私库认证.md",
@@ -417,10 +428,24 @@
   ],
   "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md": [
     "tech/network/2026-09-29-tc-流量控制限速详解.md",
+    "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md",
     "ops/deploy/2026-11-14-家庭软路由与NAS完整实施方案-光猫桥接VLAN41与PPPoE-交换机VLAN10与trunk-nftables的NAT与MSS钳制-dnsmasq只发DHCP-mihomo的TUN与fake-ip分流-IPv6方案A-带闸门的切换Runbook与回退顺序.md",
     "tech/network/2026-11-14-软路由系统选型-OpenWrt与Debian各自适合什么-为什么NAS一体机不该裸装OpenWrt-要OpenWrt就跑在虚拟机里.md",
+    "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md"
+  ],
+  "tech/network/2026-12-15-服务器新增第二个公网IP是否可行-云主机EIP与IDC多IP-同网段与跨网段-多默认路由与源地址选择.md": [
     "ops/deploy/2026-10-31-Debian-13-做主路由的完整配置-PPPoE与MTU1492-MSS钳制-nftables-NAT与rp_filter-dnsmasq只发DHCP-mihomo-TUN的fake-ip分流.md",
-    "tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md"
+    "tech/network/2026-11-30-ipset命令详解-集合类型与iptables匹配-动态黑白名单与持久化.md",
+    "tech/network/2026-10-30-五元组是什么-源目IP端口与协议的作用.md",
+    "tech/network/2026-10-30-旁路由与软路由的区别-单臂路由数据流与网关指向和DNS劫持两种实现.md",
+    "tech/network/2026-10-25-开透明代理后ping不通但网页能开-ICMP为什么不会被代理.md"
+  ],
+  "tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md": [
+    "tech/network/2026-11-18-sFlow-是什么-交换机报文采样与计数器采样-与NetFlow-NetStream-SNMP的区别及华为H3C配置.md",
+    "ops/deploy/2026-11-09-华为交换机端口检查命令-状态协商错包光模块与VLAN-MAC-STP-LLDP-逐项对照.md",
+    "ops/deploy/2026-10-10-华为交换机查看端口流量与峰值.md",
+    "ops/deploy/2026-10-08-华为接入交换机配置归纳.md",
+    "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md"
   ],
   "tech/proxy/2026-10-24-小内存路由器跑代理的轻量方案对比-内核内存构成与GOMEMLIMIT及sing-box与Xray与ss-redir四档取舍.md": [
     "tech/proxy/clash/2026-10-25-小米路由器ShellCrash长期落地-ramfs下自启持久化与开机crontab被清空及全量节点固定与本地Web面板.md",
@@ -647,11 +672,11 @@
     "tech/network/2026-09-29-HTTP-报文结构与curl-参数映射.md"
   ],
   "tech/python/2026-10-31-python3-m-是什么-以模块方式运行与常用-m工具.md": [
+    "tech/linux/2026-12-15-shell-单词分割Word-Splitting-IFS与引号展开顺序及bash-dash-zsh差异.md",
     "tech/linux/2026-11-09-cp-命令显示复制进度.md",
     "tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md",
     "tech/python/2026-10-30-Celery-是什么-任务队列原理与Django-Flask集成.md",
-    "tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md",
-    "tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md"
+    "tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md"
   ],
   "tech/python/2026-11-03-Django-CRUD-是怎么实现的-Model-ORM-通用视图与DRF-ModelViewSet.md": [
     "tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md",

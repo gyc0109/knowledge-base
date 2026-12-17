@@ -431,6 +431,12 @@ WireGuard 默认 MTU 是 **1420**（比标准以太网 1500 小 80 字节）：
 - **Roaming**：原生支持 IP 变化
 - **跨平台**：Linux、Windows、macOS、iOS、Android
 
+官方基准测试（同一台机器的吞吐与 ping 对比）：
+
+![WireGuard 与 IPsec、OpenVPN 的吞吐量和延迟对比](../../assets/wireguard-performance.png)
+
+*图：WireGuard Performance Comparison。作者 Jason A. Donenfeld，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WireGuard_Performance_Comparison.png)，未修改。*
+
 #### 缺点
 
 - **仅 UDP**：某些网络环境可能封 UDP

@@ -620,6 +620,12 @@ TCP 三次握手
       → Established（开始交换 UPDATE）
 ```
 
+下图是 BGP 有限状态机，状态名和 `birdc show protocols` 里的短名一致：
+
+![BGP 有限状态机：Idle、Connect、Active、OpenSent、OpenConfirm、Established](../../assets/bgp-fsm.svg)
+
+*图：BGP FSM illustration。作者 Johannes Rössel，[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BGP_FSM.svg)，未修改。*
+
 四种消息：
 
 | 消息 | 作用 |

@@ -32,6 +32,12 @@ sing-box 的 TUN 入站把「一个 IP 包」还原成「一条连接 / 一个 U
 
 ## 详细分析
 
+先看 TUN 在协议栈里的位置：TUN 在**三层**交 IP 包，TAP 在**二层**交以太网帧——这篇讲的是前者（`tun` inbound）：
+
+![TUN 与 TAP 在 OSI 网络栈中的位置](../../../assets/tun-tap-osi-layers.png)
+
+*图：TUN and TAP in the network stack。作者 Ikluft，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tun-tap-osilayers-diagram.png)，未修改。*
+
 ### 一、配置面：`tun` inbound 的字段与三层校验
 
 `option.TunInboundOptions`（`option/tun.go`）可以按用途分成六组：

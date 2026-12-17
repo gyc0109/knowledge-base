@@ -68,6 +68,8 @@ harness 的本义是马具、挽具——套在马身上、把马力传导到车
 
 一个具体的落地例子：项目里的 `CLAUDE.md`（上下文供给）、Stop Hook 里自动重建索引（反馈回路）、生成物不许手改的约定（约束）、暂存区机制（跨会话记忆）——这几样合起来，就是一套小而完整的 harness。
 
+各家 harness 的指令文件兼容规则不一样：比如 DeepSeek Harness 同时读 `AGENTS.md` 和 `CLAUDE.md`，并按项目根到 cwd 的层级加载，详见 [DeepSeek Harness 的指令文件](2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md)。
+
 ### 五、为什么 2025 年前后才被单独命名
 
 三个阶段的问题依次暴露：

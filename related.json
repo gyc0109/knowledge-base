@@ -127,7 +127,12 @@
   "ops/tools/2026-10-26-Mermaid-语法-常用图表写法与常见报错.md": [],
   "ops/tools/2026-10-31-Vim复制下面几行-y与动作的行数计算.md": [],
   "tech/ai/2026-09-24-LiteLLM-是什么.md": [],
-  "tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md": [],
+  "tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md": [
+    "tech/ai/2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md"
+  ],
+  "tech/ai/2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md": [
+    "tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md"
+  ],
   "tech/linux/2026-09-24-rc-local-是什么还有没有必要用.md": [
     "ops/deploy/2026-11-23-7040-家庭软路由运维手册-设备清单-服务端口-日常入口-排错速查-维护计划.md",
     "tech/network/2026-11-23-GitHub国内下载慢-跨境链路CDN分流与加速办法.md",

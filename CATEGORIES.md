@@ -1,8 +1,8 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 110 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 111 篇。**不要手工编辑本文件。**
 
-## tech (88)
+## tech (89)
 
 ### network (36)
 
@@ -114,10 +114,11 @@
 | 2026-10-30 | [Python 接口怎么构建：原生 WSGI、Flask 路由与 Django 视图/DRF 的对照](tech/python/2026-10-30-Python接口怎么构建-原生WSGI-Flask路由与Django视图.md) | resolved | Python Flask Django DRF WSGI Web API HTTP |
 | 2026-10-30 | [Python 接口怎么被调用：curl/requests/fetch 三种客户端与框架内部的路由分派](tech/python/2026-10-30-Python接口怎么被调用-curl-requests-fetch与框架路由分派.md) | resolved | Python Flask Django HTTP requests fetch curl WSGI |
 
-### ai (2)
+### ai (3)
 
 | 日期 | 标题 | 状态 | 标签 |
 | --- | --- | --- | --- |
+| 2026-12-17 | [DeepSeek Harness 的指令文件是什么——兼容 CLAUDE.md 与 AGENTS.md、项目根到 cwd 的加载顺序、.local.md 覆盖层、用户全局目录、去重与字节预算](tech/ai/2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md) | resolved | DeepSeek Harness AGENTS.md CLAUDE.md Agent指令文件 上下文工程 |
 | 2026-11-19 | [驾驭工程（Harness Engineering）是什么——模型外面那层的定义、与提示词工程和上下文工程的区别、八层组成、同一模型下 harness 强弱的差异](tech/ai/2026-11-19-驾驭工程是什么-Harness-Engineering模型外面那层环境与反馈回路.md) | resolved | Harness 驾驭工程 Agent 上下文工程 提示词工程 Agent循环 |
 | 2026-09-24 | [LiteLLM 是什么：LLM 网关的定位与两种使用形态、Python SDK / OpenAI SDK / curl 三种调用方式、统一请求结构与集中管密钥，以及和相近工具的区别](tech/ai/2026-09-24-LiteLLM-是什么.md) | resolved | LiteLLM LLM网关 模型路由 OpenAI兼容 AI基础设施 |
 

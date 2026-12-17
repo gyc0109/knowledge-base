@@ -5,6 +5,14 @@
   <updated>2026-12-17T00:00:00Z</updated>
   <id>knowledge-base</id>
   <entry>
+    <title>DeepSeek Harness 的指令文件是什么——兼容 CLAUDE.md 与 AGENTS.md、项目根到 cwd 的加载顺序、.local.md 覆盖层、用户全局目录、去重与字节预算</title>
+    <link href="tech/ai/2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md"/>
+    <id>tech/ai/2026-12-17-DeepSeek-Harness-指令文件-AGENTS.md与CLAUDE.md-加载顺序覆盖层与预算.md</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <category term="tech/ai"/>
+    <summary>DeepSeek, Harness, AGENTS.md, CLAUDE.md, Agent指令文件, 上下文工程</summary>
+  </entry>
+  <entry>
     <title>华为交换机 RoCE 功能是什么：无损以太网里的 PFC、ECN、ETS、Buffer、PFC 死锁与风暴防护，DCQCN 如何配合，RoCEv1 与 RoCEv2 的区别及配置排错</title>
     <link href="tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md"/>
     <id>tech/network/2026-12-16-华为交换机RoCE功能是什么-无损以太网PFC与ECN-DCQCN-ETS-PFC死锁与风暴防护-RoCEv1与v2及配置排错.md</id>
@@ -155,13 +163,5 @@
     <updated>2026-11-09T00:00:00Z</updated>
     <category term="ops/deploy"/>
     <summary>华为, 交换机, 端口检查, display interface, CRC, 错包, 光模块, transceiver, VLAN, MAC地址, STP, LLDP, Eth-Trunk, error-down, interface-range, port-group, virtual-cable-test, 线缆测试, 排障</summary>
-  </entry>
-  <entry>
-    <title>/var/spool/exim4 是什么：cron 输出堆成邮件队列、exim 停着文件照样涨、inode 被小文件占满怎么查和清</title>
-    <link href="tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md"/>
-    <id>tech/linux/2026-11-03-var-spool-exim4-邮件队列占满inode.md</id>
-    <updated>2026-11-03T00:00:00Z</updated>
-    <category term="tech/linux"/>
-    <summary>exim4, 邮件队列, inode, cron, sendmail, 磁盘, 排错</summary>
   </entry>
 </feed>

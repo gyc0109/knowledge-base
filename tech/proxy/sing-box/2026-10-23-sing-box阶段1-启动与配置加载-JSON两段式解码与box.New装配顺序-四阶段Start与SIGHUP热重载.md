@@ -63,6 +63,19 @@ status: resolved
 
 ### 二、JSON 怎么变成 option.Options：`type` 决定结构体
 
+下面这张图是 `Inbound.UnmarshalJSONContext` 两段式解码的流程：
+
+```mermaid
+flowchart TD
+    A["JSON 配置片段"] --> B["第一段：只解出 type 和 tag"]
+    B --> C["从 context 取 InboundOptionsRegistry"]
+    C --> D{"CreateOptions(type) 是否命中"}
+    D -->|"否"| E["报 unknown inbound type，带 decode config 前缀"]
+    D -->|"是"| F["第二段：其余字段解进该类型结构体"]
+    F --> G["写入 h.Options"]
+    G --> H["checkOptions 只查 tag 唯一性"]
+```
+
 `option/options.go` 的顶层结构就是配置的骨架：
 
 ```go
@@ -132,6 +145,24 @@ func (h *Inbound) UnmarshalJSONContext(ctx context.Context, content []byte) erro
 注意它**只查唯一性，不查引用**：`route.rules[].outbound`、`detour`、`route.final` 指向谁，这里一概不管。
 
 ### 三、box.New 的装配顺序：谁先造、为什么
+
+下面这张图是 `box.New` 按固定顺序装配的七个步骤，以及逐个 `Create` 组件的先后：
+
+```mermaid
+flowchart TD
+    A["1 从 context 取六个注册表"] --> B["2 算 needCacheFile / needClashAPI / needV2RayAPI / needAPIService"]
+    B --> C["3 建日志工厂、证书仓库、netns 管理器"]
+    C --> D["4 建六个管理器空壳"]
+    D --> E["5 建 DNS router 和 router 并 Initialize 规则"]
+    E --> F["6 逐个 Create 组件"]
+    F --> G["DNS servers"]
+    G --> H["endpoints"]
+    H --> I["inbounds"]
+    I --> J["services"]
+    J --> K["outbounds"]
+    K --> L["certificate providers"]
+    L --> M["7 三个兜底 Initialize 及 platform / cache-file / clash-api / v2ray-api / NTP"]
+```
 
 `New()` 在根 `box.go` 的 110–489 行，近 380 行全是装配。按实际执行顺序归纳成七步：
 
@@ -250,6 +281,26 @@ ERROR router: outbound not found: nope
 这说明**引用完整性是「用的时候才查」**：规则对象在 `router.Initialize` 时只解析条件，出站 tag 字符串原样保留，匹配命中后才去 `outboundManager.Get(tag)`。好处是配置可以先写规则后写出站、也支持组之间的互相引用；代价是配置错误会推迟到生产流量上才暴露。阶段 5 会把这条路径完整走一遍。
 
 ### 六、SIGHUP：先 check、再重建，失败不打扰旧实例
+
+下面这张时序图是 `SIGHUP` 重载时「先校验、再关旧、后重建」的分支过程：
+
+```mermaid
+sequenceDiagram
+    participant L as run 外层循环
+    participant K as check 独立校验
+    participant O as 当前运行实例
+    L->>K: 收到 SIGHUP 后调用 check
+    alt 校验失败
+        K-->>L: 返回错误
+        L->>L: 记 reload service，continue 内层循环
+        Note over O: 旧实例继续监听服务
+    else 校验通过
+        K-->>L: 返回 nil
+        L->>O: cancel 并 Close
+        L->>L: break 回外层
+        L->>L: readConfigAndMerge 后重新 create 新实例
+    end
+```
 
 `cmd_run.go` 的 `run()` 是个双层循环，外层管「配置重建」，内层等信号：
 

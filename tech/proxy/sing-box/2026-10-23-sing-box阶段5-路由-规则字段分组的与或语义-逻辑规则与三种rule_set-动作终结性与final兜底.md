@@ -73,6 +73,24 @@ case "", C.RuleTypeDefault:
 
 ### 二、字段怎么变成 items，匹配怎么算
 
+下面这张图是 `abstractDefaultRule.Match` 的判断顺序（组内或、组间与，`invert` 最后取反）：
+
+```mermaid
+flowchart TD
+    A["Match 入口"] --> B{"allItems 为空"}
+    B -->|"是"| C["直接返回 true"]
+    B -->|"否"| D["matchInner 调 evaluateGroups 评估各组"]
+    D --> E["r.items 逐个必须命中"]
+    E --> F{"是否存在 ruleSetItem"}
+    F -->|"是"| G["matchWithOuterGroups 合并判断"]
+    F -->|"否"| H["groups.done 全部组都满足"]
+    G --> I{"invert 为真"}
+    H --> I
+    I -->|"是"| J["整个结果取反"]
+    I -->|"否"| K["返回 matched"]
+    J --> K
+```
+
 `NewDefaultRule` 把条件字段逐个变成 `RuleItem`，并且**按语义分到不同的组**：
 
 ```go
@@ -177,6 +195,24 @@ match[6] !(domain_suffix=logic.test && port=18081) => route(alt)
 
 ### 四、rule_set：三种来源，一套接口
 
+下面这张图是三种 `rule_set` 形态从构造到 `post-start` 取引用的过程：
+
+```mermaid
+flowchart TD
+    A["Router.Initialize 构造 rule_set 对象"] --> B{"type 形态"}
+    B -->|"inline"| C["直接构造，空 rules 报 empty inline rule-set"]
+    B -->|"local"| D["读本地文件，按扩展名推断 source 或 binary"]
+    B -->|"remote"| E["按 url 下载，按 update_interval 更新"]
+    D --> F["fswatch 监听，改文件热加载"]
+    A --> G["post-start 阶段 RuleSetItem.Start"]
+    C --> G
+    D --> G
+    E --> G
+    G --> H{"router.RuleSet(tag) 取到引用"}
+    H -->|"否"| I["报 rule-set not found，check 阶段发现不了"]
+    H -->|"是"| J["规则集参与匹配"]
+```
+
 ```json
 "rule_set": [
   { "type": "inline", "tag": "inline-set", "rules": [ { "domain": ["set.test"] } ] },
@@ -205,6 +241,22 @@ remote 规则集还有 `update_interval` 和下载失败时的行为，属于阶
 一个实现细节：如果规则集内部恰好只有一条不带动作的默认规则，`matchWithOuterGroups` 会把它「合并」进外层条件组一起判断（`mergeableRuleProvider`），避免嵌套匹配的开销。语义不变，但断点跟代码时会看到两条不同的路径。
 
 ### 五、动作与终结性：匹配循环什么时候停
+
+下面这张图是 `matchRule` 逐条匹配时，各种动作如何决定继续还是终结：
+
+```mermaid
+flowchart TD
+    A["逐条取下一条规则"] --> B{"Match 命中"}
+    B -->|"否"| A
+    B -->|"是"| C["打印 match 日志"]
+    C --> D{"动作类型"}
+    D -->|"sniff 或 resolve"| A
+    D -->|"route 或 reject 或 hijack-dns"| E["终结：break 选中该规则"]
+    D -->|"bypass 且带 outbound"| E
+    D -->|"bypass 不带 outbound"| A
+    D -->|"direct 或 route-options"| A
+    E --> F["交给 routeConnection 执行"]
+```
 
 规则的动作在 `RuleAction` 里，可配置的是 `route` / `route-options` / `direct` / `bypass` / `reject` / `hijack-dns` / `sniff` / `resolve`。`matchRule` 的主循环：
 

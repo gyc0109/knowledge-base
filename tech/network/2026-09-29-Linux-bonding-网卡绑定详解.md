@@ -198,6 +198,24 @@ ip link add bond0 type bond mode balance-alb
 
 ### 四、为什么只有 802.3ad 必须配 LACP（核心原理）
 
+下图展示 mode 4 下主机与交换机用 LACPDU 协商聚合的过程，以及对端不响应时的结果。
+
+```mermaid
+sequenceDiagram
+    participant H as 主机 bond0（mode 4）
+    participant S as 交换机
+    H->>S: LACPDU（System ID、Aggregator Key、Port Key）
+    S->>H: LACPDU（Partner 信息确认）
+    alt 对端支持 LACP 且两端 key 一致
+        H->>S: 持续周期发送（slow 30s / fast 1s）
+        Note over H,S: 协商成功，Aggregator ID 为非 0 正数
+        S->>S: 把聚合组内各口当作一条链路，不再口间泛洪
+    else 对端不响应 LACP
+        H--xS: 收不到 LACPDU
+        Note over H: no active aggregator，MII Status down
+    end
+```
+
 这是七种模式里 mode 4 唯一特殊的地方，展开讲。
 
 **其它模式为什么不需要？** 因为 mode 0/1/2/3/5/6 只是本机「决定从哪条口发包」——
@@ -425,6 +443,19 @@ done
 ```
 
 ### 八、故障切换实测
+
+下图展示 active-backup 模式下从 p1 断开到 p2 接管的状态变化。
+
+```mermaid
+stateDiagram-v2
+    state "p1 为 active，p2 待命" as P1
+    state "检测到 p1 链路断开" as Detect
+    state "p2 为 active，bond 整体 MII Status 仍为 up" as P2
+    [*] --> P1
+    P1 --> Detect: p1 链路断开
+    Detect --> P2: miimon 检测 + downdelay 到期后切换
+    P2 --> P2: num_grat_arp 发免费 ARP 刷新对端缓存
+```
 
 用 active-backup 模式验证切换行为（veth 对连模拟网线）：
 

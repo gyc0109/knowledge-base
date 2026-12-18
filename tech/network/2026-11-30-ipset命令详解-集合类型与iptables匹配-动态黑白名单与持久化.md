@@ -45,6 +45,16 @@ iptables -I INPUT -m set --match-set blocklist src -j DROP
 
 ### 一、为什么需要 ipset：线性规则 vs 哈希集合
 
+下图展示一个包经过 ipset 规则时的匹配路径：规则只有一条，查找落到哈希表上。
+
+```mermaid
+flowchart TD
+    P["到达的包"] --> R["INPUT 链的一条规则：-m set --match-set blocklist src"]
+    R --> Q{"在哈希表 blocklist 中查找"}
+    Q -->|"命中"| D["-j DROP"]
+    Q -->|"未命中"| N["继续匹配后续规则"]
+```
+
 iptables 的规则是**顺序链表**，每个包从第一条开始逐条匹配：
 
 ```
@@ -151,6 +161,17 @@ ipset create blocklist hash:ip \
 - `comment` 和 `counters` 会占额外内存，不需要就别开。
 
 ### 五、和 iptables 配合
+
+下图展示「白名单 + 默认拒绝」里三条规则的匹配顺序：先放行已建立连接，再查 allowlist，最后默认拒绝。
+
+```mermaid
+flowchart TD
+    P["到达 INPUT 的包"] --> C{"conntrack 状态是 ESTABLISHED 或 RELATED"}
+    C -->|"是"| A1["ACCEPT：放行已建立连接的回包"]
+    C -->|"否"| W{"src 是否命中 allowlist"}
+    W -->|"是"| A2["ACCEPT"]
+    W -->|"否"| DR["-j DROP：默认拒绝"]
+```
 
 #### 1. 最基本的封禁
 

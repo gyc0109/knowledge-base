@@ -1,6 +1,6 @@
 # 分类
 
-> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-17，共 111 篇。**不要手工编辑本文件。**
+> 由 `python3 scripts/build_index.py` 自动生成，最后更新 2026-12-18，共 111 篇。**不要手工编辑本文件。**
 
 ## tech (89)
 

@@ -58,6 +58,19 @@ Debian 13 的默认 `common-auth` 里就没有 `pam_faillock`。
 
 ### 一、PAM 是什么，这两个模块插在认证流程的哪一步
 
+下图展示各服务的模块链如何按四个阶段执行，以及 `pam_faillock` 插在 `auth` 与 `account` 两个阶段。
+
+```mermaid
+flowchart LR
+    S["服务 sshd / login / su / sudo / gdm"] --> F["/etc/pam.d/服务名 模块链"]
+    F --> A["auth 阶段 验证你是谁"]
+    F --> AC["account 阶段 验证现在是否允许登录"]
+    F --> PW["password 阶段 改密码"]
+    F --> SE["session 阶段 登录后动作"]
+    A --> M["pam_unix.so 与 pam_faillock.so"]
+    AC --> M
+```
+
 PAM（Pluggable Authentication Modules）把「认证」拆成一条可配置的模块链，
 每个服务（`sshd`、`login`、`su`、`sudo`、`gdm`）在 `/etc/pam.d/<服务名>` 里
 各有一条链。链按四个阶段执行：
@@ -123,6 +136,20 @@ ls /usr/lib64/security/pam_tally2.so                   # RHEL 系路径
 不存在就说明这套系统只能上 `pam_faillock`。
 
 ### 三、pam_faillock：为什么拆成 preauth / authfail / authsucc
+
+下图把一次登录在 PAM 栈里的分支画出来：`preauth` 先查计数、`pam_unix` 校验密码、成功走 `authsucc` 清零、失败走 `authfail` 记一条。
+
+```mermaid
+flowchart TD
+    A["一次登录尝试"] --> B{"preauth 检查有效失败次数是否超过 deny"}
+    B -->|"是"| C["直接拒绝 不再校验密码"]
+    B -->|"否"| D["pam_unix.so 校验密码"]
+    D -->|"成功"| E["配了 authsucc 时清空该用户失败记录"]
+    D -->|"失败"| F["authfail 记一次失败"]
+    F -->|"再次尝试"| A
+    C -->|"到达 unlock_time"| H["恢复为可登录"]
+    C -->|"执行 faillock --reset"| H
+```
 
 `pam_faillock` 做的是同一件事，但 PAM 的栈式执行决定了它没法像 `pam_tally2`
 那样「一条 `auth required` 全包」——一个模块在密码校验之前执行时，

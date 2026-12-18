@@ -136,6 +136,25 @@ dns/local[local]: using systemd-resolved service as resolver
 
 ### 三、查询的三个入口与 Exchange/Lookup 的分工
 
+这张图把三个查询入口和 `Exchange` / `Lookup` 两条路径的分工画在一起。
+
+```mermaid
+flowchart LR
+    subgraph IN["查询入口"]
+        T["TUN 内劫持的 DNS 包"]
+        H["入站命中 action: hijack-dns 的 53 流量"]
+        L["内核内部 Lookup（出站拨号 / action: resolve）"]
+        O["type: dns 出站"]
+    end
+    T --> EX["Exchange：原样转发客户端报文，不应用 strategy"]
+    H --> EX
+    O --> EX
+    L --> LK["Lookup：自造 A/AAAA 查询，应用 strategy"]
+    EX --> P["prepareExchange：拒绝解析器发现查询、校验单 question、写入元数据"]
+    P --> RT["dns.router"]
+    LK --> RT
+```
+
 DNS 路由器对外有两个方法，用途完全不同：
 
 | 方法 | 调用方 | 行为 |
@@ -161,6 +180,23 @@ case *R.RuleActionHijackDNS:
 所以「让 sing-box 接管 DNS」并不需要 TUN——只要有一条能收 UDP 的入站，再写一条 `{"port": 53, "action": "hijack-dns"}` 的路由规则即可。这一步是很多「DNS 不生效」问题的分水岭：**没有 `hijack-dns`，DNS 流量就只是一条普通的 UDP 连接，会按 `route.final` 直接发出去，`dns.rules` 根本不会被看到。**
 
 ### 四、规则引擎：legacy 与新 walk
+
+这张图说明 `resolveLegacyDNSMode` 如何在 legacy 与 walk 两套规则引擎之间做选择，以及冲突时为何启动报错。
+
+```mermaid
+flowchart TD
+    S["扫描 dns.rules 的条件与动作"] --> A1{"规则动作用了 evaluate / respond / match_response?"}
+    A1 -->|"是"| L1{"同时命中任意 legacy 触发条件?"}
+    L1 -->|"是"| ERR["两者同时出现会报错"]
+    L1 -->|"否"| WALK["新 walk 引擎：可在规则上挂起与恢复"]
+    A1 -->|"否"| C1{"规则有 ip_cidr / ip_is_private / ip_accept_any 响应地址过滤?"}
+    C1 -->|"是"| LEG["legacy 引擎：逐条试，响应不满足就换下一条"]
+    C1 -->|"否"| C2{"动作带非默认 strategy?"}
+    C2 -->|"是"| LEG
+    C2 -->|"否"| C3{"rule_set 含 IP 段条件且未声明 rule_set_ip_cidr_match_source?"}
+    C3 -->|"是"| LEG
+    C3 -->|"否"| WALK
+```
 
 `dns.rules` 的条目和 `route.rules` 一样是两段式（default / logical），条件字段几乎是路由规则的一个子集（`domain`、`domain_suffix`、`domain_keyword`、`domain_regex`、`ip_cidr`、`port`、`source_ip_cidr`、`rule_set`、`invert`…），但动作是 DNS 专属的：
 
@@ -223,6 +259,28 @@ func (c *Client) backgroundRefreshDNS(transport adapter.DNSTransport, key dnsCac
 持久化不在 DNS 模块里，而在 `experimental.cache_file`：`store_dns` 让缓存跨进程存活，`store_rdrc` 存反向映射，`store_fakeip` 存 fake-ip 表。DNS 客户端只通过 `adapter.DNSCacheStore` 接口读写，于是「内存缓存」和「磁盘缓存」是同一套逻辑的两个后端。
 
 ### 六、fake-ip：分配、反查与持久化
+
+这张图按顺序展示 fake-ip 地址回到路由层后如何反查成域名，以及映射缺失时在哪个环节失败。
+
+```mermaid
+sequenceDiagram
+    participant C as 客户端
+    participant R as 路由层 prepareMatchMetadata
+    participant S as fakeip Store
+    participant G as 规则引擎
+    participant O as 出站
+    C->>R: 连接 198.18.0.2:18080
+    R->>S: Lookup(198.18.0.2)
+    alt 映射存在
+        S-->>R: 返回域名 fake.test
+        R->>R: destination 改写为 fake.test:18080，FakeIP=true，保留 OriginDestination
+        R->>G: 以域名进入规则匹配
+        G->>O: domain 规则命中，按动作拨号
+    else 映射缺失
+        S-->>R: 未加载
+        Note over R: 失败并返回 missing fakeip record 错误，连接中止
+    end
+```
 
 fakeip 服务器的 `Exchange` 只接受 A/AAAA：
 

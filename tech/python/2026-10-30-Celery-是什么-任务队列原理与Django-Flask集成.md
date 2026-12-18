@@ -61,6 +61,22 @@ Django/Flask 视图 ──delay()──▶ broker（Redis / RabbitMQ）──▶
 
 ### 二、四个角色：producer / broker / worker / backend
 
+下图把一次任务从投递到取结果在四个角色之间的流转按时间顺序串起来。
+
+```mermaid
+sequenceDiagram
+    participant P as Web 进程 Producer
+    participant B as broker Redis 或 RabbitMQ
+    participant W as worker 进程
+    participant R as result backend
+    P->>B: delay 投递任务名与参数
+    B-->>W: worker 从队列取出消息 例如 Redis 用 BRPOP
+    W->>W: 按 task 字段找到并执行任务函数
+    W->>R: 写入任务状态与返回值 配置了 backend 时
+    P->>R: .get 阻塞轮询 或 AsyncResult.state 查状态
+    R-->>P: 返回结果或当前状态
+```
+
 | 角色 | 是什么 | 常见实现 |
 |---|---|---|
 | Producer（生产者） | 你的 Web 进程，调用 `.delay()` / `.apply_async()` | Django/Flask 应用 |
@@ -148,6 +164,20 @@ print(r.get(timeout=10))     # slept 2s
 - **Windows 没有 prefork**，worker 要加 `--pool=solo`（或 eventlet）。
 
 ### 四、任务状态与失败处理
+
+下图把一次任务从投递到终态的分支走一遍，重点是自动重试与最终失败的区别。
+
+```mermaid
+flowchart TD
+    A["调用 delay 把任务投递到 broker"] --> B["状态 PENDING 可能还在队列或后端暂无记录"]
+    B --> C["worker 取出并执行任务"]
+    C --> D{"执行是否抛异常?"}
+    D -->|"否"| E["状态 SUCCESS 结果写入 backend"]
+    D -->|"是"| F{"是 self.retry 且未达到 max_retries?"}
+    F -->|"是"| G["状态 RETRY 重新投递并累加 retries"]
+    G --> C
+    F -->|"否"| H["状态 FAILURE 默认 .get 会重新抛出异常"]
+```
 
 状态机（`AsyncResult.state`）：
 
